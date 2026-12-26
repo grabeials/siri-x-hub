@@ -1,13 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark" style="color-scheme: dark; background-color: #0b0e14; color: #eef2f9;">
 <head>
 <meta charset="UTF-8">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0e14">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Siri X Master Hub</title>
 <style>
-  :root {
+  :root, :root[data-theme="dark"] {
+    color-scheme: dark;
     --bg: #0b0e14;
     --bg-elev: #121722;
     --card: #161c2a;
@@ -35,8 +38,10 @@
   html, body {
     margin: 0;
     padding: 0;
-    background: var(--bg);
-    color: var(--text);
+    color-scheme: dark;
+    background-color: #0b0e14;
+    background: var(--bg, #0b0e14);
+    color: var(--text, #eef2f9);
     font-family: var(--sans);
     font-size: 15px;
     line-height: 1.5;
@@ -1211,7 +1216,7 @@ body.vm-full-sim, body.vm-full-tab {
 }
 </style>
 </head>
-<body>
+<body data-theme="dark" style="color-scheme: dark; background-color: #0b0e14; color: #eef2f9;">
 <!-- UNIFIED_LINKS_BAR --><div class="unified-links-wrap"><div class="unified-links-bar" id="unifiedLinksBar"><button type="button" class="unified-links-toggle" id="ulbToggleBtn" aria-expanded="false" aria-controls="ulbDrawer" aria-label="Open Links Menu">&#9776; Links <span class="ulb-chev" aria-hidden="true">&#9662;</span></button><div class="ulb-drawer" id="ulbDrawer" aria-hidden="true"><div class="ulb-drawer-inner"><nav class="unified-links-menu" aria-label="Unified Links"><div class="ulb-quick-grid"><a class="ulb-quick-btn is-gemini-app" href="googlegemini://" rel="noopener noreferrer">&#128241; Gemini App</a><a class="ulb-quick-btn" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">&#10024; Gemini Web</a></div><div class="ulb-actions-row"><button type="button" class="ulb-act-btn" id="ulbCopyBtn">&#128279; Copy Link</button><button type="button" class="ulb-act-btn" id="ulbTopBtn">&#8593; Top</button><button type="button" class="ulb-act-btn" id="ulbBotBtn">&#8595; Bottom</button></div><div class="unified-links-sep" aria-hidden="true"></div><div class="ulb-tabs" role="tablist" aria-label="Link Groups"><span class="ulb-tab-indicator" id="ulbTabIndicator" aria-hidden="true"></span><button type="button" class="ulb-tab" role="tab" id="ulbTabNotion" aria-selected="true" aria-controls="ulbPanelNotion" data-ulb-idx="0">Notion</button><button type="button" class="ulb-tab" role="tab" id="ulbTabGithub" aria-selected="false" aria-controls="ulbPanelGithub" data-ulb-idx="1">GitHub</button><button type="button" class="ulb-tab" role="tab" id="ulbTabDrive" aria-selected="false" aria-controls="ulbPanelDrive" data-ulb-idx="2">Drive</button></div><div class="ulb-panels" id="ulbPanels"><div class="ulb-panel" role="tabpanel" id="ulbPanelNotion" aria-labelledby="ulbTabNotion"><a class="ulb-item" href="https://app.notion.com/p/Drive-HTML-Siri-X-Original-Plan-Hub-442514f00e7881c5b136d82e471dc7c1" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#128210;</span><span class="ulb-txt">Notion Index Hub</span></a><a class="ulb-item" href="https://app.notion.com/p/Siri-X-Setup-Checklist-Live-Two-Way-442514f00e78817f8870c19c40b872b1" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#9989;</span><span class="ulb-txt">Notion Siri X Checklist</span></a><a class="ulb-item" href="https://app.notion.com/p/One-Piece-Hub-Live-Notion-Mirror-442514f00e78810db517edb966da3496" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#9875;</span><span class="ulb-txt">Notion One Piece Mirror</span></a></div><div class="ulb-panel" role="tabpanel" id="ulbPanelGithub" aria-labelledby="ulbTabGithub"><a class="ulb-item" href="https://grabeials.github.io/siri-x-hub/" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#127760;</span><span class="ulb-txt">GitHub Pages (Siri X Live)</span></a><a class="ulb-item" href="https://github.com/grabeials/siri-x-hub" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#128187;</span><span class="ulb-txt">GitHub Repo (Siri X)</span></a><a class="ulb-item" href="https://drive.google.com/drive/folders/1_rjS-9f_PGxetpCY_Bwm2dicY-YepCPA" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#128193;</span><span class="ulb-txt">Drive HTML Hub</span></a></div><div class="ulb-panel" role="tabpanel" id="ulbPanelDrive" aria-labelledby="ulbTabDrive"><a class="ulb-item" href="https://drive.google.com/file/d/1XQh_6_wyOD3o8mO1jmPF7GInttTj27BN/view" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#128196;</span><span class="ulb-txt">This File on Drive</span></a><a class="ulb-item" href="https://drive.google.com/drive/folders/1_rjS-9f_PGxetpCY_Bwm2dicY-YepCPA" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#128193;</span><span class="ulb-txt">My Drive HTMLs<span class="ulb-sub">HTML Sync Files</span></span></a><a class="ulb-item" href="https://docs.google.com/document/d/1HNgbjpYvxeSZXJ7ajijQFJ_Sl4PMEjxv7tFYSbEdjAY/edit" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#127753;</span><span class="ulb-txt">Main Work Bridge Part 13</span></a><a class="ulb-item" href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#128188;</span><span class="ulb-txt">Google Drive Home</span></a></div></div><div class="ulb-hint"><span>Swipe left / right</span><span class="ulb-dots" aria-hidden="true"><span class="ulb-dot is-active" data-ulb-dot="0"></span><span class="ulb-dot" data-ulb-dot="1"></span><span class="ulb-dot" data-ulb-dot="2"></span></span></div></nav></div></div></div></div>
 <script id="unified-links-bar-js">
 (function(){
