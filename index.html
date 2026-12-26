@@ -793,6 +793,232 @@ nav.master-tabs.grouped-nav .master-tab-btn.tab-done:not(.active) {
   .nav-group-label { min-width: 0; }
 }
 
+
+/* === SPLIT / FULL-SCREEN + MINI-VIEW MODE SWITCHER === */
+body.vm-full-sim, body.vm-full-tab {
+  overflow-x: hidden;
+}
+.view-mode-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  background: rgba(18, 23, 34, 0.94);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  -webkit-text-size-adjust: 100%;
+}
+.vm-label {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.vm-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.vm-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--card-2);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 6px 11px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  line-height: 1.2;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+.vm-btn:active { transform: scale(0.97); }
+.vm-btn.active {
+  background: linear-gradient(135deg, #007aff, #5856d6);
+  border-color: rgba(88, 86, 214, 0.85);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 122, 255, 0.28);
+}
+
+/* Floating Mini View control bar (shown only in split modes) */
+.mini-view-bar {
+  display: none;
+  position: fixed;
+  z-index: 1200;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  background: rgba(20, 26, 40, 0.96);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(77, 163, 255, 0.55);
+  border-bottom: 1px solid var(--border);
+  border-radius: 16px 16px 0 0;
+  box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.45);
+}
+body.vm-full-sim .mini-view-bar,
+body.vm-full-tab .mini-view-bar {
+  display: flex;
+}
+.mv-title {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #cfe4ff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 1;
+}
+.mv-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.mv-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f4f7fc;
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  line-height: 1.2;
+}
+.mv-btn-swap {
+  background: rgba(0, 122, 255, 0.25);
+  border-color: rgba(77, 163, 255, 0.55);
+  color: #cfe4ff;
+}
+.mv-btn-exit {
+  background: rgba(255, 107, 107, 0.2);
+  border-color: rgba(255, 107, 107, 0.45);
+  color: #ffb8b8;
+}
+
+/* Portrait iPhone Safari default: Mini View docked cleanly at bottom */
+body.vm-full-sim {
+  padding-bottom: calc(36vh + 58px + env(safe-area-inset-bottom));
+}
+body.vm-full-tab {
+  padding-bottom: calc(40vh + 58px + env(safe-area-inset-bottom));
+}
+body.vm-mini-collapsed.vm-full-sim,
+body.vm-mini-collapsed.vm-full-tab {
+  padding-bottom: calc(64px + env(safe-area-inset-bottom));
+}
+
+body.vm-full-sim #panel-iftttsim {
+  display: block !important;
+}
+body.vm-full-sim .master-panel.is-mini-tab,
+body.vm-full-tab #panel-iftttsim {
+  display: block !important;
+  position: fixed !important;
+  z-index: 1100;
+  left: max(8px, env(safe-area-inset-left));
+  right: max(8px, env(safe-area-inset-right));
+  bottom: max(8px, env(safe-area-inset-bottom));
+  height: 36vh;
+  max-height: 36vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--bg-elev);
+  border: 1px solid rgba(77, 163, 255, 0.45);
+  border-top: 0;
+  border-radius: 0 0 16px 16px;
+  padding: 10px 12px 14px 12px;
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.65);
+  margin: 0 !important;
+}
+body.vm-full-tab #panel-iftttsim {
+  height: 40vh;
+  max-height: 40vh;
+}
+body.vm-full-tab #panel-iftttsim .ifttt-hero {
+  padding: 8px 10px;
+  margin-bottom: 8px;
+}
+body.vm-full-tab #panel-iftttsim .ifttt-stage-grid {
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+body.vm-full-tab #panel-iftttsim .ios-phone-screen {
+  height: 540px;
+}
+body.vm-full-sim .mini-view-bar {
+  left: max(8px, env(safe-area-inset-left));
+  right: max(8px, env(safe-area-inset-right));
+  bottom: calc(36vh + max(8px, env(safe-area-inset-bottom)));
+}
+body.vm-full-tab .mini-view-bar {
+  left: max(8px, env(safe-area-inset-left));
+  right: max(8px, env(safe-area-inset-right));
+  bottom: calc(40vh + max(8px, env(safe-area-inset-bottom)));
+}
+body.vm-mini-collapsed .mini-view-bar {
+  bottom: max(10px, env(safe-area-inset-bottom)) !important;
+  border-radius: 999px !important;
+  border-bottom: 1px solid rgba(77, 163, 255, 0.55) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55) !important;
+}
+body.vm-mini-collapsed.vm-full-sim .master-panel.is-mini-tab,
+body.vm-mini-collapsed.vm-full-tab #panel-iftttsim {
+  display: none !important;
+}
+
+/* Landscape / Desktop (>= 920px): Mini View docks as crisp right-side rail */
+@media (min-width: 920px) {
+  body.vm-full-sim,
+  body.vm-full-tab {
+    padding-bottom: max(28px, env(safe-area-inset-bottom));
+    padding-right: calc(368px + env(safe-area-inset-right));
+  }
+  body.vm-mini-collapsed.vm-full-sim,
+  body.vm-mini-collapsed.vm-full-tab {
+    padding-right: env(safe-area-inset-right);
+  }
+  body.vm-full-sim .master-panel.is-mini-tab,
+  body.vm-full-tab #panel-iftttsim {
+    left: auto;
+    right: max(14px, env(safe-area-inset-right));
+    top: 108px;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    width: 344px;
+    height: auto;
+    max-height: none;
+  }
+  body.vm-full-sim .mini-view-bar,
+  body.vm-full-tab .mini-view-bar {
+    left: auto;
+    right: max(14px, env(safe-area-inset-right));
+    top: 66px;
+    bottom: auto;
+    width: 344px;
+  }
+  body.vm-mini-collapsed .mini-view-bar {
+    top: auto !important;
+    bottom: max(16px, env(safe-area-inset-bottom)) !important;
+    width: auto !important;
+    min-width: 240px;
+  }
+}
+
 </style>
 <!-- SAFARI_ORIENTATION_FIX -->
 <style id="safari-orientation-fix">
@@ -909,6 +1135,14 @@ nav.master-tabs.grouped-nav .master-tab-btn.tab-done:not(.active) {
     </div>
   </header>
 
+  <div class="view-mode-bar" id="viewModeBar" role="group" aria-label="Layout View Mode">
+    <span class="vm-label">View</span>
+    <div class="vm-pills">
+      <button type="button" class="vm-btn active" data-view-mode="normal">Normal</button>
+      <button type="button" class="vm-btn" data-view-mode="full-sim">Full Sim + Mini Tab</button>
+      <button type="button" class="vm-btn" data-view-mode="full-tab">Full Tab + Mini Sim</button>
+    </div>
+  </div>
   <nav class="master-tabs grouped-nav" role="tablist" aria-label="Siri X Master Hub Navigation">
     <div class="nav-group nav-group-active">
       <span class="nav-group-label">Build Now</span>
@@ -3277,6 +3511,15 @@ Tap the Play button inside the iPhone dock (or "Run Mock Flow") to animate all 1
 
 </div>
 
+<div class="mini-view-bar" id="miniViewBar" aria-label="Mini View Controls">
+  <span class="mv-title" id="miniViewTitle">Mini View</span>
+  <div class="mv-actions">
+    <button type="button" class="mv-btn mv-btn-swap" id="miniSwapBtn" title="Swap Full and Mini views">&#8644; Swap</button>
+    <button type="button" class="mv-btn" id="miniCollapseBtn" title="Minimize or restore Mini View">&#8722;</button>
+    <button type="button" class="mv-btn mv-btn-exit" id="miniExitBtn" title="Exit Split View">&#10005;</button>
+  </div>
+</div>
+
 <div class="toast" id="hubToast" role="status" aria-live="polite">Copied!</div>
 
 <script>
@@ -3907,6 +4150,122 @@ Tap the Play button inside the iPhone dock (or "Run Mock Flow") to animate all 1
   }
   runBtn.addEventListener("click", startRun);
   if (playBtn) playBtn.addEventListener("click", startRun);
+})();
+</script>
+
+
+<script>
+(function() {
+  "use strict";
+  var body = document.body;
+  var vmBtns = document.querySelectorAll("[data-view-mode]");
+  var miniTitle = document.getElementById("miniViewTitle");
+  var miniSwapBtn = document.getElementById("miniSwapBtn");
+  var miniCollapseBtn = document.getElementById("miniCollapseBtn");
+  var miniExitBtn = document.getElementById("miniExitBtn");
+  if (!vmBtns.length || !miniTitle) return;
+
+  var currentMode = "normal";
+  var lastRegularTab = "steps12";
+  var collapsed = false;
+
+  var TAB_NAMES = {
+    steps12: "1. Steps 1-2",
+    iftttsim: "2. Simulator",
+    steps37: "3. Steps 3-7",
+    overview: "4. Overview",
+    visualkit: "5. Visual Kit",
+    blueprint: "6. Blueprint",
+    troubleshooting: "7. Fixes",
+    prompts: "8. Prompts",
+    agentplans: "9. Plans",
+    freeform: "10. Freeform (Done)"
+  };
+
+  function clearMiniMarkers() {
+    var old = document.querySelectorAll(".master-panel.is-mini-tab");
+    for (var i = 0; i < old.length; i++) old[i].classList.remove("is-mini-tab");
+  }
+
+  function applyMode(mode) {
+    currentMode = mode;
+    body.classList.remove("vm-normal", "vm-full-sim", "vm-full-tab", "vm-mini-collapsed");
+    clearMiniMarkers();
+
+    for (var i = 0; i < vmBtns.length; i++) {
+      vmBtns[i].classList.toggle("active", vmBtns[i].getAttribute("data-view-mode") === mode);
+    }
+
+    if (mode === "normal") {
+      collapsed = false;
+      miniCollapseBtn.textContent = "\u2212";
+      body.classList.add("vm-normal");
+      return;
+    }
+
+    if (mode === "full-sim") {
+      body.classList.add("vm-full-sim");
+      var regPanel = document.getElementById("panel-" + lastRegularTab);
+      if (regPanel) regPanel.classList.add("is-mini-tab");
+      miniTitle.textContent = "Mini: " + (TAB_NAMES[lastRegularTab] || "Tab");
+    } else if (mode === "full-tab") {
+      body.classList.add("vm-full-tab");
+      miniTitle.textContent = "Mini: 2. Simulator";
+      /* Ensure the regular tab is visible as active primary panel */
+      var pReg = document.getElementById("panel-" + lastRegularTab);
+      var pSim = document.getElementById("panel-iftttsim");
+      if (pSim) pSim.classList.remove("active");
+      if (pReg) pReg.classList.add("active");
+    }
+
+    if (collapsed) {
+      body.classList.add("vm-mini-collapsed");
+      miniCollapseBtn.textContent = "+";
+    } else {
+      miniCollapseBtn.textContent = "\u2212";
+    }
+  }
+
+  for (var b = 0; b < vmBtns.length; b++) {
+    vmBtns[b].addEventListener("click", function() {
+      collapsed = false;
+      applyMode(this.getAttribute("data-view-mode"));
+    });
+  }
+
+  miniSwapBtn.addEventListener("click", function() {
+    collapsed = false;
+    applyMode(currentMode === "full-sim" ? "full-tab" : "full-sim");
+  });
+
+  miniCollapseBtn.addEventListener("click", function() {
+    collapsed = !collapsed;
+    body.classList.toggle("vm-mini-collapsed", collapsed);
+    miniCollapseBtn.textContent = collapsed ? "+" : "\u2212";
+  });
+
+  miniExitBtn.addEventListener("click", function() {
+    applyMode("normal");
+  });
+
+  /* Track selected regular tab so Split Mode always pairs the right tab */
+  var allTabBtns = document.querySelectorAll(".master-tab-btn");
+  for (var t = 0; t < allTabBtns.length; t++) {
+    allTabBtns[t].addEventListener("click", function() {
+      var key = this.getAttribute("data-master-tab");
+      if (key && key !== "iftttsim") {
+        lastRegularTab = key;
+        if (currentMode === "full-sim") {
+          clearMiniMarkers();
+          var regPanel = document.getElementById("panel-" + lastRegularTab);
+          if (regPanel) regPanel.classList.add("is-mini-tab");
+          miniTitle.textContent = "Mini: " + (TAB_NAMES[lastRegularTab] || "Tab");
+        }
+      }
+    });
+  }
+
+  body.classList.add("vm-normal");
 })();
 </script>
 
