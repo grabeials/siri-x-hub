@@ -1007,6 +1007,65 @@ body.vm-full-sim, body.vm-full-tab {
   padding-bottom: calc(64px + env(safe-area-inset-bottom));
 }
 
+
+/* === MINECRAFT-STYLE SPLASH TEXT === */
+.mc-splash-wrap {
+  display: inline-block;
+  margin-left: 8px;
+  vertical-align: middle;
+  max-width: 100%;
+}
+.mc-splash {
+  display: inline-block;
+  color: #ffe14d;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  text-shadow: 2px 2px 0 #3f3400, 0 0 10px rgba(250, 204, 21, 0.28);
+  transform-origin: center left;
+  transform: rotate(-8deg);
+  animation: mcSplashPulse 1.15s ease-in-out infinite alternate;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  white-space: nowrap;
+  padding: 2px 4px;
+  border-radius: 6px;
+}
+.mc-splash.pop {
+  animation: mcSplashPop 0.26s ease-out 1, mcSplashPulse 1.15s ease-in-out 0.26s infinite alternate;
+}
+@keyframes mcSplashPulse {
+  from { transform: rotate(-8deg) scale(1); }
+  to { transform: rotate(-8deg) scale(1.07); }
+}
+@keyframes mcSplashPop {
+  0% { transform: rotate(-8deg) scale(0.84); opacity: 0.55; }
+  65% { transform: rotate(-6deg) scale(1.18); opacity: 1; }
+  100% { transform: rotate(-8deg) scale(1); opacity: 1; }
+}
+@media (max-width: 600px) {
+  .mc-splash-wrap {
+    display: block;
+    margin: 4px 0 2px 0;
+  }
+  .mc-splash {
+    font-size: 0.74rem;
+    transform: rotate(-3.5deg);
+    white-space: normal;
+    line-height: 1.25;
+  }
+  @keyframes mcSplashPulse {
+    from { transform: rotate(-3.5deg) scale(1); }
+    to { transform: rotate(-3.5deg) scale(1.05); }
+  }
+  @keyframes mcSplashPop {
+    0% { transform: rotate(-3.5deg) scale(0.88); opacity: 0.55; }
+    65% { transform: rotate(-2deg) scale(1.12); opacity: 1; }
+    100% { transform: rotate(-3.5deg) scale(1); opacity: 1; }
+  }
+}
+
 </style>
 <!-- SAFARI_ORIENTATION_FIX -->
 <style id="safari-orientation-fix">
@@ -1112,6 +1171,7 @@ body.vm-full-sim, body.vm-full-tab {
   <header class="hub-header">
     <div class="hub-title-row">
       <h1>Siri X Master Hub</h1>
+      <span class="mc-splash-wrap"><button type="button" id="mcSplashText" class="mc-splash" title="Tap for another splash text!" style="background:transparent;border:0;">Also try Shortcuts!</button></span>
       <span class="pill green">All 4 Guides Merged</span>
     </div>
     <p class="hub-sub">Self-contained dark-mode master reference for iPhone Shortcuts, Apple Freeform (Muse hatch:// flow, NO Claude gate), Visual Kit, Blueprint, Troubleshooting, Prompts, and Agent Plans.</p>
@@ -4356,6 +4416,30 @@ Tap the Play button inside the iPhone dock (or "Run Mock Flow") to animate all 1
   }
 
   body.classList.add("vm-normal");
+})();
+</script>
+
+
+<script>
+(function() {
+  "use strict";
+  var el = document.getElementById("mcSplashText");
+  if (!el) return;
+  var SPLASHES = ["Also try Shortcuts!", "14 actions deep!", "Zero IFTTT credits burned!", "Grand Line automation!", "Gear 5 workflow energy!", "Shipped on iPhone Safari!", "PiP mode activated!", "Now with 100% more vibes!", "Built with pure HTML!", "No CDNs needed!", "Wait to return!", "Append Ok to Ai Council!", "Hey Siri, roll out!", "One Piece of clean code!", "King of the Shortcuts!", "Vibe coding certified!", "Ask DeepSeek Ok!", "Dark mode by default!", "Light mode exact match!", "Liquid glass aesthetic!", "Zero webhooks harmed!", "Locally simulated!", "Tap me for another!", "Ctrl+C, Ctrl+V hero!", "No em-dashes allowed!", "EOF_MARKER intact!", "Powered by pure curiosity!", "Built between snacks!", "Shortcut wizardry!", "Titanium bezel approved!", "Dynamic Island ready!", "Copy button never wraps!", "Safe-area respected!", "Portrait and landscape!", "Drag that miniplayer!", "YouTube PiP vibes!", "100% single file!", "GitHub Pages live!", "Built status verified!", "Drive raw HTML safe!", "Not a Google Doc!", "All aboard the Going Merry!", "Thousand Sunny UI!", "Devil Fruit: Code-Code!", "Observation Haki for bugs!", "Conqueror's Haki deploys!", "Find the One Prompt!", "New World workflows!", "Prompt engineering lvl 99!", "Token budget friendly!", "Zero hallucinations zone!", "Clean commits only!", "Push to main with confidence!", "Shipped before midnight!", "Rubber band architecture!", "Stretch goals achieved!", "Tab #1 stays winning!", "Build Now > Reference > Done!", "Clipboard locked and loaded!", "Quick Look approved!", "Grok Bot on standby!", "Claude checked the vibe!", "ChatGPT on speed dial!", "Gemini runs the helm!", "Perplexity brings receipts!", "Copilot opened cleanly!", "ClickUp standing by!", "Ask for Text with Prompt!", "Never skips a semicolon!", "Pixel-peeped screenshots!", "Zero clutter energy!", "Minimalist max power!", "Touch-friendly buttons!", "Fast on cellular too!", "Offline-ready HTML!", "Instant page load!", "No frameworks required!", "Vanilla JS forever!", "CSS variables rule!", "Smooth 60fps pulse!", "Minecraft splash energy!", "Crafted in dark mode!", "Redstone but on iOS!", "Command block: Siri X!", "Zero lag, max swag!", "Keep calm and ship it!", "Bug free since just now!", "More splash texts inside!", "Secret #89 unlocked!", "Stay curious, builder!", "Weekend plan assembled!", "Level up your shortcut!", "Automation hits different!", "Clean UX wins every time!", "From sketch to live site!", "Ready for the next quest!", "Always test the edge case!", "High signal, zero noise!", "Made to actually use!", "You found splash #100!"];
+  var lastIdx = -1;
+  function pick(animate) {
+    var idx = Math.floor(Math.random() * SPLASHES.length);
+    if (SPLASHES.length > 1 && idx === lastIdx) idx = (idx + 1) % SPLASHES.length;
+    lastIdx = idx;
+    el.textContent = SPLASHES[idx];
+    if (animate) {
+      el.classList.remove("pop");
+      void el.offsetWidth;
+      el.classList.add("pop");
+    }
+  }
+  el.addEventListener("click", function() { pick(true); });
+  pick(false);
 })();
 </script>
 
