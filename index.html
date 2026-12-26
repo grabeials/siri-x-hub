@@ -621,6 +621,581 @@
   .merged-source .node-card { background: var(--card-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px; margin-bottom: 8px; }
   .merged-source .gotcha-item { background: rgba(245,176,65,0.08); border: 1px solid rgba(245,176,65,0.3); border-radius: var(--radius-sm); padding: 10px 12px; margin-bottom: 8px; }
   .merged-source .callout { background: rgba(77,163,255,0.08); border-left: 3px solid var(--accent); padding: 10px 12px; border-radius: 6px; margin: 10px 0; }
+
+/* === INTERACTIVE SIMULATOR (MOCK IFTTT) - DARK MODE IPHONE 17 SIDE-VIEW === */
+#panel-iftttsim {
+  -webkit-text-size-adjust: 100%;
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+}
+.ifttt-hero {
+  background: linear-gradient(145deg, rgba(28,36,54,0.95), rgba(16,21,32,0.98));
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.ifttt-hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.ifttt-title-wrap h2 {
+  margin: 0 0 4px 0;
+  font-size: 1.15rem;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+.ifttt-title-wrap p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.ifttt-mock-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(46, 204, 113, 0.14);
+  border: 1px solid rgba(46, 204, 113, 0.45);
+  color: #6ef2a4;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.ifttt-mock-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2ecc71;
+  box-shadow: 0 0 8px rgba(46, 204, 113, 0.9);
+}
+.ifttt-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  align-items: center;
+}
+.ifttt-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--card-2);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+}
+.ifttt-btn:active { transform: scale(0.97); }
+.ifttt-btn-primary {
+  background: linear-gradient(135deg, #2d7ff9, #6b5bf2);
+  border-color: rgba(124, 108, 246, 0.7);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(77, 163, 255, 0.25);
+}
+.ifttt-btn-primary:hover { filter: brightness(1.08); }
+.ifttt-btn-primary:disabled { opacity: 0.65; cursor: not-allowed; }
+.ifttt-copy-btn {
+  appearance: none;
+  background: rgba(77, 163, 255, 0.14);
+  border: 1px solid rgba(77, 163, 255, 0.45);
+  color: #a8d2ff;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.ifttt-copy-btn.copied {
+  background: rgba(46, 204, 113, 0.2);
+  border-color: rgba(46, 204, 113, 0.6);
+  color: #7bf5ad;
+}
+.ifttt-stage-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 410px) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+@media (max-width: 920px) {
+  .ifttt-stage-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.iphone17-wrap {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+.iphone17-bezel {
+  position: relative;
+  width: 100%;
+  max-width: 392px;
+  border-radius: 48px;
+  padding: 11px;
+  background: linear-gradient(155deg, #4b525f 0%, #262b35 30%, #171b22 65%, #3d4452 100%);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.65),
+    inset 0 1px 1px rgba(255, 255, 255, 0.22),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.7);
+}
+.iphone17-side-btn {
+  position: absolute;
+  width: 3px;
+  background: linear-gradient(180deg, #5a6270, #232730);
+  border-radius: 2px;
+}
+.iphone17-side-action { left: -3px; top: 96px; height: 26px; }
+.iphone17-side-volup { left: -3px; top: 140px; height: 48px; }
+.iphone17-side-voldn { left: -3px; top: 198px; height: 48px; }
+.iphone17-side-pwr { right: -3px; top: 162px; height: 74px; }
+.iphone17-screen {
+  background: linear-gradient(180deg, #070a10 0%, #0d121d 100%);
+  border-radius: 38px;
+  padding: 12px 12px 16px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  min-height: 620px;
+  display: flex;
+  flex-direction: column;
+}
+.iphone17-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 10px 8px 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #f4f7fc;
+}
+.iphone17-island {
+  width: 112px;
+  height: 28px;
+  border-radius: 999px;
+  background: #020305;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 9px;
+  transition: width 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.iphone17-island.running {
+  width: 152px;
+  border-color: rgba(77, 163, 255, 0.7);
+  box-shadow: 0 0 18px rgba(77, 163, 255, 0.35);
+}
+.island-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2ecc71;
+  transition: background 0.2s ease;
+}
+.iphone17-island.running .island-dot {
+  background: #4da3ff;
+  animation: islandPulse 0.9s infinite alternate;
+}
+.island-label {
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #c8d6ee;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@keyframes islandPulse {
+  from { transform: scale(0.85); opacity: 0.7; }
+  to { transform: scale(1.2); opacity: 1; }
+}
+.sc-app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 6px 12px 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  margin-bottom: 10px;
+}
+.sc-app-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+.sc-app-title {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #f4f7fc;
+  line-height: 1.15;
+}
+.sc-app-sub {
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+.sc-run-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #9ecaff;
+  background: rgba(77, 163, 255, 0.14);
+  border: 1px solid rgba(77, 163, 255, 0.35);
+  border-radius: 999px;
+  padding: 4px 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.ifttt-flow-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  flex: 1;
+}
+.ifttt-connector {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 18px;
+  position: relative;
+}
+.ifttt-connector::before {
+  content: "";
+  width: 2px;
+  height: 100%;
+  background: rgba(124, 145, 184, 0.35);
+}
+.ifttt-connector.active::before {
+  background: #4da3ff;
+  box-shadow: 0 0 8px rgba(77, 163, 255, 0.8);
+}
+.ifttt-connector span {
+  position: absolute;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  background: #0c111b;
+  padding: 0 6px;
+}
+.sc-card {
+  background: rgba(24, 31, 47, 0.96);
+  border: 1px solid #2b3650;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.15s ease;
+}
+.sc-card.disabled {
+  opacity: 0.45;
+  border-style: dashed;
+}
+.sc-card.running {
+  border-color: #4da3ff;
+  box-shadow: 0 0 0 2px rgba(77, 163, 255, 0.28), 0 8px 24px rgba(77, 163, 255, 0.18);
+  transform: translateY(-1px);
+}
+.sc-card.done {
+  border-color: rgba(46, 204, 113, 0.65);
+  box-shadow: 0 0 0 1px rgba(46, 204, 113, 0.25);
+}
+.sc-card.skipped {
+  border-color: rgba(245, 176, 65, 0.45);
+}
+.sc-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 11px;
+  cursor: pointer;
+}
+.sc-card-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  flex: 1;
+}
+.sc-icon-box {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 0.85rem;
+}
+.sc-icon-if { background: rgba(124, 108, 246, 0.22); border: 1px solid rgba(124, 108, 246, 0.45); }
+.sc-icon-text { background: rgba(245, 176, 65, 0.18); border: 1px solid rgba(245, 176, 65, 0.45); }
+.sc-icon-notes { background: rgba(255, 209, 102, 0.18); border: 1px solid rgba(255, 209, 102, 0.45); }
+.sc-icon-append { background: rgba(46, 204, 113, 0.18); border: 1px solid rgba(46, 204, 113, 0.45); }
+.sc-icon-wait { background: rgba(77, 163, 255, 0.18); border: 1px solid rgba(77, 163, 255, 0.45); }
+.sc-card-meta { min-width: 0; }
+.sc-kicker {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #8fb8ff;
+}
+.sc-name {
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sc-summary {
+  font-size: 0.72rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sc-card-right {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+.sc-chevron {
+  font-size: 0.7rem;
+  color: var(--muted);
+  transition: transform 0.2s ease;
+}
+.sc-card.expanded .sc-chevron { transform: rotate(180deg); }
+.ios-switch {
+  position: relative;
+  display: inline-block;
+  width: 36px;
+  height: 21px;
+  flex-shrink: 0;
+}
+.ios-switch input { opacity: 0; width: 0; height: 0; }
+.ios-slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background: #33405c;
+  border-radius: 999px;
+  transition: background 0.18s ease;
+}
+.ios-slider::before {
+  content: "";
+  position: absolute;
+  height: 15px;
+  width: 15px;
+  left: 3px;
+  bottom: 3px;
+  background: #ffffff;
+  border-radius: 50%;
+  transition: transform 0.18s ease;
+}
+.ios-switch input:checked + .ios-slider { background: #2ecc71; }
+.ios-switch input:checked + .ios-slider::before { transform: translateX(15px); }
+.sc-card-body {
+  display: none;
+  padding: 0 11px 11px 11px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(14, 19, 30, 0.7);
+}
+.sc-card.expanded .sc-card-body { display: block; }
+.sc-param-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.sc-token {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  background: rgba(77, 163, 255, 0.16);
+  border: 1px solid rgba(77, 163, 255, 0.38);
+  color: #cfe4ff;
+  padding: 3px 7px;
+  border-radius: 7px;
+}
+.sc-token-amber {
+  background: rgba(245, 176, 65, 0.16);
+  border-color: rgba(245, 176, 65, 0.4);
+  color: #ffdca2;
+}
+.sc-token-green {
+  background: rgba(46, 204, 113, 0.15);
+  border-color: rgba(46, 204, 113, 0.4);
+  color: #9df7c1;
+}
+.sc-input {
+  width: 100%;
+  margin-top: 7px;
+  background: #0a0f18;
+  border: 1px solid #303d5a;
+  color: var(--text);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  line-height: 1.35;
+  resize: vertical;
+  min-height: 54px;
+}
+.sc-input:focus { outline: none; border-color: var(--accent); }
+.iphone17-home-bar {
+  width: 120px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.32);
+  margin: 14px auto 2px auto;
+}
+.ifttt-side-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.ifttt-panel-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 15px;
+}
+.ifttt-panel-card h3 {
+  margin: 0 0 8px 0;
+  font-size: 0.96rem;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ifttt-progress-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: #101520;
+  border: 1px solid #263148;
+  overflow: hidden;
+  margin: 8px 0 10px 0;
+}
+.ifttt-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #4da3ff, #2ecc71);
+  transition: width 0.3s ease;
+}
+.ifttt-note-preview {
+  background: #10141f;
+  border: 1px solid #35415e;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.ifttt-note-bar {
+  background: linear-gradient(90deg, rgba(245, 176, 65, 0.2), rgba(245, 176, 65, 0.08));
+  border-bottom: 1px solid rgba(245, 176, 65, 0.25);
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #ffd88d;
+}
+.ifttt-note-body {
+  margin: 0;
+  padding: 12px;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: #e4ebf7;
+  white-space: pre-wrap;
+  word-break: break-word;
+  min-height: 112px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+.ifttt-log {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.76rem;
+  max-height: 165px;
+  overflow-y: auto;
+}
+.ifttt-log-item {
+  padding: 6px 9px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: #d6e0f0;
+  line-height: 1.35;
+}
+.ifttt-log-item.ok { border-color: rgba(46, 204, 113, 0.35); background: rgba(46, 204, 113, 0.08); }
+.ifttt-log-item.warn { border-color: rgba(245, 176, 65, 0.35); background: rgba(245, 176, 65, 0.08); }
+.ifttt-log-item.info { border-color: rgba(77, 163, 255, 0.35); background: rgba(77, 163, 255, 0.08); }
+.ifttt-copy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+.ifttt-copy-tile {
+  background: #101520;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ifttt-copy-tile code {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: #cfe4ff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ifttt-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ifttt-check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 0.82rem;
+  color: #dce5f5;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.ifttt-check-row input[type="checkbox"] {
+  margin-top: 2px;
+  width: 16px;
+  height: 16px;
+  accent-color: #2ecc71;
+  flex-shrink: 0;
+}
+
 </style>
 <!-- SAFARI_ORIENTATION_FIX -->
 <style id="safari-orientation-fix">
@@ -747,6 +1322,7 @@
     <button type="button" class="master-tab-btn" role="tab" aria-selected="false" data-master-tab="troubleshooting">7. Troubleshooting</button>
     <button type="button" class="master-tab-btn" role="tab" aria-selected="false" data-master-tab="prompts">8. Prompts</button>
     <button type="button" class="master-tab-btn" role="tab" aria-selected="false" data-master-tab="agentplans">9. Agent Plans</button>
+    <button type="button" class="master-tab-btn" role="tab" aria-selected="false" data-master-tab="iftttsim">10. Interactive Simulator (Mock IFTTT)</button>
   </nav>
 
   <!-- ==================== TAB 1: FREEFORM COPY GUIDE (DEFAULT MAIN) ==================== -->
@@ -2783,6 +3359,285 @@ PROMPT:
     </div>
     </div>
   </section>
+
+  <!-- ==================== TAB 10: INTERACTIVE SIMULATOR (MOCK IFTTT) ==================== -->
+  <section class="master-panel" id="panel-iftttsim" role="tabpanel">
+    <div class="ifttt-hero">
+      <div class="ifttt-hero-top">
+        <div class="ifttt-title-wrap">
+          <h2>Interactive Simulator (Mock IFTTT)</h2>
+          <p>Dark-mode iPhone 17 Shortcuts side-view editor modeling the exact <strong>Siri X</strong> "If This -&gt; Then That" flow. Zero external images, zero webhooks, zero credits used.</p>
+        </div>
+        <span class="ifttt-mock-pill"><span class="ifttt-mock-dot"></span>Mock / Local Only (0 IFTTT Credits)</span>
+      </div>
+      <div class="ifttt-controls">
+        <button type="button" class="ifttt-btn ifttt-btn-primary" id="iftttRunBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg>
+          Run Mock Flow
+        </button>
+        <button type="button" class="ifttt-btn" id="iftttResetBtn">Reset</button>
+        <button type="button" class="ifttt-btn" id="iftttExpandAllBtn">Expand All</button>
+        <button type="button" class="ifttt-btn" id="iftttCollapseAllBtn">Collapse All</button>
+      </div>
+    </div>
+
+    <div class="ifttt-stage-grid">
+      <div class="iphone17-wrap">
+        <div class="iphone17-bezel" aria-label="Interactive iPhone 17 Shortcuts Simulator">
+          <div class="iphone17-side-btn iphone17-side-action"></div>
+          <div class="iphone17-side-btn iphone17-side-volup"></div>
+          <div class="iphone17-side-btn iphone17-side-voldn"></div>
+          <div class="iphone17-side-btn iphone17-side-pwr"></div>
+
+          <div class="iphone17-screen">
+            <div class="iphone17-statusbar">
+              <span id="iftttClock">9:41</span>
+              <div class="iphone17-island" id="iftttIsland">
+                <span class="island-dot"></span>
+                <span class="island-label" id="iftttIslandText">Siri X Ready</span>
+                <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.5" fill="#182133" stroke="#364666" stroke-width="1"/><circle cx="6" cy="6" r="1.8" fill="#0c1220"/></svg>
+              </div>
+              <span style="display:inline-flex;align-items:center;gap:4px;">
+                <svg width="14" height="10" viewBox="0 0 16 12" fill="#f4f7fc" aria-hidden="true"><rect x="0" y="8" width="2.5" height="4" rx="0.8"/><rect x="4" y="6" width="2.5" height="6" rx="0.8"/><rect x="8" y="3" width="2.5" height="9" rx="0.8"/><rect x="12" y="0" width="2.5" height="12" rx="0.8"/></svg>
+                <svg width="20" height="10" viewBox="0 0 24 12" aria-hidden="true"><rect x="0.5" y="1" width="20" height="10" rx="2.5" fill="none" stroke="#f4f7fc" stroke-width="1.2"/><rect x="2.2" y="2.7" width="14.5" height="6.6" rx="1.2" fill="#2ecc71"/><rect x="21.5" y="4" width="2" height="4" rx="1" fill="#f4f7fc"/></svg>
+              </span>
+            </div>
+
+            <div class="sc-app-header">
+              <div class="sc-app-brand">
+                <svg width="30" height="30" viewBox="0 0 36 36" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="sxOrbGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#4da3ff"/>
+                      <stop offset="55%" stop-color="#7c6cf6"/>
+                      <stop offset="100%" stop-color="#2ecc71"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="36" height="36" rx="10" fill="url(#sxOrbGrad)"/>
+                  <path d="M11 23 L18 10 L25 23 M14 19 H22" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                </svg>
+                <div>
+                  <div class="sc-app-title">Siri X</div>
+                  <div class="sc-app-sub">If This -&gt; Then That Flow</div>
+                </div>
+              </div>
+              <span class="sc-run-badge" id="iftttPhoneState">Idle</span>
+            </div>
+
+            <div class="ifttt-flow-list" id="iftttFlowList">
+              <div class="sc-card expanded" data-step="0" id="iftttCard0">
+                <div class="sc-card-head" data-toggle-card="0">
+                  <div class="sc-card-left">
+                    <div class="sc-icon-box sc-icon-if">IF</div>
+                    <div class="sc-card-meta">
+                      <div class="sc-kicker">IF (Trigger)</div>
+                      <div class="sc-name">Voice / Shortcut Run</div>
+                      <div class="sc-summary">"Hey Siri, X" with mock prompt</div>
+                    </div>
+                  </div>
+                  <div class="sc-card-right">
+                    <label class="ios-switch" title="Toggle step ON/OFF" onclick="event.stopPropagation();">
+                      <input type="checkbox" checked data-step-enabled="0">
+                      <span class="ios-slider"></span>
+                    </label>
+                    <span class="sc-chevron">&#9660;</span>
+                  </div>
+                </div>
+                <div class="sc-card-body">
+                  <div class="sc-param-row">
+                    <span class="sc-token">Shortcut Input</span>
+                    <button type="button" class="ifttt-copy-btn" data-copy-val="Hey Siri, X">Copy Trigger</button>
+                  </div>
+                  <label for="iftttPromptInput" style="display:block;font-size:0.7rem;color:var(--muted);margin-top:8px;">Editable Mock Prompt (passed as Shortcut Input):</label>
+                  <textarea id="iftttPromptInput" class="sc-input">Summarize our top 3 action items for the weekend plan and list any blockers.</textarea>
+                </div>
+              </div>
+
+              <div class="ifttt-connector" id="iftttConn1"><span>THEN 1</span></div>
+
+              <div class="sc-card" data-step="1" id="iftttCard1">
+                <div class="sc-card-head" data-toggle-card="1">
+                  <div class="sc-card-left">
+                    <div class="sc-icon-box sc-icon-text">T</div>
+                    <div class="sc-card-meta">
+                      <div class="sc-kicker">THEN 1 (Text)</div>
+                      <div class="sc-name">Format Prompt Text</div>
+                      <div class="sc-summary">Prompt: [Shortcut Input]</div>
+                    </div>
+                  </div>
+                  <div class="sc-card-right">
+                    <label class="ios-switch" title="Toggle step ON/OFF" onclick="event.stopPropagation();">
+                      <input type="checkbox" checked data-step-enabled="1">
+                      <span class="ios-slider"></span>
+                    </label>
+                    <span class="sc-chevron">&#9660;</span>
+                  </div>
+                </div>
+                <div class="sc-card-body">
+                  <div class="sc-param-row">
+                    <span><span class="sc-token sc-token-amber">Prompt:</span> <span class="sc-token">[Shortcut Input]</span></span>
+                    <button type="button" class="ifttt-copy-btn" data-copy-val="Prompt:">Copy Prompt:</button>
+                  </div>
+                  <div style="font-size:0.7rem;color:var(--muted);margin-top:6px;">iPhone Shortcuts action: <strong>Text</strong>. Keeps the prefix exact so Apple Notes stays structured for later copy-back.</div>
+                </div>
+              </div>
+
+              <div class="ifttt-connector" id="iftttConn2"><span>THEN 2</span></div>
+
+              <div class="sc-card" data-step="2" id="iftttCard2">
+                <div class="sc-card-head" data-toggle-card="2">
+                  <div class="sc-card-left">
+                    <div class="sc-icon-box sc-icon-notes">F</div>
+                    <div class="sc-card-meta">
+                      <div class="sc-kicker">THEN 2 (Find Notes)</div>
+                      <div class="sc-name">Find Target Apple Note</div>
+                      <div class="sc-summary">Where Name is Ai Council | Limit 1</div>
+                    </div>
+                  </div>
+                  <div class="sc-card-right">
+                    <label class="ios-switch" title="Toggle step ON/OFF" onclick="event.stopPropagation();">
+                      <input type="checkbox" checked data-step-enabled="2">
+                      <span class="ios-slider"></span>
+                    </label>
+                    <span class="sc-chevron">&#9660;</span>
+                  </div>
+                </div>
+                <div class="sc-card-body">
+                  <div class="sc-param-row">
+                    <span class="sc-token sc-token-amber">Name is Ai Council</span>
+                    <button type="button" class="ifttt-copy-btn" data-copy-val="Ai Council">Copy Ai Council</button>
+                  </div>
+                  <div class="sc-param-row">
+                    <span class="sc-token">Sort: Last Modified</span>
+                    <span class="sc-token">Order: Latest First</span>
+                    <span class="sc-token">Limit: 1</span>
+                  </div>
+                  <div style="font-size:0.7rem;color:var(--muted);margin-top:6px;">Exact match only (do not include extra trailing spaces).</div>
+                </div>
+              </div>
+
+              <div class="ifttt-connector" id="iftttConn3"><span>THEN 3</span></div>
+
+              <div class="sc-card" data-step="3" id="iftttCard3">
+                <div class="sc-card-head" data-toggle-card="3">
+                  <div class="sc-card-left">
+                    <div class="sc-icon-box sc-icon-append">+</div>
+                    <div class="sc-card-meta">
+                      <div class="sc-kicker">THEN 3 (Append to Note)</div>
+                      <div class="sc-name">Append [Text] to [Notes]</div>
+                      <div class="sc-summary">Writes staged prompt to Ai Council</div>
+                    </div>
+                  </div>
+                  <div class="sc-card-right">
+                    <label class="ios-switch" title="Toggle step ON/OFF" onclick="event.stopPropagation();">
+                      <input type="checkbox" checked data-step-enabled="3">
+                      <span class="ios-slider"></span>
+                    </label>
+                    <span class="sc-chevron">&#9660;</span>
+                  </div>
+                </div>
+                <div class="sc-card-body">
+                  <div class="sc-param-row">
+                    <span class="sc-token sc-token-green">Append: [Text]</span>
+                    <span class="sc-token sc-token-amber">To: [Notes]</span>
+                  </div>
+                  <div style="font-size:0.7rem;color:var(--muted);margin-top:6px;">Uses magic variables from THEN 1 (<strong>Text</strong>) and THEN 2 (<strong>Notes</strong>). No webhooks required.</div>
+                </div>
+              </div>
+
+              <div class="ifttt-connector" id="iftttConn4"><span>THEN 4</span></div>
+
+              <div class="sc-card" data-step="4" id="iftttCard4">
+                <div class="sc-card-head" data-toggle-card="4">
+                  <div class="sc-card-left">
+                    <div class="sc-icon-box sc-icon-wait">||</div>
+                    <div class="sc-card-meta">
+                      <div class="sc-kicker">THEN 4 (Wait to Return)</div>
+                      <div class="sc-name">Pause &amp; Return Handoff</div>
+                      <div class="sc-summary">Relay chip pauses until you return</div>
+                    </div>
+                  </div>
+                  <div class="sc-card-right">
+                    <label class="ios-switch" title="Toggle step ON/OFF" onclick="event.stopPropagation();">
+                      <input type="checkbox" checked data-step-enabled="4">
+                      <span class="ios-slider"></span>
+                    </label>
+                    <span class="sc-chevron">&#9660;</span>
+                  </div>
+                </div>
+                <div class="sc-card-body">
+                  <div class="sc-param-row">
+                    <span class="sc-token">State: Pause for App Return</span>
+                    <span class="sc-token sc-token-green">Relay Ready</span>
+                  </div>
+                  <div style="font-size:0.7rem;color:var(--muted);margin-top:6px;">Simulates leaving Shortcuts to paste in your AI app, then returning to resume the Siri X handoff.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="iphone17-home-bar" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ifttt-side-col">
+        <div class="ifttt-panel-card">
+          <h3>
+            <span>Simulation Progress</span>
+            <span id="iftttStatusText" style="font-size:0.76rem;color:#8fb8ff;font-weight:700;">Ready (0 / 5 steps)</span>
+          </h3>
+          <div class="ifttt-progress-track">
+            <div class="ifttt-progress-fill" id="iftttProgressFill"></div>
+          </div>
+          <div class="ifttt-note-preview">
+            <div class="ifttt-note-bar">
+              <span>Simulated Apple Notes: Ai Council</span>
+              <button type="button" class="ifttt-copy-btn" id="iftttCopyNoteBtn">Copy Output</button>
+            </div>
+            <pre class="ifttt-note-body" id="iftttNoteOutput">Ai Council (Mock Local Note)
+--------------------------------
+Click "Run Mock Flow" to simulate Siri X appending your prompt here.</pre>
+          </div>
+        </div>
+
+        <div class="ifttt-panel-card">
+          <h3>
+            <span>Exact Field Value Copy Bank</span>
+            <span style="font-size:0.72rem;color:var(--muted);font-weight:600;">iPhone-safe</span>
+          </h3>
+          <div class="ifttt-copy-grid">
+            <div class="ifttt-copy-tile">
+              <code>Prompt:</code>
+              <button type="button" class="ifttt-copy-btn" data-copy-val="Prompt:">Copy</button>
+            </div>
+            <div class="ifttt-copy-tile">
+              <code>Ai Council</code>
+              <button type="button" class="ifttt-copy-btn" data-copy-val="Ai Council">Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ifttt-panel-card">
+          <h3><span>Execution Log (Local Only)</span></h3>
+          <div class="ifttt-log" id="iftttLog">
+            <div class="ifttt-log-item info">Simulator loaded. Toggle any card ON/OFF or edit the mock prompt, then press <strong>Run Mock Flow</strong>.</div>
+          </div>
+        </div>
+
+        <div class="ifttt-panel-card">
+          <h3><span>Setup Verification Checklist</span></h3>
+          <div class="ifttt-checklist">
+            <label class="ifttt-check-row"><input type="checkbox" class="hub-check" id="ifttt-chk-1"><span>Trigger set to Voice / Shortcut Run ("Hey Siri, X")</span></label>
+            <label class="ifttt-check-row"><input type="checkbox" class="hub-check" id="ifttt-chk-2"><span>Text action starts with exact <code>Prompt:</code> prefix</span></label>
+            <label class="ifttt-check-row"><input type="checkbox" class="hub-check" id="ifttt-chk-3"><span>Find Notes filter set to <code>Name is Ai Council</code>, Last Modified, Latest First, Limit 1</span></label>
+            <label class="ifttt-check-row"><input type="checkbox" class="hub-check" id="ifttt-chk-4"><span>Append to Note maps <code>[Text]</code> to <code>[Notes]</code></span></label>
+            <label class="ifttt-check-row"><input type="checkbox" class="hub-check" id="ifttt-chk-5"><span>Wait to Return placed at the end for relay handoff</span></label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </div>
 
 <div class="toast" id="hubToast" role="status" aria-live="polite">Copied!</div>
@@ -3265,6 +4120,250 @@ PROMPT:
 
 })();
 </script>
+
+<script>
+(function() {
+  "use strict";
+  var runBtn = document.getElementById("iftttRunBtn");
+  if (!runBtn) return;
+
+  var resetBtn = document.getElementById("iftttResetBtn");
+  var expandAllBtn = document.getElementById("iftttExpandAllBtn");
+  var collapseAllBtn = document.getElementById("iftttCollapseAllBtn");
+  var promptInput = document.getElementById("iftttPromptInput");
+  var island = document.getElementById("iftttIsland");
+  var islandText = document.getElementById("iftttIslandText");
+  var phoneState = document.getElementById("iftttPhoneState");
+  var statusText = document.getElementById("iftttStatusText");
+  var progressFill = document.getElementById("iftttProgressFill");
+  var noteOutput = document.getElementById("iftttNoteOutput");
+  var logBox = document.getElementById("iftttLog");
+  var copyNoteBtn = document.getElementById("iftttCopyNoteBtn");
+
+  var running = false;
+  var timers = [];
+
+  function safeCopy(text, btn) {
+    function markDone() {
+      if (!btn) return;
+      var orig = btn.getAttribute("data-orig-label") || btn.textContent;
+      btn.setAttribute("data-orig-label", orig);
+      btn.textContent = "Copied!";
+      btn.classList.add("copied");
+      setTimeout(function() {
+        btn.textContent = orig;
+        btn.classList.remove("copied");
+      }, 1400);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(markDone).catch(function() {
+        fallbackCopy(text);
+        markDone();
+      });
+    } else {
+      fallbackCopy(text);
+      markDone();
+    }
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  function addLog(msg, kind) {
+    var item = document.createElement("div");
+    item.className = "ifttt-log-item " + (kind || "info");
+    item.textContent = msg;
+    logBox.appendChild(item);
+    logBox.scrollTop = logBox.scrollHeight;
+  }
+
+  function getCard(idx) { return document.getElementById("iftttCard" + idx); }
+  function getConn(idx) { return document.getElementById("iftttConn" + idx); }
+  function isEnabled(idx) {
+    var cb = document.querySelector('[data-step-enabled="' + idx + '"]');
+    return cb ? cb.checked : true;
+  }
+
+  function clearTimers() {
+    for (var i = 0; i < timers.length; i++) clearTimeout(timers[i]);
+    timers = [];
+  }
+
+  function resetVisuals() {
+    clearTimers();
+    running = false;
+    runBtn.disabled = false;
+    island.classList.remove("running");
+    islandText.textContent = "Siri X Ready";
+    phoneState.textContent = "Idle";
+    statusText.textContent = "Ready (0 / 5 steps)";
+    progressFill.style.width = "0%";
+    for (var i = 0; i <= 4; i++) {
+      var c = getCard(i);
+      if (c) {
+        c.classList.remove("running", "done", "skipped");
+        c.classList.toggle("disabled", !isEnabled(i));
+      }
+      var cn = getConn(i);
+      if (cn) cn.classList.remove("active");
+    }
+  }
+
+  var heads = document.querySelectorAll("#iftttFlowList [data-toggle-card]");
+  for (var h = 0; h < heads.length; h++) {
+    heads[h].addEventListener("click", function() {
+      var idx = this.getAttribute("data-toggle-card");
+      var card = getCard(idx);
+      if (card) card.classList.toggle("expanded");
+    });
+  }
+
+  var switches = document.querySelectorAll("#iftttFlowList [data-step-enabled]");
+  for (var s = 0; s < switches.length; s++) {
+    switches[s].addEventListener("change", function() {
+      var idx = this.getAttribute("data-step-enabled");
+      var card = getCard(idx);
+      if (card) card.classList.toggle("disabled", !this.checked);
+    });
+  }
+
+  var copyBtns = document.querySelectorAll("#panel-iftttsim [data-copy-val]");
+  for (var cb = 0; cb < copyBtns.length; cb++) {
+    copyBtns[cb].addEventListener("click", function(e) {
+      e.stopPropagation();
+      safeCopy(this.getAttribute("data-copy-val"), this);
+    });
+  }
+
+  if (copyNoteBtn) {
+    copyNoteBtn.addEventListener("click", function() {
+      safeCopy(noteOutput.textContent, copyNoteBtn);
+    });
+  }
+
+  expandAllBtn.addEventListener("click", function() {
+    for (var i = 0; i <= 4; i++) {
+      var c = getCard(i);
+      if (c) c.classList.add("expanded");
+    }
+  });
+
+  collapseAllBtn.addEventListener("click", function() {
+    for (var i = 0; i <= 4; i++) {
+      var c = getCard(i);
+      if (c) c.classList.remove("expanded");
+    }
+  });
+
+  resetBtn.addEventListener("click", function() {
+    resetVisuals();
+    noteOutput.textContent = "Ai Council (Mock Local Note)\n--------------------------------\nClick \"Run Mock Flow\" to simulate Siri X appending your prompt here.";
+    logBox.innerHTML = "";
+    addLog("Reset complete. Mock state cleared (0 IFTTT credits used).", "info");
+  });
+
+  runBtn.addEventListener("click", function() {
+    if (running) return;
+    resetVisuals();
+    running = true;
+    runBtn.disabled = true;
+    island.classList.add("running");
+    phoneState.textContent = "Running...";
+    logBox.innerHTML = "";
+
+    var rawPrompt = (promptInput.value || "").trim() || "Summarize my top 3 priorities.";
+    var formattedText = "";
+    var foundNote = false;
+    var baseHeader = "Ai Council (Mock Local Note)\n--------------------------------";
+    var nowStr = new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+
+    var steps = [
+      { idx: 0, label: "IF: Triggered", action: function() {
+          addLog("IF (Trigger): Heard 'Hey Siri, X' with mock prompt (" + rawPrompt.length + " chars).", "ok");
+        }
+      },
+      { idx: 1, label: "THEN 1: Text", action: function() {
+          formattedText = "Prompt: " + rawPrompt;
+          addLog("THEN 1 (Text): Formatted -> " + formattedText, "ok");
+        }
+      },
+      { idx: 2, label: "THEN 2: Find Notes", action: function() {
+          foundNote = true;
+          addLog("THEN 2 (Find Notes): Matched 'Ai Council' (Sort: Last Modified, Latest First, Limit 1).", "ok");
+        }
+      },
+      { idx: 3, label: "THEN 3: Append", action: function() {
+          if (foundNote && formattedText) {
+            noteOutput.textContent = baseHeader + "\n[" + nowStr + " PT - Mock Append]\n" + formattedText + "\n\nStatus: Saved locally (simulated Apple Note).";
+            addLog("THEN 3 (Append to Note): Appended [Text] to [Ai Council].", "ok");
+          } else {
+            noteOutput.textContent = baseHeader + "\n[Mock Warning] Append skipped or incomplete because THEN 1 (Text) or THEN 2 (Find Notes) was disabled.";
+            addLog("THEN 3 (Append to Note): Missing upstream Text or Notes variable.", "warn");
+          }
+        }
+      },
+      { idx: 4, label: "THEN 4: Wait", action: function() {
+          addLog("THEN 4 (Wait to Return): Relay chip armed. Ready for app handoff & return.", "info");
+        }
+      }
+    ];
+
+    var delay = 150;
+    steps.forEach(function(step, i) {
+      var tStart = setTimeout(function() {
+        var card = getCard(step.idx);
+        var conn = getConn(step.idx);
+        if (conn) conn.classList.add("active");
+        islandText.textContent = step.label;
+        statusText.textContent = "Step " + (i + 1) + " / 5: " + step.label;
+        progressFill.style.width = ((i + 1) * 20) + "%";
+
+        if (!isEnabled(step.idx)) {
+          if (card) card.classList.add("skipped");
+          addLog("SKIPPED: " + step.label + " (toggle is OFF).", "warn");
+        } else {
+          if (card) card.classList.add("running");
+          step.action();
+        }
+      }, delay);
+      timers.push(tStart);
+
+      var tEnd = setTimeout(function() {
+        var card = getCard(step.idx);
+        if (card) {
+          card.classList.remove("running");
+          if (isEnabled(step.idx)) card.classList.add("done");
+        }
+      }, delay + 520);
+      timers.push(tEnd);
+
+      delay += 640;
+    });
+
+    var tFinish = setTimeout(function() {
+      running = false;
+      runBtn.disabled = false;
+      island.classList.remove("running");
+      islandText.textContent = "Flow Complete";
+      phoneState.textContent = "Done (Mock)";
+      statusText.textContent = "Complete (5 / 5 steps | 0 IFTTT Credits)";
+      addLog("Mock run finished locally. Zero webhooks called, 0 IFTTT credits used.", "ok");
+    }, delay + 120);
+    timers.push(tFinish);
+  });
+})();
+</script>
+
 </body>
 </html>
 <!-- EOF_MARKER -->
