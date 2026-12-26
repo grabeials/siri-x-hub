@@ -1130,7 +1130,7 @@ body.vm-full-sim, body.vm-full-tab {
     flex-shrink: 0 !important;
     min-height: 36px;
   }
-  nav.master-tabs, .tabs, .tab-bar, [role="tablist"]:not(.ulb-quick-dots):not(.ulb-ud-dots) {
+  nav.master-tabs, .tabs, .tab-bar, [role="tablist"]:not(.ulb-quick-dots) {
     display: flex;
     flex-wrap: wrap !important;
     overflow-x: visible !important;
@@ -1192,17 +1192,10 @@ body.vm-full-sim, body.vm-full-tab {
 .ulb-quick-dots{position:absolute;right:3px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;flex-wrap:nowrap;gap:2px !important;z-index:3;}
 .ulb-qdot{appearance:none;-webkit-appearance:none;width:3px;height:3px;padding:0;border:0;border-radius:999px;background:rgba(255,255,255,.34);cursor:pointer;}
 .ulb-qdot.is-active{background:#8ab4ff;height:6px;}
-.ulb-actions-row{display:grid;grid-template-columns:1fr 1fr;gap:2px;align-items:stretch;}
-.ulb-act-btn{display:flex;align-items:center;justify-content:center;height:22px;padding:0 2px;border-radius:6px;border:1px solid #253047;background:#141c2b;color:#f1f5f9 !important;font-family:inherit;font-size:8.5px;font-weight:600;line-height:1;white-space:nowrap;opacity:1 !important;visibility:visible !important;cursor:pointer;box-sizing:border-box;touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
+.ulb-actions-row{display:flex;width:100%;}
+.ulb-act-btn{display:flex;align-items:center;justify-content:center;width:100%;height:22px;padding:0 4px;border-radius:6px;border:1px solid #253047;background:#141c2b;color:#f1f5f9 !important;font-family:inherit;font-size:9px;font-weight:600;line-height:1;white-space:nowrap;opacity:1 !important;visibility:visible !important;cursor:pointer;box-sizing:border-box;touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
 .ulb-act-btn:hover,.ulb-act-btn:focus-visible{background:#1d283d;border-color:#4d7cfe;color:#fff !important;outline:none;}
 .ulb-act-btn:active{transform:scale(.97);}
-.ulb-ud-swipe{position:relative;display:flex;align-items:center;height:22px;border-radius:6px;border:1px solid #253047;background:#141c2b;overflow:hidden;box-sizing:border-box;touch-action:pan-y;}
-.ulb-ud-btn{appearance:none;-webkit-appearance:none;display:flex;align-items:center;justify-content:center;width:100%;height:22px;padding:0 9px 0 2px;border:0;background:transparent;color:#f1f5f9 !important;font-family:inherit;font-size:11.5px;font-weight:700;line-height:1;white-space:nowrap;opacity:1 !important;visibility:visible !important;cursor:pointer;box-sizing:border-box;touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
-.ulb-ud-btn:hover,.ulb-ud-btn:focus-visible{background:#1d283d;color:#fff !important;outline:none;}
-.ulb-ud-btn:active{background:#243352;transform:scale(.97);}
-.ulb-ud-dots{position:absolute;right:3px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;flex-wrap:nowrap;gap:2px !important;z-index:3;}
-.ulb-udot{appearance:none;-webkit-appearance:none;width:3px;height:3px;padding:0;border:0;border-radius:999px;background:rgba(255,255,255,.32);cursor:pointer;}
-.ulb-udot.is-active{background:#6d94ff;height:5px;}
 .ulb-tabs{position:relative;display:flex;align-items:center;width:100%;height:24px;border-radius:7px;background:#0c1018;border:1px solid #2b3b5e;overflow:hidden;box-sizing:border-box;touch-action:pan-y;}
 .ulb-tab{appearance:none;-webkit-appearance:none;display:flex;align-items:center;justify-content:center;width:100%;height:24px;border:0;background:rgba(77,124,254,.18);color:#f0f4ff !important;font-family:inherit;font-size:9.5px;font-weight:700;line-height:1.1;padding:0 14px 0 4px;cursor:pointer;white-space:nowrap;text-align:center;opacity:1 !important;visibility:visible !important;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 .ulb-tab:active{transform:scale(.97);background:rgba(77,124,254,.3);}
@@ -1227,16 +1220,21 @@ body.vm-full-sim, body.vm-full-tab {
 .ulb-dot{width:5px;height:5px;border-radius:999px;background:#31405e;transition:width .18s ease,background .18s ease;}
 .ulb-dot.is-active{width:14px;background:#5c86ff;}
 .unified-links-sep{height:1px;background:#242e44;margin:1px 2px;}
-@media (orientation: landscape) and (max-height: 500px){.unified-links-wrap{padding:2px 6px 2px 6px;}.unified-links-menu{max-height:calc(100vh - 46px);max-height:calc(100dvh - 46px);}}
+.floating-scroll-btn{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:1100;width:40px;height:40px;padding:0;border-radius:50%;border:1px solid #334155;background:rgba(18,23,34,0.92);color:#f1f5f9;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',sans-serif;font-size:17px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.45);cursor:pointer;opacity:0.78;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:opacity .2s ease,background .16s ease,border-color .16s ease,transform .14s ease;}
+.floating-scroll-btn.is-up{opacity:1;border-color:#4d7cfe;}
+.floating-scroll-btn:hover,.floating-scroll-btn:focus-visible{background:#1b2436;border-color:#6d94ff;color:#ffffff;outline:none;opacity:1;}
+.floating-scroll-btn:active{transform:scale(.94);}
+@media (orientation: landscape) and (max-height: 500px){.unified-links-wrap{padding:2px 6px 2px 6px;}.unified-links-menu{max-height:calc(100vh - 46px);max-height:calc(100dvh - 46px);}.floating-scroll-btn{width:36px;height:36px;bottom:calc(12px + env(safe-area-inset-bottom,0px));right:calc(14px + env(safe-area-inset-right,0px));font-size:15px;}}
 @media (prefers-reduced-motion: reduce){
-  .ulb-chev,.ulb-dot{transition:none !important;}
+  .ulb-chev,.ulb-dot,.floating-scroll-btn{transition:none !important;}
   .unified-links-bar.is-open .ulb-drawer,.ulb-panel.is-active,.ulb-pop,.ulb-label-text.is-marquee{animation:none !important;}
 }
 </style>
 </head>
 <body data-theme="dark" style="color-scheme: dark; background-color: #0b0e14; color: #eef2f9;">
 <!-- UNIFIED_LINKS_BAR -->
-<div class="unified-links-wrap"><div class="unified-links-bar" id="unifiedLinksBar"><button type="button" class="unified-links-toggle" id="ulbToggleBtn" aria-expanded="false" aria-controls="ulbDrawer" aria-label="Open Links Menu">&#9776; Links <span class="ulb-chev" aria-hidden="true">&#9662;</span></button><div class="ulb-drawer" id="ulbDrawer" aria-hidden="true"><nav class="unified-links-menu" aria-label="Unified Links"><div class="ulb-quick-grid" id="ulbQuickBox" role="region" aria-label="Gemini Quick Swipe"><a class="ulb-quick-btn" id="ulbQuickLink" href="googlegemini://" rel="noopener noreferrer" title="Gemini App" aria-label="Gemini App">&#10022; App</a><a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" hidden aria-hidden="true" tabindex="-1">Gemini Web</a><div class="ulb-quick-dots" role="tablist" aria-label="Gemini Switch"><button type="button" class="ulb-qdot is-active" data-qidx="0" aria-label="Show Gemini App"></button><button type="button" class="ulb-qdot" data-qidx="1" aria-label="Show Gemini Web"></button></div></div><div class="ulb-actions-row"><button type="button" class="ulb-act-btn" id="ulbCopyBtn" title="Copy Link" aria-label="Copy Link">Copy</button><div class="ulb-ud-swipe" id="ulbUdBox" role="region" aria-label="Scroll Top or Bottom"><button type="button" class="ulb-ud-btn" id="ulbUdBtn" title="Scroll to bottom" aria-label="Scroll to bottom">&#8595;</button><div class="ulb-ud-dots" role="tablist" aria-label="Top or Bottom Switch"><button type="button" class="ulb-udot" data-udidx="0" aria-label="Show Top"></button><button type="button" class="ulb-udot is-active" data-udidx="1" aria-label="Show Bottom"></button></div></div></div><div class="unified-links-sep" aria-hidden="true"></div><div class="ulb-tabs" id="ulbTabsBox" role="region" aria-label="Link Groups Swipe"><button type="button" class="ulb-tab" id="ulbTabBtn" aria-label="Switch Link Group"><span class="ulb-tab-text" id="ulbTabText">Notion</span></button><div class="ulb-tdots" aria-label="Tab Switch"><button type="button" class="ulb-tdot is-active" data-tidx="0" aria-label="Show Notion"></button><button type="button" class="ulb-tdot" data-tidx="1" aria-label="Show GitHub"></button><button type="button" class="ulb-tdot" data-tidx="2" aria-label="Show Drive"></button></div></div><div class="ulb-panels" id="ulbPanels"><div class="ulb-panel is-active" role="tabpanel" id="ulbPanelNotion"><a class="ulb-item" href="https://app.notion.com/p/Drive-HTML-Siri-X-Original-Plan-Hub-442514f00e7881c5b136d82e471dc7c1" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#128210;</span><span class="ulb-label-clip" title="Notion Index Hub"><span class="ulb-label-text">Index Hub</span></span></a><a class="ulb-item" href="https://app.notion.com/p/Siri-X-Setup-Checklist-Live-Two-Way-442514f00e78817f8870c19c40b872b1" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#9989;</span><span class="ulb-label-clip" title="Notion Siri X Checklist"><span class="ulb-label-text">Checklist</span></span></a><a class="ulb-item" href="https://app.notion.com/p/One-Piece-Hub-Live-Notion-Mirror-442514f00e78810db517edb966da3496" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#9875;</span><span class="ulb-label-clip" title="Notion One Piece Mirror"><span class="ulb-label-text">One Piece</span></span></a></div><div class="ulb-panel" role="tabpanel" id="ulbPanelGithub"><a class="ulb-item" href="https://grabeials.github.io/siri-x-hub/" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#127760;</span><span class="ulb-label-clip" title="GitHub Pages (Siri X Live)"><span class="ulb-label-text">Pages (Live)</span></span></a><a class="ulb-item" href="https://github.com/grabeials/siri-x-hub" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#128187;</span><span class="ulb-label-clip" title="GitHub Repo (Siri X)"><span class="ulb-label-text">Siri X Repo</span></span></a><a class="ulb-item" href="https://github.com/grabeials/ifttt-bridge" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#128279;</span><span class="ulb-label-clip" title="GitHub Repo (IFTTT Bridge)"><span class="ulb-label-text">IFTTT Repo</span></span></a><a class="ulb-item" href="https://drive.google.com/drive/folders/1_rjS-9f_PGxetpCY_Bwm2dicY-YepCPA" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#128193;</span><span class="ulb-label-clip" title="Drive HTML Hub (HTML Sync Files)"><span class="ulb-label-text">Drive HTML Hub</span></span></a></div><div class="ulb-panel" role="tabpanel" id="ulbPanelDrive"><a class="ulb-item" href="https://drive.google.com/file/d/1XQh_6_wyOD3o8mO1jmPF7GInttTj27BN/view" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#128196;</span><span class="ulb-label-clip" title="This File on Drive"><span class="ulb-label-text">This File</span></span></a><a class="ulb-item" href="https://drive.google.com/drive/folders/1_rjS-9f_PGxetpCY_Bwm2dicY-YepCPA" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#128193;</span><span class="ulb-label-clip" title="My Drive HTMLs / HTML Sync Files"><span class="ulb-label-text">HTML Sync</span></span></a><a class="ulb-item" href="https://docs.google.com/document/d/13QlM29BOmhr-H_q7r4vSx8A8mGz9AIcqJhbsqPoM5A0/edit" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#127753;</span><span class="ulb-label-clip" title="Main Work Bridge Part 16"><span class="ulb-label-text">Bridge Pt 16</span></span></a><a class="ulb-item" href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#128188;</span><span class="ulb-label-clip" title="Google Drive Home"><span class="ulb-label-text">Drive Home</span></span></a></div></div><div class="ulb-hint"><span>v13</span><span class="ulb-dots" aria-hidden="true"><span class="ulb-dot is-active" data-ulb-dot="0"></span><span class="ulb-dot" data-ulb-dot="1"></span><span class="ulb-dot" data-ulb-dot="2"></span></span></div></nav></div></div></div>
+<div class="unified-links-wrap"><div class="unified-links-bar" id="unifiedLinksBar"><button type="button" class="unified-links-toggle" id="ulbToggleBtn" aria-expanded="false" aria-controls="ulbDrawer" aria-label="Open Links Menu">&#9776; Links <span class="ulb-chev" aria-hidden="true">&#9662;</span></button><div class="ulb-drawer" id="ulbDrawer" aria-hidden="true"><nav class="unified-links-menu" aria-label="Unified Links"><div class="ulb-quick-grid" id="ulbQuickBox" role="region" aria-label="Gemini Quick Swipe"><a class="ulb-quick-btn" id="ulbQuickLink" href="googlegemini://" rel="noopener noreferrer" title="Gemini App" aria-label="Gemini App">&#10022; App</a><a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" hidden aria-hidden="true" tabindex="-1">Gemini Web</a><div class="ulb-quick-dots" role="tablist" aria-label="Gemini Switch"><button type="button" class="ulb-qdot is-active" data-qidx="0" aria-label="Show Gemini App"></button><button type="button" class="ulb-qdot" data-qidx="1" aria-label="Show Gemini Web"></button></div></div><div class="ulb-actions-row"><button type="button" class="ulb-act-btn" id="ulbCopyBtn" title="Copy Link" aria-label="Copy Link">Copy</button></div><div class="unified-links-sep" aria-hidden="true"></div><div class="ulb-tabs" id="ulbTabsBox" role="region" aria-label="Link Groups Swipe"><button type="button" class="ulb-tab" id="ulbTabBtn" aria-label="Switch Link Group"><span class="ulb-tab-text" id="ulbTabText">Notion</span></button><div class="ulb-tdots" aria-label="Tab Switch"><button type="button" class="ulb-tdot is-active" data-tidx="0" aria-label="Show Notion"></button><button type="button" class="ulb-tdot" data-tidx="1" aria-label="Show GitHub"></button><button type="button" class="ulb-tdot" data-tidx="2" aria-label="Show Drive"></button></div></div><div class="ulb-panels" id="ulbPanels"><div class="ulb-panel is-active" role="tabpanel" id="ulbPanelNotion"><a class="ulb-item" href="https://app.notion.com/p/Drive-HTML-Siri-X-Original-Plan-Hub-442514f00e7881c5b136d82e471dc7c1" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#128210;</span><span class="ulb-label-clip" title="Notion Index Hub"><span class="ulb-label-text">Index Hub</span></span></a><a class="ulb-item" href="https://app.notion.com/p/Siri-X-Setup-Checklist-Live-Two-Way-442514f00e78817f8870c19c40b872b1" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#9989;</span><span class="ulb-label-clip" title="Notion Siri X Checklist"><span class="ulb-label-text">Checklist</span></span></a><a class="ulb-item" href="https://app.notion.com/p/One-Piece-Hub-Live-Notion-Mirror-442514f00e78810db517edb966da3496" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#9875;</span><span class="ulb-label-clip" title="Notion One Piece Mirror"><span class="ulb-label-text">One Piece</span></span></a></div><div class="ulb-panel" role="tabpanel" id="ulbPanelGithub"><a class="ulb-item" href="https://grabeials.github.io/siri-x-hub/" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#127760;</span><span class="ulb-label-clip" title="GitHub Pages (Siri X Live)"><span class="ulb-label-text">Pages (Live)</span></span></a><a class="ulb-item" href="https://github.com/grabeials/siri-x-hub" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#128187;</span><span class="ulb-label-clip" title="GitHub Repo (Siri X)"><span class="ulb-label-text">Siri X Repo</span></span></a><a class="ulb-item" href="https://github.com/grabeials/ifttt-bridge" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#128279;</span><span class="ulb-label-clip" title="GitHub Repo (IFTTT Bridge)"><span class="ulb-label-text">IFTTT Repo</span></span></a><a class="ulb-item" href="https://drive.google.com/drive/folders/1_rjS-9f_PGxetpCY_Bwm2dicY-YepCPA" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#128193;</span><span class="ulb-label-clip" title="Drive HTML Hub (HTML Sync Files)"><span class="ulb-label-text">Drive HTML Hub</span></span></a></div><div class="ulb-panel" role="tabpanel" id="ulbPanelDrive"><a class="ulb-item" href="https://drive.google.com/file/d/1XQh_6_wyOD3o8mO1jmPF7GInttTj27BN/view" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#128196;</span><span class="ulb-label-clip" title="This File on Drive"><span class="ulb-label-text">This File</span></span></a><a class="ulb-item" href="https://drive.google.com/drive/folders/1_rjS-9f_PGxetpCY_Bwm2dicY-YepCPA" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#128193;</span><span class="ulb-label-clip" title="My Drive HTMLs / HTML Sync Files"><span class="ulb-label-text">HTML Sync</span></span></a><a class="ulb-item" href="https://docs.google.com/document/d/13QlM29BOmhr-H_q7r4vSx8A8mGz9AIcqJhbsqPoM5A0/edit" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#127753;</span><span class="ulb-label-clip" title="Main Work Bridge Part 16"><span class="ulb-label-text">Bridge Pt 16</span></span></a><a class="ulb-item" href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#128188;</span><span class="ulb-label-clip" title="Google Drive Home"><span class="ulb-label-text">Drive Home</span></span></a></div></div><div class="ulb-hint"><span>v14</span><span class="ulb-dots" aria-hidden="true"><span class="ulb-dot is-active" data-ulb-dot="0"></span><span class="ulb-dot" data-ulb-dot="1"></span><span class="ulb-dot" data-ulb-dot="2"></span></span></div></nav></div></div></div>
+<button type="button" class="floating-scroll-btn" id="floatingScrollBtn" title="Scroll to bottom" aria-label="Scroll to bottom">&#8595;</button>
 <script id="unified-links-bar-js">
 (function(){
   var bar=document.getElementById('unifiedLinksBar');
@@ -1245,9 +1243,6 @@ body.vm-full-sim, body.vm-full-tab {
   var qBox=document.getElementById('ulbQuickBox');
   var qLink=document.getElementById('ulbQuickLink');
   var qDots=Array.prototype.slice.call(bar?bar.querySelectorAll('.ulb-qdot'):[]);
-  var udBox=document.getElementById('ulbUdBox');
-  var udBtn=document.getElementById('ulbUdBtn');
-  var udDots=Array.prototype.slice.call(bar?bar.querySelectorAll('.ulb-udot'):[]);
   var tabsBox=document.getElementById('ulbTabsBox');
   var tabBtn=document.getElementById('ulbTabBtn');
   var tabText=document.getElementById('ulbTabText');
@@ -1256,16 +1251,17 @@ body.vm-full-sim, body.vm-full-tab {
   var panelList=panels?Array.prototype.slice.call(panels.querySelectorAll('.ulb-panel')):[];
   var bottomDots=Array.prototype.slice.call(bar?bar.querySelectorAll('.ulb-dot'):[]);
   var copyBtn=document.getElementById('ulbCopyBtn');
-  if(!bar||!btn||!drawer||!panels||!tabBtn||!tabText||!udBtn)return;
+  var floatBtn=document.getElementById('floatingScrollBtn');
+  if(!bar||!btn||!drawer||!panels||!tabBtn||!tabText)return;
 
   var QUICK_ITEMS=[
     {label:'✦ App',href:'googlegemini://',title:'Gemini App',ext:false},
     {label:'🌐 Web',href:'https://gemini.google.com/app',title:'Gemini Web',ext:true}
   ];
   var TAB_LABELS=['Notion','GitHub','Drive'];
-  var qIdx=0, udIdx=0, tabIdx=0;
-  var suppressMap={q:false,ud:false,t:false,p:false};
-  var suppressTimers={q:0,ud:0,t:0,p:0};
+  var qIdx=0, tabIdx=0;
+  var suppressMap={q:false,t:false,p:false};
+  var suppressTimers={q:0,t:0,p:0};
 
   function pulse(el){
     if(!el)return;
@@ -1318,15 +1314,6 @@ body.vm-full-sim, body.vm-full-tab {
     }
     qDots.forEach(function(d,k){d.classList.toggle('is-active',k===qIdx);});
   }
-  function setUD(i, animate){
-    udIdx=((i%2)+2)%2;
-    var isTop=(udIdx===0);
-    udBtn.textContent=isTop?'↑':'↓';
-    udBtn.title=isTop?'Scroll to top':'Scroll to bottom';
-    udBtn.setAttribute('aria-label',udBtn.title);
-    if(animate)pulse(udBtn);
-    udDots.forEach(function(d,k){d.classList.toggle('is-active',k===udIdx);});
-  }
   function setTab(i, animate){
     var n=panelList.length||3;
     tabIdx=((i%n)+n)%n;
@@ -1338,25 +1325,39 @@ body.vm-full-sim, body.vm-full-tab {
     bottomDots.forEach(function(d,k){d.classList.toggle('is-active',k===tabIdx);});
     setTimeout(runMarquees,30);
   }
-  function scrollPage(toTop){
+  function getScrollInfo(){
     var docEl=document.documentElement;
     var body=document.body;
     var scroller=document.scrollingElement||docEl||body;
+    var cur=window.pageYOffset||(scroller?scroller.scrollTop:0)||0;
     var maxY=Math.max(
       docEl?docEl.scrollHeight:0,
       body?body.scrollHeight:0,
       scroller?scroller.scrollHeight:0
     );
-    var targetY=toTop?0:maxY;
+    var vh=window.innerHeight||(docEl?docEl.clientHeight:0)||0;
+    return {cur:cur,maxY:maxY,vh:vh,docEl:docEl,body:body,scroller:scroller};
+  }
+  function scrollPage(toTop){
+    var s=getScrollInfo();
+    var targetY=toTop?0:s.maxY;
     try{window.scrollTo({top:targetY,left:0,behavior:'smooth'});}catch(e){window.scrollTo(0,targetY);}
     setTimeout(function(){
-      var cur=window.pageYOffset||(scroller?scroller.scrollTop:0)||0;
+      var cur=window.pageYOffset||(s.scroller?s.scroller.scrollTop:0)||0;
       if(toTop&&cur>10){
-        try{if(scroller)scroller.scrollTop=0;if(docEl)docEl.scrollTop=0;if(body)body.scrollTop=0;window.scrollTo(0,0);}catch(e){}
-      }else if(!toTop&&cur<Math.max(0,maxY-window.innerHeight-40)){
-        try{if(scroller)scroller.scrollTop=maxY;if(docEl)docEl.scrollTop=maxY;if(body)body.scrollTop=maxY;window.scrollTo(0,maxY);}catch(e){}
+        try{if(s.scroller)s.scroller.scrollTop=0;if(s.docEl)s.docEl.scrollTop=0;if(s.body)s.body.scrollTop=0;window.scrollTo(0,0);}catch(e){}
+      }else if(!toTop&&cur<Math.max(0,s.maxY-s.vh-40)){
+        try{if(s.scroller)s.scroller.scrollTop=s.maxY;if(s.docEl)s.docEl.scrollTop=s.maxY;if(s.body)s.body.scrollTop=s.maxY;window.scrollTo(0,s.maxY);}catch(e){}
       }
     },120);
+  }
+  function updateFloatBtn(forceUp){
+    if(!floatBtn)return;
+    var isUp=(typeof forceUp==='boolean')?forceUp:(getScrollInfo().cur>180);
+    floatBtn.textContent=isUp?'↑':'↓';
+    floatBtn.title=isUp?'Back to top':'Jump to bottom';
+    floatBtn.setAttribute('aria-label',floatBtn.title);
+    floatBtn.classList.toggle('is-up',isUp);
   }
   function attachSwipe(el, key, onStep){
     if(!el)return;
@@ -1398,7 +1399,6 @@ body.vm-full-sim, body.vm-full-tab {
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&bar.classList.contains('is-open')){setOpen(false);btn.focus();}});
 
   attachSwipe(qBox,'q',function(dir){setQuick(qIdx+dir,true);});
-  attachSwipe(udBox,'ud',function(dir){setUD(udIdx+dir,true);});
   attachSwipe(tabsBox,'t',function(dir){setTab(tabIdx+dir,true);});
   attachSwipe(panels,'p',function(dir){setTab(tabIdx+dir,true);});
 
@@ -1408,48 +1408,22 @@ body.vm-full-sim, body.vm-full-tab {
     });
   }
   qDots.forEach(function(d,i){d.addEventListener('click',function(e){e.stopPropagation();setQuick(i,true);});});
-  udDots.forEach(function(d,i){d.addEventListener('click',function(e){e.stopPropagation();setUD(i,true);});});
   tDots.forEach(function(d,i){d.addEventListener('click',function(e){e.stopPropagation();setTab(i,true);});});
   tabBtn.addEventListener('click',function(e){
     e.stopPropagation();
     if(suppressMap.t){setSuppress('t',false);return;}
     setTab(tabIdx+1,true);
   });
-  function getScrollInfo(){
-    var docEl=document.documentElement;
-    var body=document.body;
-    var scroller=document.scrollingElement||docEl||body;
-    var cur=window.pageYOffset||(scroller?scroller.scrollTop:0)||0;
-    var maxY=Math.max(
-      docEl?docEl.scrollHeight:0,
-      body?body.scrollHeight:0,
-      scroller?scroller.scrollHeight:0
-    );
-    var vh=window.innerHeight||(docEl?docEl.clientHeight:0)||0;
-    return {cur:cur,maxY:maxY,vh:vh};
+  if(floatBtn){
+    floatBtn.addEventListener('click',function(e){
+      e.stopPropagation();
+      var s=getScrollInfo();
+      var goingTop=(s.cur>180);
+      updateFloatBtn(!goingTop);
+      scrollPage(goingTop);
+    });
+    window.addEventListener('scroll',function(){updateFloatBtn();},{passive:true});
   }
-  function syncUDFromScroll(){
-    var s=getScrollInfo();
-    if(s.maxY<=s.vh+40)return;
-    var wantIdx=(s.cur>Math.max(80,(s.maxY-s.vh)*0.5))?0:1;
-    if(wantIdx!==udIdx){setUD(wantIdx,false);}
-  }
-  var udScrollLockUntil=0;
-  udBtn.addEventListener('click',function(e){
-    e.stopPropagation();
-    if(suppressMap.ud){setSuppress('ud',false);return;}
-    var s=getScrollInfo();
-    var goingTop=(udIdx===0);
-    if(goingTop&&s.cur<=4&&s.maxY>s.vh+20){goingTop=false;}
-    else if(!goingTop&&s.cur>=Math.max(0,s.maxY-s.vh-4)&&s.maxY>s.vh+20){goingTop=true;}
-    udScrollLockUntil=Date.now()+650;
-    setUD(goingTop?1:0,true);
-    scrollPage(goingTop);
-  });
-  window.addEventListener('scroll',function(){
-    if(Date.now()<udScrollLockUntil)return;
-    syncUDFromScroll();
-  },{passive:true});
   if(copyBtn){
     var origCopy=copyBtn.innerHTML;
     function done(){copyBtn.innerHTML='✅ Copied';setTimeout(function(){copyBtn.innerHTML=origCopy;},1400);}
@@ -1464,14 +1438,13 @@ body.vm-full-sim, body.vm-full-tab {
     });
   }
 
-  window.addEventListener('resize',function(){syncDrawerWidth();runMarquees();},{passive:true});
-  window.addEventListener('orientationchange',function(){setTimeout(function(){syncDrawerWidth();runMarquees();},120);},{passive:true});
-  window.addEventListener('pageshow',function(){setSuppress('q',false);setSuppress('ud',false);setSuppress('t',false);setSuppress('p',false);syncDrawerWidth();setQuick(0,false);setUD(1,false);syncUDFromScroll();setTab(0,false);});
+  window.addEventListener('resize',function(){syncDrawerWidth();runMarquees();updateFloatBtn();},{passive:true});
+  window.addEventListener('orientationchange',function(){setTimeout(function(){syncDrawerWidth();runMarquees();updateFloatBtn();},120);},{passive:true});
+  window.addEventListener('pageshow',function(){setSuppress('q',false);setSuppress('t',false);setSuppress('p',false);syncDrawerWidth();setQuick(0,false);setTab(0,false);updateFloatBtn();});
   syncDrawerWidth();
   setQuick(0,false);
-  setUD(1,false);
-  syncUDFromScroll();
   setTab(0,false);
+  updateFloatBtn();
 })();
 </script><!-- /UNIFIED_LINKS_BAR -->
 
