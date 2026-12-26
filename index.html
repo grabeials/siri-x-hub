@@ -1196,6 +1196,91 @@
   flex-shrink: 0;
 }
 
+
+/* === GROUPED TAB BAR (BUILD NOW / REFERENCE / DONE) === */
+nav.master-tabs.grouped-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  background: rgba(18, 23, 34, 0.92);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: visible;
+  white-space: normal;
+  margin-bottom: 14px;
+}
+.nav-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.nav-group-label {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-width: 72px;
+  text-align: center;
+}
+.nav-group-active .nav-group-label {
+  color: #a8d2ff;
+  background: rgba(77, 163, 255, 0.16);
+  border: 1px solid rgba(77, 163, 255, 0.35);
+}
+.nav-group-ref .nav-group-label {
+  color: #c2cde0;
+  background: rgba(154, 167, 189, 0.12);
+  border: 1px solid rgba(154, 167, 189, 0.25);
+}
+.nav-group-done .nav-group-label {
+  color: #7bf5ad;
+  background: rgba(46, 204, 113, 0.14);
+  border: 1px solid rgba(46, 204, 113, 0.35);
+}
+.nav-group-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+nav.master-tabs.grouped-nav .master-tab-btn {
+  padding: 7px 11px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  line-height: 1.2;
+}
+nav.master-tabs.grouped-nav .master-tab-btn.tab-done:not(.active) {
+  border-color: rgba(46, 204, 113, 0.32);
+  color: #b7ebd0;
+}
+.btn-sim-jump {
+  background: linear-gradient(135deg, rgba(45, 127, 249, 0.25), rgba(107, 91, 242, 0.28));
+  border: 1px solid rgba(77, 163, 255, 0.55);
+  color: #cfe4ff;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.btn-sim-jump:hover { filter: brightness(1.12); }
+@media (max-width: 600px) {
+  .nav-group {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+  .nav-group-label { min-width: 0; }
+}
+
 </style>
 <!-- SAFARI_ORIENTATION_FIX -->
 <style id="safari-orientation-fix">
@@ -1312,17 +1397,32 @@
     </div>
   </header>
 
-  <nav class="master-tabs" role="tablist" aria-label="Siri X Master Hub Navigation">
-    <button type="button" class="master-tab-btn active" role="tab" aria-selected="true" data-master-tab="steps12">1. Steps 1-2</button>
-    <button type="button" class="master-tab-btn" role="tab" aria-selected="false" data-master-tab="overview">2. Overview</button>
-    <button type="button" class="master-tab-btn" role="tab" aria-selected="false" data-master-tab="freeform">3. Freeform Copy Guide (DONE)</button>
-    <button type="button" class="master-tab-btn" role="tab" aria-selected="false" data-master-tab="steps37">4. Steps 3-7</button>
-    <button type="button" class="master-tab-btn" role="tab" aria-selected="false" data-master-tab="visualkit">5. Visual Kit</button>
-    <button type="button" class="master-tab-btn" role="tab" aria-selected="false" data-master-tab="blueprint">6. Blueprint</button>
-    <button type="button" class="master-tab-btn" role="tab" aria-selected="false" data-master-tab="troubleshooting">7. Troubleshooting</button>
-    <button type="button" class="master-tab-btn" role="tab" aria-selected="false" data-master-tab="prompts">8. Prompts</button>
-    <button type="button" class="master-tab-btn" role="tab" aria-selected="false" data-master-tab="agentplans">9. Agent Plans</button>
-    <button type="button" class="master-tab-btn" role="tab" aria-selected="false" data-master-tab="iftttsim">10. Interactive Simulator (Mock IFTTT)</button>
+  <nav class="master-tabs grouped-nav" role="tablist" aria-label="Siri X Master Hub Navigation">
+    <div class="nav-group nav-group-active">
+      <span class="nav-group-label">Build Now</span>
+      <div class="nav-group-pills">
+        <button type="button" class="master-tab-btn active" role="tab" aria-selected="true" data-master-tab="steps12">1. Steps 1-2</button>
+        <button type="button" class="master-tab-btn" role="tab" aria-selected="false" data-master-tab="iftttsim">2. Simulator</button>
+        <button type="button" class="master-tab-btn" role="tab" aria-selected="false" data-master-tab="steps37">3. Steps 3-7</button>
+      </div>
+    </div>
+    <div class="nav-group nav-group-ref">
+      <span class="nav-group-label">Reference</span>
+      <div class="nav-group-pills">
+        <button type="button" class="master-tab-btn" role="tab" aria-selected="false" data-master-tab="overview">4. Overview</button>
+        <button type="button" class="master-tab-btn" role="tab" aria-selected="false" data-master-tab="visualkit">5. Visual Kit</button>
+        <button type="button" class="master-tab-btn" role="tab" aria-selected="false" data-master-tab="blueprint">6. Blueprint</button>
+        <button type="button" class="master-tab-btn" role="tab" aria-selected="false" data-master-tab="troubleshooting">7. Fixes</button>
+        <button type="button" class="master-tab-btn" role="tab" aria-selected="false" data-master-tab="prompts">8. Prompts</button>
+        <button type="button" class="master-tab-btn" role="tab" aria-selected="false" data-master-tab="agentplans">9. Plans</button>
+      </div>
+    </div>
+    <div class="nav-group nav-group-done">
+      <span class="nav-group-label">Done</span>
+      <div class="nav-group-pills">
+        <button type="button" class="master-tab-btn tab-done" role="tab" aria-selected="false" data-master-tab="freeform">10. Freeform (Done)</button>
+      </div>
+    </div>
   </nav>
 
   <!-- ==================== TAB 1: FREEFORM COPY GUIDE (DEFAULT MAIN) ==================== -->
@@ -1555,6 +1655,7 @@ Append [Timestamp] + App Name + Reply to Note "Ai Council" -> Show Notification<
       <div class="progress-bar-wrap"><div class="progress-bar-fill" id="s12ProgressFill"></div></div>
       <div class="small" id="s12ProgressText">Checkboxes saved locally on this device.</div>
       <div class="btn-row">
+        <button type="button" class="btn btn-sim-jump" data-jump-master="iftttsim">Open Interactive Simulator</button>
         <button type="button" class="btn" id="s12ResetBtn">Reset Steps 1-2 Checkboxes</button>
       </div>
     </div>
