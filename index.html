@@ -1,0 +1,3173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Siri X Master Hub</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --bg-elev: #121722;
+    --card: #161c2a;
+    --card-2: #1c2436;
+    --border: #2a344c;
+    --text: #eef2f9;
+    --muted: #9aa7bd;
+    --accent: #4da3ff;
+    --accent-2: #7c6cf6;
+    --green: #2ecc71;
+    --green-bg: rgba(46, 204, 113, 0.14);
+    --amber: #f5b041;
+    --amber-bg: rgba(245, 176, 65, 0.14);
+    --red: #ff6b6b;
+    --red-bg: rgba(255, 107, 107, 0.14);
+    --blue-bg: rgba(77, 163, 255, 0.14);
+    --radius: 14px;
+    --radius-sm: 10px;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: hidden;
+  }
+
+  /* iPhone 12 notch safe-area + responsive portrait/landscape padding */
+  body {
+    padding-top: max(12px, env(safe-area-inset-top));
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+    padding-bottom: max(28px, env(safe-area-inset-bottom));
+  }
+
+  /* Strictly scoped iPhone 17 Dynamic Island clearance + breathing pill ONLY on iPhone 17 */
+  .ip17-island-pill {
+    display: none;
+  }
+  html.is-iphone-17 body {
+    padding-top: max(58px, env(safe-area-inset-top));
+  }
+  html.is-iphone-17 .ip17-island-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    position: fixed;
+    top: max(10px, calc(env(safe-area-inset-top) - 42px));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(18, 23, 34, 0.92);
+    border: 1px solid rgba(77, 163, 255, 0.45);
+    color: #cfe6ff;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    pointer-events: none;
+    animation: ip17Breathe 3.2s ease-in-out infinite;
+  }
+  @keyframes ip17Breathe {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(77, 163, 255, 0.25); opacity: 0.92; }
+    50% { box-shadow: 0 0 14px 2px rgba(77, 163, 255, 0.5); opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html.is-iphone-17 .ip17-island-pill { animation: none; }
+  }
+
+  .hub-wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  header.hub-header {
+    background: linear-gradient(145deg, #151c2c, #0f1420);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 12px;
+  }
+  .hub-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  header.hub-header h1 {
+    margin: 0;
+    font-size: 1.35rem;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+  }
+  .hub-sub {
+    margin: 6px 0 0;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .pill, .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    border: 1px solid var(--border);
+    background: var(--card-2);
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .pill.green, .badge.green { background: var(--green-bg); color: #7ef0a9; border-color: rgba(46,204,113,0.4); }
+  .pill.amber, .badge.amber { background: var(--amber-bg); color: #ffd485; border-color: rgba(245,176,65,0.4); }
+  .pill.red, .badge.red { background: var(--red-bg); color: #ff9c9c; border-color: rgba(255,107,107,0.4); }
+  .pill.blue, .badge.blue { background: var(--blue-bg); color: #9bceff; border-color: rgba(77,163,255,0.4); }
+
+  /* Top-level tab bar */
+  nav.master-tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 6px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 14px;
+    position: sticky;
+    top: max(6px, env(safe-area-inset-top));
+    z-index: 50;
+  }
+  html.is-iphone-17 nav.master-tabs {
+    top: max(48px, env(safe-area-inset-top));
+  }
+  .master-tab-btn {
+    appearance: none;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .master-tab-btn:hover {
+    color: var(--text);
+    background: rgba(255,255,255,0.05);
+  }
+  .master-tab-btn.active {
+    background: linear-gradient(135deg, rgba(77,163,255,0.22), rgba(124,108,246,0.22));
+    border-color: rgba(77,163,255,0.55);
+    color: #ffffff;
+  }
+
+  /* Sub-tab bar */
+  .sub-tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: 12px;
+    padding-bottom: 2px;
+  }
+  .sub-tab-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 9px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .sub-tab-btn.active {
+    background: rgba(77,163,255,0.18);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .master-panel { display: none; }
+  .master-panel.active { display: block; }
+  .sub-panel { display: none; }
+  .sub-panel.active { display: block; }
+
+  /* Cards, grids, typography */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .card h2 {
+    margin: 0 0 8px;
+    font-size: 1.12rem;
+    color: #fff;
+  }
+  .card h3 {
+    margin: 14px 0 6px;
+    font-size: 0.98rem;
+    color: #cfe6ff;
+  }
+  .muted, .small {
+    color: var(--muted);
+    font-size: 0.87rem;
+  }
+  .small { font-size: 0.82rem; }
+  a {
+    color: #7cc0ff;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  a:hover { color: #b5dcff; }
+  code {
+    font-family: var(--mono);
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 5px;
+    padding: 1px 5px;
+    font-size: 0.85em;
+    color: #d6e9ff;
+    word-break: break-word;
+  }
+  pre {
+    font-family: var(--mono);
+    background: #0d121b;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    overflow-x: auto;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: #e2ebf8;
+  }
+
+  /* Buttons */
+  .btn, button.btn, .copy-btn, .select-btn, .toc-card, .node-btn {
+    font-family: inherit;
+  }
+  .btn-row, .copy-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+    margin-bottom: 4px;
+  }
+  .btn, .copy-btn, .select-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--card-2);
+    color: var(--text);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 9px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .btn:hover, .copy-btn:hover, .select-btn:hover {
+    border-color: var(--accent);
+    background: rgba(77,163,255,0.16);
+  }
+  .btn.primary, .copy-btn.primary {
+    background: rgba(77,163,255,0.22);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .btn.copied, .copy-btn.copied {
+    background: var(--green-bg);
+    border-color: var(--green);
+    color: #7ef0a9;
+  }
+
+  /* iPhone-safe Copy-Paste Textareas */
+  textarea.copy-box, textarea[readonly] {
+    width: 100%;
+    min-height: 76px;
+    background: #0c111a;
+    color: #eaf1fb;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.45;
+    resize: vertical;
+    -webkit-user-select: text;
+    user-select: text;
+  }
+  textarea.copy-box.compact { min-height: 52px; }
+  textarea.copy-box.tall { min-height: 160px; }
+
+  /* Freeform cards */
+  .ff-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 720px) {
+    .ff-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .ff-box {
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+  }
+  .ff-box.green { border-left-color: var(--green); }
+  .ff-box.amber { border-left-color: var(--amber); }
+  .ff-box.purple { border-left-color: var(--accent-2); }
+  .ff-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .ff-flow-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    background: #0d121c;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    margin: 10px 0 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+  .ff-chip {
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    padding: 4px 8px;
+    border-radius: 7px;
+  }
+  .ff-chip.active-blue { border-color: var(--accent); color: #9bceff; }
+  .ff-chip.active-green { border-color: var(--green); color: #7ef0a9; }
+
+  /* TOC & Grids */
+  .toc-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  @media (min-width: 680px) {
+    .toc-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 960px) {
+    .toc-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .toc-card {
+    text-align: left;
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    color: var(--text);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .toc-card:hover {
+    border-color: var(--accent);
+    background: rgba(77,163,255,0.1);
+  }
+  .toc-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 0.94rem;
+  }
+
+  /* KV rows, checklists, tables */
+  .kv-row {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 8px;
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 0.88rem;
+  }
+  .kv-row:last-child { border-bottom: none; }
+  .kv-key { color: var(--muted); font-weight: 600; }
+  @media (max-width: 520px) {
+    .kv-row { grid-template-columns: 1fr; gap: 2px; }
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 0.85rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--card-2);
+    color: #fff;
+    font-weight: 700;
+  }
+
+  /* Checklists */
+  .checklist-item, .step-item, label.check-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+  .checklist-item input[type="checkbox"],
+  .step-item input[type="checkbox"],
+  label.check-row input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+    margin-top: 2px;
+    accent-color: var(--green);
+    flex-shrink: 0;
+  }
+  .checklist-item.done, .step-item.done {
+    border-color: rgba(46,204,113,0.45);
+    background: rgba(46,204,113,0.08);
+  }
+  .checklist-item.done .step-title {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+
+  .progress-bar-wrap {
+    background: #0d121b;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    height: 10px;
+    overflow: hidden;
+    margin: 8px 0;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--green));
+    transition: width 0.2s ease;
+  }
+
+  /* Accordions & Flowchart nodes */
+  .acc-item, .flow-group {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--card-2);
+    margin-bottom: 8px;
+    overflow: hidden;
+  }
+  .acc-head, .flow-group-head {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    color: #fff;
+    padding: 11px 14px;
+    font-size: 0.94rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .acc-body, .flow-group-body {
+    padding: 0 14px 12px;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    color: var(--text);
+  }
+  .flow-group.collapsed .flow-group-body,
+  .acc-item.collapsed .acc-body {
+    display: none;
+  }
+
+  /* Simulator & Time Tester */
+  .tester-box, .sim-box {
+    background: #0d131e;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    margin: 10px 0;
+  }
+  .tester-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin: 8px 0;
+  }
+  input[type="text"], input[type="number"], input[type="time"] {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: #fff;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-family: var(--mono);
+    font-size: 14px;
+  }
+  .sim-output {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    margin-top: 10px;
+  }
+
+  /* SVG responsive */
+  .svg-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    background: #0b1018;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px;
+  }
+  svg { max-width: 100%; height: auto; }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: max(18px, env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(20px);
+    background: #10261b;
+    border: 1px solid var(--green);
+    color: #8af5b2;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+    z-index: 9999;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  .source-tag {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .note-box {
+    background: var(--blue-bg);
+    border: 1px solid rgba(77,163,255,0.4);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    margin: 10px 0;
+    font-size: 0.88rem;
+  }
+  .warn-box {
+    background: var(--amber-bg);
+    border: 1px solid rgba(245,176,65,0.4);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    margin: 10px 0;
+    font-size: 0.88rem;
+  }
+  /* Override any hidden merged sub-elements inside extracted sections */
+  .merged-source .tab-panel { display: block !important; }
+  .merged-source .copy-wrap { margin: 8px 0; }
+  .merged-source .copy-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+  .merged-source .step-card { background: var(--card-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px; margin-bottom: 10px; }
+  .merged-source .node-card { background: var(--card-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px; margin-bottom: 8px; }
+  .merged-source .gotcha-item { background: rgba(245,176,65,0.08); border: 1px solid rgba(245,176,65,0.3); border-radius: var(--radius-sm); padding: 10px 12px; margin-bottom: 8px; }
+  .merged-source .callout { background: rgba(77,163,255,0.08); border-left: 3px solid var(--accent); padding: 10px 12px; border-radius: 6px; margin: 10px 0; }
+</style>
+</head>
+<body>
+<div class="ip17-island-pill" aria-hidden="true">Siri X Hub</div>
+<div class="hub-wrap">
+  <header class="hub-header">
+    <div class="hub-title-row">
+      <h1>Siri X Master Hub</h1>
+      <span class="pill green">All 4 Guides Merged</span>
+    </div>
+    <p class="hub-sub">Self-contained dark-mode master reference for iPhone Shortcuts, Apple Freeform (Muse hatch:// flow, NO Claude gate), Visual Kit, Blueprint, Troubleshooting, Prompts, and Agent Plans.</p>
+    <div class="badge-row">
+      <span class="pill blue">Default Tab #1: Steps 1-2</span>
+      <span class="pill green">Zero External CDNs</span>
+      <span class="pill amber">iPhone-Safe Copy UX</span>
+      <span class="pill" id="deviceProfileBadge">Standard Responsive</span>
+    </div>
+  </header>
+
+  <nav class="master-tabs" role="tablist" aria-label="Siri X Master Hub Navigation">
+    <button type="button" class="master-tab-btn active" role="tab" aria-selected="true" data-master-tab="steps12">1. Steps 1-2</button>
+    <button type="button" class="master-tab-btn" role="tab" aria-selected="false" data-master-tab="overview">2. Overview</button>
+    <button type="button" class="master-tab-btn" role="tab" aria-selected="false" data-master-tab="freeform">3. Freeform Copy Guide (DONE)</button>
+    <button type="button" class="master-tab-btn" role="tab" aria-selected="false" data-master-tab="steps37">4. Steps 3-7</button>
+    <button type="button" class="master-tab-btn" role="tab" aria-selected="false" data-master-tab="visualkit">5. Visual Kit</button>
+    <button type="button" class="master-tab-btn" role="tab" aria-selected="false" data-master-tab="blueprint">6. Blueprint</button>
+    <button type="button" class="master-tab-btn" role="tab" aria-selected="false" data-master-tab="troubleshooting">7. Troubleshooting</button>
+    <button type="button" class="master-tab-btn" role="tab" aria-selected="false" data-master-tab="prompts">8. Prompts</button>
+    <button type="button" class="master-tab-btn" role="tab" aria-selected="false" data-master-tab="agentplans">9. Agent Plans</button>
+  </nav>
+
+  <!-- ==================== TAB 1: FREEFORM COPY GUIDE (DEFAULT MAIN) ==================== -->
+  <section class="master-panel" id="panel-freeform" role="tabpanel">
+    <div class="card">
+      <h2>Apple Freeform Copy Guide (Muse hatch:// Flow, NO Claude Gate) <span class="pill green">DONE</span></h2>
+      <p class="muted">Tap the text tool <code>[A]</code> in Apple Freeform, drop 6 sticky cards left-to-right, and paste each box below. This streamlined flow goes straight to Muse via <code>hatch://</code> or silent email fallback from your verified Muse mailbox - with zero Claude gate blocking you.</p>
+
+      <div class="ff-flow-bar" aria-label="Simplified Muse flow">
+        <span class="ff-chip active-blue">1. Input</span>
+        <span>-&gt;</span>
+        <span class="ff-chip">2. Find Ai Council Note</span>
+        <span>-&gt;</span>
+        <span class="ff-chip active-green">3. Muse (hatch:// or Silent Email)</span>
+        <span>-&gt;</span>
+        <span class="ff-chip">4. App 2</span>
+        <span>-&gt;</span>
+        <span class="ff-chip">5. App 3</span>
+        <span>-&gt;</span>
+        <span class="ff-chip active-blue">6. Save Reply</span>
+      </div>
+
+      <div class="btn-row">
+        <a class="btn primary" href="freeform://" target="_blank" rel="noopener noreferrer">Open Apple Freeform</a>
+        <a class="btn" href="hatch://thread/b20ce8a7-6e24-4c04-a992-930fbe04a6be" target="_blank" rel="noopener noreferrer">Open Muse Thread</a>
+        <a class="btn" href="shortcuts://" target="_blank" rel="noopener noreferrer">Open iPhone Shortcuts</a>
+        <a class="btn" href="mobilenotes://" target="_blank" rel="noopener noreferrer">Open Apple Notes</a>
+        <a class="btn" href="https://drive.google.com/drive/folders/1_rjS-9f_PGxetpCY_Bwm2dicY-YepCPA" target="_blank" rel="noopener noreferrer">HTML Sync Files Folder</a>
+      </div>
+
+      <div class="warn-box">
+        <strong>Safari tip:</strong> If a custom link (<code>hatch://</code>, <code>freeform://</code>, or <code>shortcuts://</code>) stays idle inside Canvas, open the Drive copy of <code>siri-x-master-hub.html</code> in Safari for direct iOS app handoff.
+      </div>
+    </div>
+
+    <div class="ff-grid">
+      <div class="ff-box">
+        <div class="ff-head"><span>Box 1: Input</span><span class="pill blue">[A] Card 1</span></div>
+        <textarea id="ff-box-1" class="copy-box" readonly>[A] 1. INPUT
+Shortcut: Siri X
+Trigger: Share Sheet OR Ask for Input ("What should AI Council review?")
+Action: Copy / Set Variable -> staging_text
+NO Claude gate in this flow.</textarea>
+        <div class="copy-actions">
+          <button type="button" class="select-btn" data-select="ff-box-1">Select All</button>
+          <button type="button" class="copy-btn primary" data-copy="ff-box-1">Copy Box 1</button>
+        </div>
+      </div>
+
+      <div class="ff-box">
+        <div class="ff-head"><span>Box 2: Find Ai Council Note</span><span class="pill blue">[A] Card 2</span></div>
+        <textarea id="ff-box-2" class="copy-box" readonly>[A] 2. FIND AI COUNCIL NOTE
+Action: Find Notes
+Filter: Name is "Ai Council"
+Limit: 1
+If missing -> Create Note titled "Ai Council"
+Pass Note reference into Steps 3-6.</textarea>
+        <div class="copy-actions">
+          <button type="button" class="select-btn" data-select="ff-box-2">Select All</button>
+          <button type="button" class="copy-btn primary" data-copy="ff-box-2">Copy Box 2</button>
+        </div>
+      </div>
+
+      <div class="ff-box green">
+        <div class="ff-head"><span>Box 3: Muse Deep Link / Silent Email</span><span class="pill green">[A] Card 3</span></div>
+        <textarea id="ff-box-3" class="copy-box" readonly>[A] 3. MUSE (NO CLAUDE GATE)
+Primary Deep Link:
+hatch://thread/b20ce8a7-6e24-4c04-a992-930fbe04a6be
+OR Silent Email Fallback:
+Action: Send Email
+Show Compose Sheet: OFF
+Subject: AI Council
+From: your verified Muse mailbox
+Body: staging_text</textarea>
+        <div class="copy-actions">
+          <button type="button" class="select-btn" data-select="ff-box-3">Select All</button>
+          <button type="button" class="copy-btn primary" data-copy="ff-box-3">Copy Box 3</button>
+        </div>
+      </div>
+
+      <div class="ff-box amber">
+        <div class="ff-head"><span>Box 4: App 2</span><span class="pill amber">[A] Card 4</span></div>
+        <textarea id="ff-box-4" class="copy-box" readonly>[A] 4. APP 2 (MANUAL RELAY)
+Wait to Return -> Paste staging_text
+Send prompt inside App 2
+Copy App 2 reply
+Return to Shortcuts</textarea>
+        <div class="copy-actions">
+          <button type="button" class="select-btn" data-select="ff-box-4">Select All</button>
+          <button type="button" class="copy-btn primary" data-copy="ff-box-4">Copy Box 4</button>
+        </div>
+      </div>
+
+      <div class="ff-box amber">
+        <div class="ff-head"><span>Box 5: App 3</span><span class="pill amber">[A] Card 5</span></div>
+        <textarea id="ff-box-5" class="copy-box" readonly>[A] 5. APP 3 (MANUAL RELAY)
+Wait to Return -> Paste staging_text
+Send prompt inside App 3
+Copy App 3 reply
+Return to Shortcuts</textarea>
+        <div class="copy-actions">
+          <button type="button" class="select-btn" data-select="ff-box-5">Select All</button>
+          <button type="button" class="copy-btn primary" data-copy="ff-box-5">Copy Box 5</button>
+        </div>
+      </div>
+
+      <div class="ff-box purple">
+        <div class="ff-head"><span>Box 6: Save Reply</span><span class="pill blue">[A] Card 6</span></div>
+        <textarea id="ff-box-6" class="copy-box" readonly>[A] 6. SAVE REPLY
+Action: Append to Note "Ai Council"
+Format: [Timestamp] + App Name + Reply
+Then: Show Notification ("AI Council saved")
+Optional: Open Note "Ai Council"</textarea>
+        <div class="copy-actions">
+          <button type="button" class="select-btn" data-select="ff-box-6">Select All</button>
+          <button type="button" class="copy-btn primary" data-copy="ff-box-6">Copy Box 6</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:12px;">
+      <h3>Direct Muse Deep Link (Single-Tap Copy)</h3>
+      <textarea id="ff-muse-url" class="copy-box compact" readonly>hatch://thread/b20ce8a7-6e24-4c04-a992-930fbe04a6be</textarea>
+      <div class="copy-actions">
+        <button type="button" class="select-btn" data-select="ff-muse-url">Select All</button>
+        <button type="button" class="copy-btn" data-copy="ff-muse-url">Copy Muse URL</button>
+        <button type="button" class="copy-btn primary" id="copyAllFreeformBtn">Copy All 6 Freeform Boxes</button>
+      </div>
+      <textarea id="ff-all-pack" class="copy-box tall" readonly>[A] 1. INPUT
+Shortcut: Siri X | Share Sheet OR Ask for Input -> staging_text (NO Claude gate)
+
+[A] 2. FIND AI COUNCIL NOTE
+Find Notes -> Name is "Ai Council" (Limit: 1; create if missing)
+
+[A] 3. MUSE (NO CLAUDE GATE)
+Primary: hatch://thread/b20ce8a7-6e24-4c04-a992-930fbe04a6be
+Fallback: Send Email | Show Compose Sheet: OFF | Subject: AI Council | From: your verified Muse mailbox
+
+[A] 4. APP 2 (MANUAL RELAY)
+Wait to Return -> Paste staging_text -> Copy App 2 reply -> Return
+
+[A] 5. APP 3 (MANUAL RELAY)
+Wait to Return -> Paste staging_text -> Copy App 3 reply -> Return
+
+[A] 6. SAVE REPLY
+Append [Timestamp] + App Name + Reply to Note "Ai Council" -> Show Notification</textarea>
+      <div class="copy-actions">
+        <button type="button" class="select-btn" data-select="ff-all-pack">Select All</button>
+        <button type="button" class="copy-btn" data-copy="ff-all-pack">Copy Full Pack</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Quick Jump Links</h3>
+      <div class="btn-row">
+        <button type="button" class="btn" data-jump-master="steps12">Go to Steps 1-2</button>
+        <button type="button" class="btn" data-jump-master="steps37">Go to Steps 3-7</button>
+        <button type="button" class="btn" data-jump-master="visualkit">Go to Visual Kit</button>
+        <button type="button" class="btn" data-jump-master="troubleshooting">Go to Troubleshooting</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: OVERVIEW ==================== -->
+  <section class="master-panel" id="panel-overview" role="tabpanel">
+    <div class="card">
+      <h2>Siri X Master Hub: Overview &amp; Table of Contents</h2>
+      <p class="muted">Single consolidated dark-mode hub replacing 4 separate Siri X HTML files. All copy blocks use iPhone-safe <code>&lt;textarea readonly&gt;</code> boxes with Select All and Copy (with <code>execCommand('copy')</code> fallback). Zero external CDNs, fonts, or scripts.</p>
+      <div class="toc-grid">
+        <button type="button" class="toc-card" data-jump-master="freeform">
+          <div class="toc-head"><span>3. Freeform Copy Guide</span><span class="pill green">DONE</span></div>
+          <div class="small">6 simple <code>[A]</code> copy-paste boxes for Apple Freeform (Muse <code>hatch://</code> flow, NO Claude gate) + clickable iOS app links.</div>
+        </button>
+        <button type="button" class="toc-card" data-jump-master="steps12">
+          <div class="toc-head"><span>1. Steps 1-2</span><span class="pill blue">DEFAULT #1</span></div>
+          <div class="small">Text Staging &amp; Find Notes + Wait to Return Relay checklists and copy values.</div>
+        </button>
+        <button type="button" class="toc-card" data-jump-master="steps37">
+          <div class="toc-head"><span>4. Steps 3-7</span><span class="pill blue">MERGED</span></div>
+          <div class="small">Stage Council Reply Helper, Muse Deep Link, Time-Gated If Skip (2:40 PM PT) w/ live <code>HHmm &gt;= 1440</code> tester, Multi-Select List, Share Sheet + Fallback Ask.</div>
+        </button>
+        <button type="button" class="toc-card" data-jump-master="visualkit">
+          <div class="toc-head"><span>5. Visual Kit</span><span class="pill blue">7 SUB-TABS</span></div>
+          <div class="small">#2 Checklist, #3 Comment Cards, #5 Text-Arrow Map, #6 Accordion, #7 Flowchart Cards, #9 SVG Diagram, #10 Simulator (Before/After 2:40 PM PT).</div>
+        </button>
+        <button type="button" class="toc-card" data-jump-master="blueprint">
+          <div class="toc-head"><span>6. Blueprint</span><span class="pill blue">MERGED</span></div>
+          <div class="small">14-Step Audit, 6 Non-API Workarounds, URL Encode test slots, ClickUp PAUSED note, Mock Run Simulator, 5-Item Quick Test.</div>
+        </button>
+        <button type="button" class="toc-card" data-jump-master="troubleshooting">
+          <div class="toc-head"><span>7. Troubleshooting</span><span class="pill amber">COMBINED</span></div>
+          <div class="small">Every gotcha and snag across Steps 1-2, Steps 3-7, and Upgraded Blueprint (Snag #1 and Snag #2).</div>
+        </button>
+        <button type="button" class="toc-card" data-jump-master="prompts">
+          <div class="toc-head"><span>8. Prompts</span><span class="pill blue">COMBINED</span></div>
+          <div class="small">All copy-ready operator and relay prompts across the 4 merged guides.</div>
+        </button>
+        <button type="button" class="toc-card" data-jump-master="agentplans">
+          <div class="toc-head"><span>9. Agent Plans</span><span class="pill blue">COMBINED</span></div>
+          <div class="small">Verification specs, 2-Phase Split Relay Plan, Freeform &amp; PiP tips, and reference file map.</div>
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Grounded Core Constants</h2>
+      <div class="kv-row"><div class="kv-key">Apple Note Title</div><div><code>Ai Council</code> (always targeted via <code>Find Notes</code>)</div></div>
+      <div class="kv-row"><div class="kv-key">Muse Deep Link</div><div><code>hatch://thread/b20ce8a7-6e24-4c04-a992-930fbe04a6be</code></div></div>
+      <div class="kv-row"><div class="kv-key">Silent Email Fallback</div><div><code>Show Compose Sheet</code> OFF, Subject: <code>AI Council</code>, From: <strong>your verified Muse mailbox</strong></div></div>
+      <div class="kv-row"><div class="kv-key">Claude Gate (Legacy)</div><div>Time-Gated If Skip at <code>2:40 PM PT</code> (<code>HHmm &gt;= 1440</code>) - skipped in Freeform Copy Guide</div></div>
+      <div class="kv-row"><div class="kv-key">Drive Sync Folder</div><div><a href="https://drive.google.com/drive/folders/1_rjS-9f_PGxetpCY_Bwm2dicY-YepCPA" target="_blank" rel="noopener noreferrer">HTML Sync Files (1_rjS-9f_PGxetpCY_Bwm2dicY-YepCPA)</a></div></div>
+      <div class="kv-row"><div class="kv-key">Merge Status</div><div>All 4 source files consolidated on 2026-12-25 PT into <code>siri-x-master-hub.html</code>.</div></div>
+    </div>
+
+    <div class="card">
+      <h2>Merged Source Files (Archived to Master Trash After Verification)</h2>
+      <ul>
+        <li><code>siri-x-visual-kit-all-in-one.html</code> (<code>1kxrTY2zndbOHLDkc-TN8isQEjfE6SJQb</code>)</li>
+        <li><code>siri-x-steps-1-2-guide.html</code> (<code>1r-fvnyHVcnv-KbWdjMYz0KJv0J_6qi2K</code>)</li>
+        <li><code>siri-x-steps-3-to-7-guide.html</code> (<code>1yQjdOKRbzdh8RgmzQnH7qUZ8HoWKKxxM</code>)</li>
+        <li><code>siri-x-upgraded-blueprint.html</code> (<code>1QOW0U9iNpbMgp327PzzYk_ZqijM8OGZk</code>)</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: STEPS 1-2 ==================== -->
+  <section class="master-panel active" id="panel-steps12" role="tabpanel">
+    <div class="card">
+      <h2>Steps 1-2: Text Staging &amp; Wait to Return Relay</h2>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="s12ProgressFill"></div></div>
+      <div class="small" id="s12ProgressText">Checkboxes saved locally on this device.</div>
+      <div class="btn-row">
+        <button type="button" class="btn" id="s12ResetBtn">Reset Steps 1-2 Checkboxes</button>
+      </div>
+    </div>
+    <div class="sub-tabs" role="tablist">
+      <button type="button" class="sub-tab-btn active" data-subtab="s12-sub1">#1 Text Staging &amp; Find Notes</button>
+      <button type="button" class="sub-tab-btn" data-subtab="s12-sub2">#2 Wait to Return Relay</button>
+      <button type="button" class="sub-tab-btn" data-subtab="s12-sub3">Top 10 Visual Methods</button>
+    </div>
+    <div class="sub-panel active merged-source" id="s12-sub1"><section class="card">
+        <h2>Quick Copy Values (iPhone-Safe)</h2>
+        <p class="muted">Tap <strong>Select All</strong> or <strong>Copy</strong> on either box, then paste straight into Shortcuts.</p>
+        <div class="copy-grid">
+          <div class="copy-box">
+            <div class="copy-box-label">
+              <span>Staging Header Text</span>
+              <span class="badge badge-accent">Step 3</span>
+            </div>
+            <textarea readonly class="copy-textarea" id="s12-copy-header" aria-label="Staging header text">Prompt:</textarea>
+            <div class="copy-actions">
+              <button type="button" class="btn btn-sm" data-select="copy-header">Select All</button>
+              <button type="button" class="btn btn-sm btn-primary" data-copy="copy-header">Copy</button>
+            </div>
+          </div>
+
+          <div class="copy-box">
+            <div class="copy-box-label">
+              <span>Staging Note Title</span>
+              <span class="badge badge-accent">Step 4</span>
+            </div>
+            <textarea readonly class="copy-textarea" id="s12-copy-note-title" aria-label="Staging note title">Ai Council</textarea>
+            <div class="copy-actions">
+              <button type="button" class="btn btn-sm" data-select="copy-note-title">Select All</button>
+              <button type="button" class="btn btn-sm btn-primary" data-copy="copy-note-title">Copy</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Tap-by-Tap iPhone Shortcuts Checklist (#1)</h2>
+        <p class="muted">Target order inside your Siri X shortcut:</p>
+        <div class="flow-strip" aria-label="Action order">
+          <span class="flow-pill">1. Text (Prompt:)</span>
+          <span class="flow-arrow">&rarr;</span>
+          <span class="flow-pill">2. Find Notes (Limit 1)</span>
+          <span class="flow-arrow">&rarr;</span>
+          <span class="flow-pill">3. Append to Note (Notes)</span>
+        </div>
+
+        <ul class="step-list" style="margin-top: 14px;">
+          <li class="step-item" data-step-wrap="s1-step1">
+            <label class="step-row" for="s12-s1-step1">
+              <input type="checkbox" class="step-check" id="s12-s1-step1" data-step="s1-step1">
+              <div class="step-content">
+                <span class="step-num">Step 1</span>
+                <p class="step-text">Open <strong>Shortcuts</strong> and tap <strong>&#8943;</strong> on <strong>Siri X</strong> to edit it.</p>
+                <p class="step-note">Make sure you are editing the main Siri X shortcut, not running it.</p>
+              </div>
+            </label>
+          </li>
+
+          <li class="step-item" data-step-wrap="s1-step2">
+            <label class="step-row" for="s12-s1-step2">
+              <input type="checkbox" class="step-check" id="s12-s1-step2" data-step="s1-step2">
+              <div class="step-content">
+                <span class="step-num">Step 2</span>
+                <p class="step-text">Tap the search bar at the bottom, add <strong>Text</strong>, and drag it <strong>above</strong> your first <strong>Append to Note</strong> (or <strong>Create Note</strong>) step.</p>
+                <p class="step-note">Touch and hold the Text action card until it lifts, then slide it up into position.</p>
+              </div>
+            </label>
+          </li>
+
+          <li class="step-item" data-step-wrap="s1-step3">
+            <label class="step-row" for="s12-s1-step3">
+              <input type="checkbox" class="step-check" id="s12-s1-step3" data-step="s1-step3">
+              <div class="step-content">
+                <span class="step-num">Step 3</span>
+                <p class="step-text">Inside that <strong>Text</strong> box, type a short header like <code>Prompt:</code> and insert your prompt variable right after it so your prompt is staged cleanly first.</p>
+                <p class="step-note">Add a space or newline after <code>Prompt:</code>, then tap the variable chip above the keyboard (or tap <strong>Select Variable</strong>).</p>
+              </div>
+            </label>
+            <div class="step-inline-actions">
+              <button type="button" class="btn btn-sm" data-copy="copy-header">Copy "Prompt:"</button>
+            </div>
+          </li>
+
+          <li class="step-item" data-step-wrap="s1-step4">
+            <label class="step-row" for="s12-s1-step4">
+              <input type="checkbox" class="step-check" id="s12-s1-step4" data-step="s1-step4">
+              <div class="step-content">
+                <span class="step-num">Step 4</span>
+                <p class="step-text">Search and add <strong>Find Notes</strong>, set the filter to <strong>Name</strong> <strong>is</strong> (your Siri X staging note title, e.g., <code>Ai Council</code>), and set <strong>Limit</strong> to <strong>1</strong> (sorted by <strong>Last Modified Date</strong>, <strong>Latest First</strong>).</p>
+                <p class="step-note">Make sure the note title matches Apple Notes spelling and spacing exactly.</p>
+              </div>
+            </label>
+            <div class="step-inline-actions">
+              <button type="button" class="btn btn-sm" data-copy="copy-note-title">Copy "Ai Council"</button>
+            </div>
+          </li>
+
+          <li class="step-item" data-step-wrap="s1-step5">
+            <label class="step-row" for="s12-s1-step5">
+              <input type="checkbox" class="step-check" id="s12-s1-step5" data-step="s1-step5">
+              <div class="step-content">
+                <span class="step-num">Step 5</span>
+                <p class="step-text">In your <strong>Append to Note</strong> step at the bottom, tap the note field and pick the <strong>Notes</strong> output from <strong>Find Notes</strong> (so Siri X saves the bot replies to the same note instead of just saving your prompt).</p>
+                <p class="step-note">Confirm the note slot shows the blue <code>Notes</code> variable pill from <strong>Find Notes</strong>, not plain typed text.</p>
+              </div>
+            </label>
+          </li>
+        </ul>
+      </section></div>
+    <div class="sub-panel merged-source" id="s12-sub2"><section class="card">
+        <h2>Quick Copy Labels (iPhone-Safe)</h2>
+        <p class="muted">Tap <strong>Select All</strong> or <strong>Copy</strong> on any box below, then paste directly into Shortcuts. All labels stay consistent with Step #1 and your Siri X blueprint.</p>
+        <div class="copy-grid">
+          <div class="copy-box">
+            <div class="copy-box-label">
+              <span>Reply Separator Label</span>
+              <span class="badge badge-accent">Step 3-4</span>
+            </div>
+            <textarea readonly class="copy-textarea" id="s12-copy-sep-generic" aria-label="Reply separator label">--- AI Reply ---</textarea>
+            <div class="copy-actions">
+              <button type="button" class="btn btn-sm" data-select="copy-sep-generic">Select All</button>
+              <button type="button" class="btn btn-sm btn-primary" data-copy="copy-sep-generic">Copy</button>
+            </div>
+          </div>
+
+          <div class="copy-box">
+            <div class="copy-box-label">
+              <span>Staging Note Title (From #1)</span>
+              <span class="badge badge-ok">Step 4</span>
+            </div>
+            <textarea readonly class="copy-textarea" id="s12-s2-copy-note-title" aria-label="Staging note title from step 1">Ai Council</textarea>
+            <div class="copy-actions">
+              <button type="button" class="btn btn-sm" data-select="s2-copy-note-title">Select All</button>
+              <button type="button" class="btn btn-sm btn-primary" data-copy="s2-copy-note-title">Copy</button>
+            </div>
+          </div>
+
+          <div class="copy-box">
+            <div class="copy-box-label">
+              <span>Gemini / ChatGPT / Claude Headers</span>
+              <span class="badge badge-accent">Optional</span>
+            </div>
+            <textarea readonly class="copy-textarea" id="s12-copy-sep-gemini" aria-label="Bot reply headers">--- Gemini Reply ---
+--- ChatGPT Reply ---
+--- Claude Reply ---</textarea>
+            <div class="copy-actions">
+              <button type="button" class="btn btn-sm" data-select="copy-sep-gemini">Select All</button>
+              <button type="button" class="btn btn-sm btn-primary" data-copy="copy-sep-gemini">Copy</button>
+            </div>
+          </div>
+
+          <div class="copy-box">
+            <div class="copy-box-label">
+              <span>Muse Direct Thread Deep Link</span>
+              <span class="badge badge-warn">Step 2</span>
+            </div>
+            <textarea readonly class="copy-textarea" id="s12-copy-muse-link" aria-label="Muse direct thread deep link">hatch://thread/b20ce8a7-6e24-4c04-a992-930fbe04a6be</textarea>
+            <div class="copy-actions">
+              <button type="button" class="btn btn-sm" data-select="copy-muse-link">Select All</button>
+              <button type="button" class="btn btn-sm btn-primary" data-copy="copy-muse-link">Copy</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Tap-by-Tap iPhone Shortcuts Checklist (#2)</h2>
+        <p class="muted">Target relay pattern after each external AI app or deep link inside <strong>Siri X</strong>:</p>
+        <div class="flow-strip" aria-label="Wait to Return relay order">
+          <span class="flow-pill">Open App / URL</span>
+          <span class="flow-arrow">&rarr;</span>
+          <span class="flow-pill">Wait to Return</span>
+          <span class="flow-arrow">&rarr;</span>
+          <span class="flow-pill">Get Clipboard</span>
+          <span class="flow-arrow">&rarr;</span>
+          <span class="flow-pill">Append to Notes</span>
+        </div>
+
+        <ul class="step-list" style="margin-top: 14px;">
+          <li class="step-item" data-step-wrap="s2-step1">
+            <label class="step-row" for="s12-s2-step1">
+              <input type="checkbox" class="step-check" id="s12-s2-step1" data-step="s2-step1">
+              <div class="step-content">
+                <span class="step-num">Step 1</span>
+                <p class="step-text">Open <strong>Shortcuts</strong> and tap the three dots (<strong>&#8943;</strong>) on <strong>Siri X</strong> to edit it.</p>
+                <p class="step-note">Confirm Step #1's <strong>Find Notes</strong> action (<code>Name is Ai Council</code>, <code>Limit 1</code>) is already in place before editing the relay steps.</p>
+              </div>
+            </label>
+          </li>
+
+          <li class="step-item" data-step-wrap="s2-step2">
+            <label class="step-row" for="s12-s2-step2">
+              <input type="checkbox" class="step-check" id="s12-s2-step2" data-step="s2-step2">
+              <div class="step-content">
+                <span class="step-num">Step 2</span>
+                <p class="step-text">Add a <strong>Wait to Return</strong> action right after each step that opens an external AI app (like Gemini, ChatGPT, or Claude) or URL deep link so the shortcut pauses while you are in that app and resumes automatically when you switch back to Shortcuts.</p>
+                <p class="step-note">Blueprint tip: if a <strong>Wait to Return</strong> block is still sitting at the bottom of Siri X, drag it up directly underneath <strong>Open App</strong> / <strong>Open URLs</strong> (for example, between Copilot and your Muse link).</p>
+              </div>
+            </label>
+            <div class="step-inline-actions">
+              <button type="button" class="btn btn-sm" data-copy="copy-muse-link">Copy Muse Deep Link</button>
+            </div>
+          </li>
+
+          <li class="step-item" data-step-wrap="s2-step3">
+            <label class="step-row" for="s12-s2-step3">
+              <input type="checkbox" class="step-check" id="s12-s2-step3" data-step="s2-step3">
+              <div class="step-content">
+                <span class="step-num">Step 3</span>
+                <p class="step-text">Immediately after <strong>Wait to Return</strong>, add <strong>Get Clipboard</strong> (or prompt for a pasted reply if clipboard is empty) so your copied bot answer is captured cleanly without manual re-pasting.</p>
+                <p class="step-note">Optional safety net: add an <strong>If</strong> block checking <em>Clipboard has any value</em>. In <strong>Otherwise</strong>, add <strong>Ask for Text</strong> so an empty clipboard never appends a blank line.</p>
+              </div>
+            </label>
+            <div class="step-inline-actions">
+              <button type="button" class="btn btn-sm" data-copy="copy-sep-generic">Copy "--- AI Reply ---"</button>
+            </div>
+          </li>
+
+          <li class="step-item" data-step-wrap="s2-step4">
+            <label class="step-row" for="s12-s2-step4">
+              <input type="checkbox" class="step-check" id="s12-s2-step4" data-step="s2-step4">
+              <div class="step-content">
+                <span class="step-num">Step 4</span>
+                <p class="step-text">Append that captured reply directly to your staging note using the <strong>Notes</strong> output from your Step #1 <strong>Find Notes</strong> action (e.g., <code>Ai Council</code>).</p>
+                <p class="step-note">To keep each bot separated cleanly, put a short label like <code>--- AI Reply ---</code> followed by a newline and the <strong>Clipboard</strong> variable in the text field of <strong>Append to Note</strong>.</p>
+              </div>
+            </label>
+            <div class="step-inline-actions">
+              <button type="button" class="btn btn-sm" data-copy="s2-copy-note-title">Copy "Ai Council"</button>
+            </div>
+          </li>
+
+          <li class="step-item" data-step-wrap="s2-step5">
+            <label class="step-row" for="s12-s2-step5">
+              <input type="checkbox" class="step-check" id="s12-s2-step5" data-step="s2-step5">
+              <div class="step-content">
+                <span class="step-num">Step 5</span>
+                <p class="step-text">Test the full relay loop once from start to finish and confirm switching back to Shortcuts triggers the next step automatically.</p>
+                <p class="step-note">Verify in Apple Notes that <code>Ai Council</code> has both your staged <code>Prompt:</code> block from #1 and the appended <code>--- AI Reply ---</code> text underneath it.</p>
+              </div>
+            </label>
+          </li>
+        </ul>
+
+        <div class="callout">
+          <strong>Helper Shortcut Reminder:</strong> If you ever copy a reply manually outside the automated loop, your 3-block <strong>Stage Council Reply</strong> helper (<code>Get Clipboard</code> &rarr; <code>Find Notes (Ai Council, Limit 1)</code> &rarr; <code>Append Clipboard to Notes</code>) uses the exact same pattern.
+        </div>
+      </section></div>
+    <div class="sub-panel merged-source" id="s12-sub3"><section class="card">
+        <h2>Top 10 Visual Methods</h2>
+        <p class="muted">Active list of 10 ways to visualize iPhone Shortcuts (#1 is <strong>DONE</strong>; #2-#10 are pending). Items #6-#10 keep honest <code>[unconfirmed original]</code> labels. Checkoffs save separately from your #1/#2 setup checklist.</p>
+        <div class="visual-progress-wrap">
+          <div class="visual-progress-top">
+            <span>Visual Methods Progress</span>
+            <span class="progress-count" id="s12-visualProgressText">1 / 10 (10%)</span>
+          </div>
+          <div class="visual-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="10" id="s12-visualProgressBar">
+            <div class="visual-progress-fill" id="s12-visualProgressFill" style="width: 10%;"></div>
+          </div>
+        </div>
+        <div class="visual-summary-bar">
+          <div class="visual-counts">
+            <span class="badge badge-ok" id="s12-visualDoneCount">Done: 1 / 10</span>
+            <span class="badge badge-warn" id="s12-visualPendingCount">Pending: 9 / 10</span>
+          </div>
+          <button type="button" class="btn btn-sm" id="s12-visualResetBtn">Reset</button>
+        </div>
+        <p class="visual-storage-note" id="s12-visualStorageStatus">Saved locally on this device (try/catch safe fallback).</p>
+      </section>
+
+      <section class="card">
+        <div class="visual-grid">
+          <article class="visual-card is-done" data-visual-card="1">
+            <div class="visual-card-head">
+              <div class="visual-title-wrap">
+                <span class="visual-num">01</span>
+                <h3>One-screen dark-mode PNG image</h3>
+              </div>
+              <span class="badge badge-ok" data-visual-badge="1">DONE</span>
+            </div>
+            <p class="visual-desc">Save straight to Photos and glance at it while building; zero setup. (DONE - generated Dec 25, 2026, 7:39 PM PT)</p>
+            <p class="visual-meta">Generated Dec 25, 2026, 7:39 PM PT</p>
+            <textarea readonly class="copy-textarea" id="s12-copy-visual-1" aria-label="One-screen dark-mode PNG image copy text">1. One-screen dark-mode PNG image: Save straight to Photos and glance at it while building; zero setup. (DONE - generated Dec 25, 2026, 7:39 PM PT)</textarea>
+            <div class="copy-actions">
+              <button type="button" class="btn btn-sm" data-select="copy-visual-1">Select All</button>
+              <button type="button" class="btn btn-sm btn-primary" data-copy="copy-visual-1">Copy</button>
+            </div>
+            <div class="visual-controls">
+              <label class="visual-check-label">
+                <input type="checkbox" data-visual-check="1" checked>
+                <span data-visual-check-text="1">Done</span>
+              </label>
+            </div>
+          </article>
+          <article class="visual-card" data-visual-card="2">
+            <div class="visual-card-head">
+              <div class="visual-title-wrap">
+                <span class="visual-num">02</span>
+                <h3>Color-coded numbered checklist</h3>
+              </div>
+              <span class="badge badge-accent" data-visual-badge="2">Pending</span>
+            </div>
+            <p class="visual-desc">Simple steps marked green (inline), amber (manual), or red (paused/gated); instant to scan.</p>
+            <textarea readonly class="copy-textarea" id="s12-copy-visual-2" aria-label="Color-coded numbered checklist copy text">2. Color-coded numbered checklist: Simple steps marked green (inline), amber (manual), or red (paused/gated); instant to scan.</textarea>
+            <div class="copy-actions">
+              <button type="button" class="btn btn-sm" data-select="copy-visual-2">Select All</button>
+              <button type="button" class="btn btn-sm btn-primary" data-copy="copy-visual-2">Copy</button>
+            </div>
+            <div class="visual-controls">
+              <label class="visual-check-label">
+                <input type="checkbox" data-visual-check="2">
+                <span data-visual-check-text="2">Mark Done</span>
+              </label>
+            </div>
+          </article>
+          <article class="visual-card" data-visual-card="3">
+            <div class="visual-card-head">
+              <div class="visual-title-wrap">
+                <span class="visual-num">03</span>
+                <h3>Comment cards inside Shortcuts</h3>
+              </div>
+              <span class="badge badge-accent" data-visual-badge="3">Pending</span>
+            </div>
+            <p class="visual-desc">Drop Comment boxes right inside Siri X (like PHASE 1: INLINE) to break up the tall list.</p>
+            <textarea readonly class="copy-textarea" id="s12-copy-visual-3" aria-label="Comment cards inside Shortcuts copy text">3. Comment cards inside Shortcuts: Drop Comment boxes right inside Siri X (like PHASE 1: INLINE) to break up the tall list.</textarea>
+            <div class="copy-actions">
+              <button type="button" class="btn btn-sm" data-select="copy-visual-3">Select All</button>
+              <button type="button" class="btn btn-sm btn-primary" data-copy="copy-visual-3">Copy</button>
+            </div>
+            <div class="visual-controls">
+              <label class="visual-check-label">
+                <input type="checkbox" data-visual-check="3">
+                <span data-visual-check-text="3">Mark Done</span>
+              </label>
+            </div>
+          </article>
+          <article class="visual-card" data-visual-card="4">
+            <div class="visual-card-head">
+              <div class="visual-title-wrap">
+                <span class="visual-num">04</span>
+                <h3>Apple Freeform board</h3>
+              </div>
+              <span class="badge badge-accent" data-visual-badge="4">Pending</span>
+            </div>
+            <p class="visual-desc">Built into iPhone; drag sticky notes and arrows onto one zoomable canvas.</p>
+            <textarea readonly class="copy-textarea" id="s12-copy-visual-4" aria-label="Apple Freeform board copy text">4. Apple Freeform board: Built into iPhone; drag sticky notes and arrows onto one zoomable canvas.</textarea>
+            <div class="copy-actions">
+              <button type="button" class="btn btn-sm" data-select="copy-visual-4">Select All</button>
+              <button type="button" class="btn btn-sm btn-primary" data-copy="copy-visual-4">Copy</button>
+            </div>
+            <div class="visual-controls">
+              <label class="visual-check-label">
+                <input type="checkbox" data-visual-check="4">
+                <span data-visual-check-text="4">Mark Done</span>
+              </label>
+            </div>
+          </article>
+          <article class="visual-card" data-visual-card="5">
+            <div class="visual-card-head">
+              <div class="visual-title-wrap">
+                <span class="visual-num">05</span>
+                <h3>Text-arrow diagram (A -&gt; B -&gt; C)</h3>
+              </div>
+              <span class="badge badge-accent" data-visual-badge="5">Pending</span>
+            </div>
+            <p class="visual-desc">Plain copy-paste map that works in Notes or any AI chat.</p>
+            <textarea readonly class="copy-textarea" id="s12-copy-visual-5" aria-label="Text-arrow diagram (A -&gt; B -&gt; C) copy text">5. Text-arrow diagram (A -&gt; B -&gt; C): Plain copy-paste map that works in Notes or any AI chat.</textarea>
+            <div class="copy-actions">
+              <button type="button" class="btn btn-sm" data-select="copy-visual-5">Select All</button>
+              <button type="button" class="btn btn-sm btn-primary" data-copy="copy-visual-5">Copy</button>
+            </div>
+            <div class="visual-controls">
+              <label class="visual-check-label">
+                <input type="checkbox" data-visual-check="5">
+                <span data-visual-check-text="5">Mark Done</span>
+              </label>
+            </div>
+          </article>
+          <article class="visual-card" data-visual-card="6">
+            <div class="visual-card-head">
+              <div class="visual-title-wrap">
+                <span class="visual-num">06</span>
+                <h3>Nested outline / collapsible accordion <span class="visual-unconfirmed">[unconfirmed original]</span></h3>
+              </div>
+              <span class="badge badge-accent" data-visual-badge="6">Pending</span>
+            </div>
+            <p class="visual-desc">Fold big phases closed inside an HTML guide so you only see the step you're tapping.</p>
+            <textarea readonly class="copy-textarea" id="s12-copy-visual-6" aria-label="Nested outline / collapsible accordion [unconfirmed original] copy text">6. Nested outline / collapsible accordion [unconfirmed original]: Fold big phases closed inside an HTML guide so you only see the step you&#x27;re tapping.</textarea>
+            <div class="copy-actions">
+              <button type="button" class="btn btn-sm" data-select="copy-visual-6">Select All</button>
+              <button type="button" class="btn btn-sm btn-primary" data-copy="copy-visual-6">Copy</button>
+            </div>
+            <div class="visual-controls">
+              <label class="visual-check-label">
+                <input type="checkbox" data-visual-check="6">
+                <span data-visual-check-text="6">Mark Done</span>
+              </label>
+            </div>
+          </article>
+          <article class="visual-card" data-visual-card="7">
+            <div class="visual-card-head">
+              <div class="visual-title-wrap">
+                <span class="visual-num">07</span>
+                <h3>Interactive HTML flowchart card <span class="visual-unconfirmed">[unconfirmed original]</span></h3>
+              </div>
+              <span class="badge badge-accent" data-visual-badge="7">Pending</span>
+            </div>
+            <p class="visual-desc">Tap each box to expand exact action settings, variables, and gotchas.</p>
+            <textarea readonly class="copy-textarea" id="s12-copy-visual-7" aria-label="Interactive HTML flowchart card [unconfirmed original] copy text">7. Interactive HTML flowchart card [unconfirmed original]: Tap each box to expand exact action settings, variables, and gotchas.</textarea>
+            <div class="copy-actions">
+              <button type="button" class="btn btn-sm" data-select="copy-visual-7">Select All</button>
+              <button type="button" class="btn btn-sm btn-primary" data-copy="copy-visual-7">Copy</button>
+            </div>
+            <div class="visual-controls">
+              <label class="visual-check-label">
+                <input type="checkbox" data-visual-check="7">
+                <span data-visual-check-text="7">Mark Done</span>
+              </label>
+            </div>
+          </article>
+          <article class="visual-card" data-visual-card="8">
+            <div class="visual-card-head">
+              <div class="visual-title-wrap">
+                <span class="visual-num">08</span>
+                <h3>Split-screen / Picture-in-Picture reference <span class="visual-unconfirmed">[unconfirmed original]</span></h3>
+              </div>
+              <span class="badge badge-accent" data-visual-badge="8">Pending</span>
+            </div>
+            <p class="visual-desc">Float your checklist next to Shortcuts so you stop switching apps.</p>
+            <textarea readonly class="copy-textarea" id="s12-copy-visual-8" aria-label="Split-screen / Picture-in-Picture reference [unconfirmed original] copy text">8. Split-screen / Picture-in-Picture reference [unconfirmed original]: Float your checklist next to Shortcuts so you stop switching apps.</textarea>
+            <div class="copy-actions">
+              <button type="button" class="btn btn-sm" data-select="copy-visual-8">Select All</button>
+              <button type="button" class="btn btn-sm btn-primary" data-copy="copy-visual-8">Copy</button>
+            </div>
+            <div class="visual-controls">
+              <label class="visual-check-label">
+                <input type="checkbox" data-visual-check="8">
+                <span data-visual-check-text="8">Mark Done</span>
+              </label>
+            </div>
+          </article>
+          <article class="visual-card" data-visual-card="9">
+            <div class="visual-card-head">
+              <div class="visual-title-wrap">
+                <span class="visual-num">09</span>
+                <h3>Mermaid / SVG diagram <span class="visual-unconfirmed">[unconfirmed original]</span></h3>
+              </div>
+              <span class="badge badge-accent" data-visual-badge="9">Pending</span>
+            </div>
+            <p class="visual-desc">Clean branching diagram showing <code>If</code> splits (like the 2:40 PM PT Claude skip) and <code>Wait to Return</code> loops.</p>
+            <textarea readonly class="copy-textarea" id="s12-copy-visual-9" aria-label="Mermaid / SVG diagram [unconfirmed original] copy text">9. Mermaid / SVG diagram [unconfirmed original]: Clean branching diagram showing If splits (like the 2:40 PM PT Claude skip) and Wait to Return loops.</textarea>
+            <div class="copy-actions">
+              <button type="button" class="btn btn-sm" data-select="copy-visual-9">Select All</button>
+              <button type="button" class="btn btn-sm btn-primary" data-copy="copy-visual-9">Copy</button>
+            </div>
+            <div class="visual-controls">
+              <label class="visual-check-label">
+                <input type="checkbox" data-visual-check="9">
+                <span data-visual-check-text="9">Mark Done</span>
+              </label>
+            </div>
+          </article>
+          <article class="visual-card" data-visual-card="10">
+            <div class="visual-card-head">
+              <div class="visual-title-wrap">
+                <span class="visual-num">10</span>
+                <h3>Full interactive web simulator <span class="visual-unconfirmed">[unconfirmed original]</span></h3>
+              </div>
+              <span class="badge badge-accent" data-visual-badge="10">Pending</span>
+            </div>
+            <p class="visual-desc">Clickable step-through mockup that mimics running the shortcut end to end before editing iOS.</p>
+            <textarea readonly class="copy-textarea" id="s12-copy-visual-10" aria-label="Full interactive web simulator [unconfirmed original] copy text">10. Full interactive web simulator [unconfirmed original]: Clickable step-through mockup that mimics running the shortcut end to end before editing iOS.</textarea>
+            <div class="copy-actions">
+              <button type="button" class="btn btn-sm" data-select="copy-visual-10">Select All</button>
+              <button type="button" class="btn btn-sm btn-primary" data-copy="copy-visual-10">Copy</button>
+            </div>
+            <div class="visual-controls">
+              <label class="visual-check-label">
+                <input type="checkbox" data-visual-check="10">
+                <span data-visual-check-text="10">Mark Done</span>
+              </label>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="card visual-copy-all">
+        <h2>Copy All 10 (One-Tap Pack)</h2>
+        <p class="muted">Grab all ten visual methods in one tap for Notes or any AI chat.</p>
+        <textarea readonly class="copy-textarea" id="s12-copy-visual-all" aria-label="All 10 Visual Methods">1. One-screen dark-mode PNG image: Save straight to Photos and glance at it while building; zero setup. (DONE - generated Dec 25, 2026, 7:39 PM PT)
+2. Color-coded numbered checklist: Simple steps marked green (inline), amber (manual), or red (paused/gated); instant to scan.
+3. Comment cards inside Shortcuts: Drop Comment boxes right inside Siri X (like PHASE 1: INLINE) to break up the tall list.
+4. Apple Freeform board: Built into iPhone; drag sticky notes and arrows onto one zoomable canvas.
+5. Text-arrow diagram (A -&gt; B -&gt; C): Plain copy-paste map that works in Notes or any AI chat.
+6. Nested outline / collapsible accordion [unconfirmed original]: Fold big phases closed inside an HTML guide so you only see the step you&#x27;re tapping.
+7. Interactive HTML flowchart card [unconfirmed original]: Tap each box to expand exact action settings, variables, and gotchas.
+8. Split-screen / Picture-in-Picture reference [unconfirmed original]: Float your checklist next to Shortcuts so you stop switching apps.
+9. Mermaid / SVG diagram [unconfirmed original]: Clean branching diagram showing If splits (like the 2:40 PM PT Claude skip) and Wait to Return loops.
+10. Full interactive web simulator [unconfirmed original]: Clickable step-through mockup that mimics running the shortcut end to end before editing iOS.</textarea>
+        <div class="copy-actions">
+          <button type="button" class="btn btn-sm" data-select="copy-visual-all">Select All</button>
+          <button type="button" class="btn btn-sm btn-primary" data-copy="copy-visual-all">Copy All 10</button>
+        </div>
+      </section></div>
+  </section>
+
+  <!-- ==================== TAB 4: STEPS 3-7 ==================== -->
+  <section class="master-panel" id="panel-steps37" role="tabpanel">
+    <div class="card">
+      <h2>Steps 3-7: Helper, Muse Link, 2:40 PM PT Gate, List &amp; Share Sheet</h2>
+      <p class="muted">Select any step below. Step #5 includes a live interactive <code>HHmm &gt;= 1440</code> gate tester right inside the tab.</p>
+    </div>
+    <div class="sub-tabs" role="tablist">
+      <button type="button" class="sub-tab-btn active" data-subtab="s37-sub3">#3 Stage Reply Helper</button>
+      <button type="button" class="sub-tab-btn" data-subtab="s37-sub4">#4 Muse Deep Link</button>
+      <button type="button" class="sub-tab-btn" data-subtab="s37-sub5">#5 Time Gate (2:40 PM PT)</button>
+      <button type="button" class="sub-tab-btn" data-subtab="s37-sub6">#6 Choose from List</button>
+      <button type="button" class="sub-tab-btn" data-subtab="s37-sub7">#7 Share Sheet + Fallback</button>
+    </div>
+    <div class="sub-panel active merged-source" id="s37-sub3"><div class="card">
+      <div class="row-between">
+        <h2 style="margin:0;">#3 Stage Council Reply Helper (3-Block Mini-Shortcut)</h2>
+        <span class="pill accent">7-Tap Build</span>
+      </div>
+      <p class="muted" style="margin:6px 0 0;">A tiny standalone helper shortcut so saving any copied manual bot reply into your single <code>Ai Council</code> Apple Note takes one tap, without hitting the picky Apple Notes dropdown picker.</p>
+      <div class="flow-strip">
+        <span class="flow-step accent">Get Clipboard</span>
+        <span class="flow-arrow">-&gt;</span>
+        <span class="flow-step warn">Find Notes (Name contains "Ai Council", Limit = 1)</span>
+        <span class="flow-arrow">-&gt;</span>
+        <span class="flow-step ok">Append [Clipboard] to [Notes]</span>
+      </div>
+      <div class="copy-box">
+        <div class="copy-box-head">
+          <span class="copy-box-title">Exact Helper Shortcut Name</span>
+        </div>
+        <textarea class="copy-area" id="s37-copy-helper-name" readonly rows="1">Stage Council Reply</textarea>
+        <div class="copy-actions">
+          <button class="btn btn-sm" type="button" data-select-target="s37-copy-helper-name">Select All</button>
+          <button class="btn primary btn-sm" type="button" data-copy-target="s37-copy-helper-name">Copy</button>
+          <span class="copy-status" id="s37-status-copy-helper-name"></span>
+        </div>
+      </div>
+      <div class="copy-box">
+        <div class="copy-box-head">
+          <span class="copy-box-title">Exact Apple Note Filter Value</span>
+        </div>
+        <textarea class="copy-area" id="s37-copy-note-title" readonly rows="1">Ai Council</textarea>
+        <div class="copy-actions">
+          <button class="btn btn-sm" type="button" data-select-target="s37-copy-note-title">Select All</button>
+          <button class="btn primary btn-sm" type="button" data-copy-target="s37-copy-note-title">Copy</button>
+          <span class="copy-status" id="s37-status-copy-note-title"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Tap-by-Tap Checklist (7 Taps)</h3>
+      <div id="s37-list-step3"></div>
+      <div class="callout">
+        <strong>Why Apple Notes instead of Google Docs / Keep?</strong> Neither Google Docs nor Google Keep exposes a reliable native iOS Shortcuts single-tap append block without API/OAuth setup, whereas Apple Notes works offline on-device via <code>Find Notes</code> + <code>Append to Note</code>.
+      </div>
+    </div></div>
+    <div class="sub-panel merged-source" id="s37-sub4"><div class="card">
+      <div class="row-between">
+        <h2 style="margin:0;">#4 Muse Direct Thread Deep Link</h2>
+        <span class="pill warn">Phase 2 | Swap Action</span>
+      </div>
+      <p class="muted" style="margin:6px 0 0;">Swap <em>Create new chat (Muse)</em> to <strong>Open URLs</strong> pointing directly to your verified AI Council side chat so every relay jumps straight into the same thread.</p>
+      <div class="flow-strip">
+        <span class="flow-step danger">Copy [Prompt] to clipboard</span>
+        <span class="flow-arrow">-&gt;</span>
+        <span class="flow-step warn">Open App: Copilot</span>
+        <span class="flow-arrow">-&gt;</span>
+        <span class="flow-step warn">Wait to Return</span>
+        <span class="flow-arrow">-&gt;</span>
+        <span class="flow-step accent">Open URLs: hatch://thread/...</span>
+        <span class="flow-arrow">-&gt;</span>
+        <span class="flow-step ok">Run Stage Council Reply</span>
+      </div>
+      <div class="copy-box">
+        <div class="copy-box-head">
+          <span class="copy-box-title">Verified Muse Direct Thread Deep Link</span>
+        </div>
+        <textarea class="copy-area" id="s37-copy-muse-url" readonly rows="2">hatch://thread/b20ce8a7-6e24-4c04-a992-930fbe04a6be</textarea>
+        <div class="copy-actions">
+          <button class="btn btn-sm" type="button" data-select-target="s37-copy-muse-url">Select All</button>
+          <button class="btn primary btn-sm" type="button" data-copy-target="s37-copy-muse-url">Copy Deep Link</button>
+          <span class="copy-status" id="s37-status-copy-muse-url"></span>
+        </div>
+      </div>
+      <div class="callout warn">
+        <strong>FLAGGED Step 7 &amp; Relay Placement:</strong> Make sure <code>Copy [Prompt] to clipboard</code> sits <strong>before</strong> <code>Open App: Copilot</code>, and drag <code>Wait to Return</code> to sit directly <strong>between</strong> <code>Open App: Copilot</code> and the Muse <code>Open URLs</code> action.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Tap-by-Tap Checklist</h3>
+      <div id="s37-list-step4"></div>
+    </div></div>
+    <div class="sub-panel merged-source" id="s37-sub5">
+      <div class="tester-box">
+        <h3 style="margin-top:0;">Interactive Claude Gate Tester (<code>HHmm &gt;= 1440</code>)</h3>
+        <p class="small">Test any 24-hour time in PT (e.g. <code>1439</code> for 2:39 PM PT vs <code>1440</code> for 2:40 PM PT).</p>
+        <div class="tester-controls">
+          <label for="gateHHmmInput" class="small"><strong>HHmm:</strong></label>
+          <input type="number" id="gateHHmmInput" min="0" max="2359" value="1440" style="width:110px;">
+          <button type="button" class="btn primary" id="gateTestBtn">Test Gate</button>
+          <button type="button" class="btn" id="gatePresetBefore">1439 (2:39 PM)</button>
+          <button type="button" class="btn" id="gatePresetAt">1440 (2:40 PM)</button>
+          <button type="button" class="btn" id="gatePresetNow">Use Current PT</button>
+        </div>
+        <div id="gateResultBox" class="sim-output">Enter a value and tap Test Gate.</div>
+      </div>
+      <div class="card">
+      <div class="row-between">
+        <h2 style="margin:0;">#5 Time-Gated If Skip for Claude (2:40 PM PT)</h2>
+        <span class="pill danger">Time-Gated</span>
+      </div>
+      <p class="muted" style="margin:6px 0 0;">Wrap <strong>Ask Claude</strong> inside a 24-hour numeric time check so hitting Claude's usage limit before <strong>2:40 PM PT</strong> never blocks Steps 1 to 10.</p>
+      <div class="copy-box">
+        <div class="copy-box-head">
+          <span class="copy-box-title">Exact Format Date Custom Pattern</span>
+        </div>
+        <textarea class="copy-area" id="s37-copy-hhmm" readonly rows="1">HHmm</textarea>
+        <div class="copy-actions">
+          <button class="btn btn-sm" type="button" data-select-target="s37-copy-hhmm">Select All</button>
+          <button class="btn primary btn-sm" type="button" data-copy-target="s37-copy-hhmm">Copy</button>
+          <span class="copy-status" id="s37-status-copy-hhmm"></span>
+        </div>
+      </div>
+      <div class="copy-box">
+        <div class="copy-box-head">
+          <span class="copy-box-title">Exact Time-Gate Logic Block</span>
+        </div>
+        <textarea class="copy-area" id="s37-copy-claude-logic" readonly rows="4">Format Date [Current Date] custom "HHmm"
+If [Formatted Date as Number] >= 1440
+  Ask Claude
+Otherwise
+  (leave empty to skip silently)
+End If</textarea>
+        <div class="copy-actions">
+          <button class="btn btn-sm" type="button" data-select-target="s37-copy-claude-logic">Select All</button>
+          <button class="btn primary btn-sm" type="button" data-copy-target="s37-copy-claude-logic">Copy</button>
+          <span class="copy-status" id="s37-status-copy-claude-logic"></span>
+        </div>
+      </div>
+
+      <div class="tester-box">
+        <div class="row-between">
+          <strong style="font-size:14px;">Interactive <code>HHmm &gt;= 1440</code> Time-Gate Tester</strong>
+          <button class="btn btn-sm" id="s37-btnUseCurrentPT" type="button">Use Current PT Time</button>
+        </div>
+        <div class="tester-controls">
+          <label for="s37-gateTimeInput" class="muted">Test Time (24h PT):</label>
+          <input type="time" id="s37-gateTimeInput" class="time-input" value="14:40">
+          <button class="btn btn-sm" type="button" data-preset="11:15">11:15 AM</button>
+          <button class="btn btn-sm" type="button" data-preset="14:39">2:39 PM</button>
+          <button class="btn btn-sm" type="button" data-preset="14:40">2:40 PM</button>
+          <button class="btn btn-sm" type="button" data-preset="19:30">7:30 PM</button>
+        </div>
+        <input type="range" id="s37-gateSlider" class="time-slider" min="0" max="1439" value="880" aria-label="Minutes since midnight">
+        <div class="muted" id="s37-gateFormulaText" style="font-family:var(--mono); font-size:12.5px;"></div>
+        <div class="gate-result open" id="s37-gateResultBox"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Tap-by-Tap Checklist</h3>
+      <div id="s37-list-step5"></div>
+      <div class="callout danger">
+        <strong>FLAGGED Step 14 Cleanup:</strong> Remove any duplicate <code>Wait to Return</code> sitting at the very bottom after <code>Ask Claude</code> so Siri X ends cleanly.
+      </div>
+    </div>
+    </div>
+    <div class="sub-panel merged-source" id="s37-sub6"><div class="card">
+      <div class="row-between">
+        <h2 style="margin:0;">#6 Choose from List (Multi-Select ON)</h2>
+        <span class="pill ok">Phase 1 | Inline Core</span>
+      </div>
+      <p class="muted" style="margin:6px 0 0;">Pick only the AI bots needed for the current run instead of running every action rigidly. Gate each bot with <code>If Chosen Item contains [Bot Name]</code>.</p>
+      <div class="copy-box">
+        <div class="copy-box-head">
+          <span class="copy-box-title">Active Bot List (ClickUp Excluded While PAUSED)</span>
+        </div>
+        <textarea class="copy-area" id="s37-copy-bot-list" readonly rows="6">Gemini
+ChatGPT
+Perplexity
+Copilot
+Muse
+Claude</textarea>
+        <div class="copy-actions">
+          <button class="btn btn-sm" type="button" data-select-target="s37-copy-bot-list">Select All</button>
+          <button class="btn primary btn-sm" type="button" data-copy-target="s37-copy-bot-list">Copy Bot List</button>
+          <span class="copy-status" id="s37-status-copy-bot-list"></span>
+        </div>
+      </div>
+      <div class="copy-box">
+        <div class="copy-box-head">
+          <span class="copy-box-title">Single Text Staging Box Template (Use Select Variable Chips)</span>
+        </div>
+        <textarea class="copy-area" id="s37-copy-staging-box" readonly rows="4">=== AI Council Run ===
+Prompt: [Prompt]
+Gemini: [Gemini Output]
+ChatGPT: [ChatGPT Output]
+Perplexity: [Perplexity Output]</textarea>
+        <div class="copy-actions">
+          <button class="btn btn-sm" type="button" data-select-target="s37-copy-staging-box">Select All</button>
+          <button class="btn primary btn-sm" type="button" data-copy-target="s37-copy-staging-box">Copy Template</button>
+          <span class="copy-status" id="s37-status-copy-staging-box"></span>
+        </div>
+      </div>
+      <div class="callout warn">
+        <strong>ClickUp Status: PAUSED (Free AI Limit)</strong> - Keep ClickUp out of the active run list until its Free Forever AI limit resets.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Tap-by-Tap Checklist</h3>
+      <div id="s37-list-step6"></div>
+    </div></div>
+    <div class="sub-panel merged-source" id="s37-sub7"><div class="card">
+      <div class="row-between">
+        <h2 style="margin:0;">#7 Share Sheet + Fallback Ask</h2>
+        <span class="pill ok">Phase 1 | Input Setup</span>
+      </div>
+      <p class="muted" style="margin:6px 0 0;">Turn on <strong>Show in Share Sheet</strong> so Siri X grabs highlighted text automatically when launched from another app, and falls back to <strong>Ask for Text</strong> when launched directly with no input.</p>
+      <div class="copy-box">
+        <div class="copy-box-head">
+          <span class="copy-box-title">Exact Input Gate Logic Block</span>
+        </div>
+        <textarea class="copy-area" id="s37-copy-input-logic" readonly rows="5">If [Shortcut Input] has any value
+  Set Variable [Prompt] to [Shortcut Input]
+Otherwise
+  Ask for Text ("Ask AI Council:")
+  Set Variable [Prompt] to [Provided Input]
+End If</textarea>
+        <div class="copy-actions">
+          <button class="btn btn-sm" type="button" data-select-target="s37-copy-input-logic">Select All</button>
+          <button class="btn primary btn-sm" type="button" data-copy-target="s37-copy-input-logic">Copy</button>
+          <span class="copy-status" id="s37-status-copy-input-logic"></span>
+        </div>
+      </div>
+
+      <h3>URL Encode Test Slot (Matches Blueprint)</h3>
+      <label for="s37-urlTestInput" class="muted">Sample Prompt:</label>
+      <input type="text" id="s37-urlTestInput" class="text-input" value="Compare Phase 1 and Phase 2 relay tradeoffs in 3 bullets">
+      <div class="copy-box">
+        <div class="copy-box-head">
+          <span class="copy-box-title">URL-Encoded Output &amp; Muse Slot Preview</span>
+        </div>
+        <textarea class="copy-area" id="s37-copy-url-encoded" readonly rows="3"></textarea>
+        <div class="copy-actions">
+          <button class="btn btn-sm" type="button" data-select-target="s37-copy-url-encoded">Select All</button>
+          <button class="btn primary btn-sm" type="button" data-copy-target="s37-copy-url-encoded">Copy</button>
+          <span class="copy-status" id="s37-status-copy-url-encoded"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Tap-by-Tap Checklist</h3>
+      <div id="s37-list-step7"></div>
+    </div></div>
+  </section>
+
+  <!-- ==================== TAB 5: VISUAL KIT ==================== -->
+  <section class="master-panel" id="panel-visualkit" role="tabpanel">
+    <div class="card">
+      <h2>Visual Kit (7 Interactive Views)</h2>
+      <p class="muted">Merged from <code>siri-x-visual-kit-all-in-one.html</code>. Tap any sub-tab below.</p>
+    </div>
+    <div class="sub-tabs" role="tablist">
+      <button type="button" class="sub-tab-btn active" data-subtab="vk-sub2">#2 Checklist</button>
+      <button type="button" class="sub-tab-btn" data-subtab="vk-sub3">#3 Comment Cards</button>
+      <button type="button" class="sub-tab-btn" data-subtab="vk-sub5">#5 Text-Arrow Map</button>
+      <button type="button" class="sub-tab-btn" data-subtab="vk-sub6">#6 Accordion Outline</button>
+      <button type="button" class="sub-tab-btn" data-subtab="vk-sub7">#7 Flowchart Cards</button>
+      <button type="button" class="sub-tab-btn" data-subtab="vk-sub9">#9 SVG Diagram</button>
+      <button type="button" class="sub-tab-btn" data-subtab="vk-sub10">#10 Simulator</button>
+    </div>
+
+    <div class="sub-panel active merged-source" id="vk-sub2">
+      <div id="vkChecklistMount"></div>
+      <div class="card">
+      <div class="row-between">
+        <div>
+          <h2>#2 Color-Coded Checklist</h2>
+          <div class="muted">Green = inline/done | Amber = manual/iPhone tap | Red = paused/gated. Progress saves automatically on this device.</div>
+        </div>
+        <button class="btn" type="button" id="vk-resetChecklistBtn">Reset Checklist</button>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="vk-checklistBar"></div></div>
+      <div class="small" id="vk-checklistSummary">0 of 12 completed (0%)</div>
+
+      <div class="checklist" id="vk-checklistContainer"></div>
+    </div>
+    </div>
+    <div class="sub-panel merged-source" id="vk-sub3">
+      <div id="vkCommentsMount"></div>
+      <div class="card">
+      <h2>#3 Shortcut Comment Cards (Copy-Ready)</h2>
+      <p class="muted">Paste these into <strong>Comment</strong> actions inside Apple Shortcuts to visually separate each phase on your iPhone screen.</p>
+      <div id="vk-commentCardsContainer"></div>
+    </div>
+    </div>
+    <div class="sub-panel merged-source" id="vk-sub5"><div class="card">
+      <h2>#5 Text-Arrow Map (Plain Copy-Paste)</h2>
+      <p class="muted">Clean ASCII/text flow for Apple Notes, Google Keep, or pasting into any AI chat without formatting loss.</p>
+      <div class="copy-box">
+        <div class="row-between">
+          <strong>Full Siri X Relay Flow (A -&gt; B -&gt; C)</strong>
+          <span class="pill blue">Plain Text</span>
+        </div>
+        <textarea readonly rows="15" id="vk-textArrowArea">[START] Siri X (Share Sheet ON)
+  -> If Shortcut Input has NO value -> Ask for Text ("What is your prompt?")
+  -> Otherwise -> Use Shortcut Input
+  -> Save into variable: Prompt
+
+[NOTE STAGING]
+  -> Find Notes (Filter: Name contains "Ai Council", Limit: 1)
+  -> Variable: CouncilNote
+
+[BOT SELECTOR]
+  -> List: Gemini, ChatGPT, Perplexity, Copilot, Muse, Claude (2:40 PM PT+)
+  -> Choose from List (Select Multiple: ON)
+
+[PHASE 1: INLINE BOTS]
+  -> Run selected native inline bot actions (Gemini, ChatGPT, Perplexity)
+  -> Combine labeled outputs in ONE Text Staging Box (Select Variable chips)
+  -> Append Text Staging Box to [CouncilNote]
+
+[PHASE 2: MUSE SILENT EMAIL FALLBACK]
+  -> Send Email (Show Compose Sheet: OFF)
+     From: your verified Muse mailbox
+     Subject: AI Council
+     Body: [Prompt]
+  -> Fallback / Direct Chat: Open URLs -> hatch://thread/b20ce8a7-6e24-4c04-a992-930fbe04a6be
+
+[PHASE 3: TIME-GATED CLAUDE SKIP]
+  -> Format Date (Current Date, Custom: HHmm) -> Number
+  -> If HHmm >= 1440 (2:40 PM PT or later)
+     -> Run Ask Claude (or Relay)
+  -> Otherwise
+     -> Skip Claude silently (do NOT block Steps 1-10)
+
+[PHASE 4: COUNCIL RELAY & RETURN]
+  -> Copy to Clipboard: [Prompt]
+  -> Open Copilot
+  -> Wait to Return (placed RIGHT AFTER Open Copilot, NOT at bottom)
+  -> Manual copy reply -> Run helper: Stage Council Reply
+     (Get Clipboard -> Find Notes "Ai Council" Limit 1 -> Append to Note)
+
+[PAUSED]
+  -> ClickUp: PAUSED (Free Forever AI limit hit; excluded from active run)
+[END]</textarea>
+        <div class="copy-actions">
+          <button class="btn" type="button" data-select="textArrowArea">Select All</button>
+          <button class="btn primary" type="button" data-copy="textArrowArea">Copy Text-Arrow Map</button>
+          <span class="copy-status" data-status="textArrowArea"></span>
+        </div>
+      </div>
+    </div></div>
+    <div class="sub-panel merged-source" id="vk-sub6">
+      <div id="vkAccordionMount"></div>
+      <div class="card">
+      <h2>#6 Accordion Outline</h2>
+      <p class="muted">Single-active mode: opening a phase automatically collapses the others so only the step you are editing stays visible.</p>
+      <div id="vk-accordionContainer"></div>
+    </div>
+    </div>
+    <div class="sub-panel merged-source" id="vk-sub7">
+      <div id="vkFlowMount"></div>
+      <div class="card">
+      <h2>#7 Flowchart Cards (Tap Any Node)</h2>
+      <p class="muted">Tap any box card to view its exact Apple Shortcuts action, variable binding, and gotcha note below.</p>
+      <div class="fc-grid" id="vk-fcGrid"></div>
+      <div class="drawer" id="vk-fcDrawer" aria-live="polite">
+        <div class="row-between">
+          <strong id="vk-fcDrawerTitle">Select a card above</strong>
+          <span class="pill blue" id="vk-fcDrawerBadge">Inspector</span>
+        </div>
+        <div id="vk-fcDrawerBody" style="margin-top:8px;">
+          <p class="muted" style="margin:0;">Tap any node card to inspect the exact Shortcuts action, variable wiring, and known iOS gotchas.</p>
+        </div>
+      </div>
+    </div>
+    </div>
+    <div class="sub-panel merged-source" id="vk-sub9"><div class="card">
+      <h2>#9 SVG Branching Flowchart</h2>
+      <p class="muted">Pure inline <code>&lt;svg&gt;</code> dark-mode diagram (zero external libraries). Scroll sideways on narrow phones if needed.</p>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 860 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Siri X Branching Flowchart">
+          <defs>
+            <marker id="vk-arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+            </marker>
+            <marker id="vk-arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+            </marker>
+            <marker id="vk-arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+            </marker>
+            <marker id="vk-arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+            </marker>
+          </defs>
+
+          <!-- Background -->
+          <rect x="0" y="0" width="860" height="560" rx="12" fill="#0a0e16"/>
+
+          <!-- Legend -->
+          <rect x="20" y="16" width="820" height="34" rx="8" fill="#121826" stroke="#263147"/>
+          <circle cx="42" cy="33" r="5" fill="#10b981"/>
+          <text x="54" y="37" fill="#cbd5e1" font-size="12" font-family="sans-serif">Inline / Automated</text>
+          <circle cx="192" cy="33" r="5" fill="#f59e0b"/>
+          <text x="204" y="37" fill="#cbd5e1" font-size="12" font-family="sans-serif">Manual / Relay</text>
+          <circle cx="332" cy="33" r="5" fill="#ef4444"/>
+          <text x="344" y="37" fill="#cbd5e1" font-size="12" font-family="sans-serif">Time-Gated / Paused</text>
+          <circle cx="502" cy="33" r="5" fill="#38bdf8"/>
+          <text x="514" y="37" fill="#cbd5e1" font-size="12" font-family="sans-serif">Core Routing / Helper</text>
+
+          <!-- Row 1: Input -> Find Notes -> Muse Email Fallback -->
+          <rect x="24" y="76" width="230" height="68" rx="10" fill="#132520" stroke="#10b981" stroke-width="1.8"/>
+          <text x="38" y="100" fill="#6ee7b7" font-size="11" font-weight="700" font-family="sans-serif">1. INPUT</text>
+          <text x="38" y="119" fill="#f1f5f9" font-size="13" font-weight="700" font-family="sans-serif">Share Sheet + Fallback</text>
+          <text x="38" y="135" fill="#98a6bd" font-size="11" font-family="sans-serif">Ask for Text if no input</text>
+
+          <line x1="254" y1="110" x2="306" y2="110" stroke="#10b981" stroke-width="2" marker-end="url(#arrowGreen)"/>
+
+          <rect x="314" y="76" width="230" height="68" rx="10" fill="#132520" stroke="#10b981" stroke-width="1.8"/>
+          <text x="328" y="100" fill="#6ee7b7" font-size="11" font-weight="700" font-family="sans-serif">2. FIND NOTES</text>
+          <text x="328" y="119" fill="#f1f5f9" font-size="13" font-weight="700" font-family="sans-serif">Name contains Ai Council</text>
+          <text x="328" y="135" fill="#98a6bd" font-size="11" font-family="sans-serif">Limit = 1 (avoids picker bug)</text>
+
+          <line x1="544" y1="110" x2="596" y2="110" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrowAmber)"/>
+
+          <rect x="604" y="76" width="232" height="68" rx="10" fill="#291f10" stroke="#f59e0b" stroke-width="1.8"/>
+          <text x="618" y="100" fill="#fcd34d" font-size="11" font-weight="700" font-family="sans-serif">3. MUSE EMAIL FALLBACK</text>
+          <text x="618" y="119" fill="#f1f5f9" font-size="13" font-weight="700" font-family="sans-serif">Show Compose Sheet: OFF</text>
+          <text x="618" y="135" fill="#98a6bd" font-size="11" font-family="sans-serif">Verified Muse mailbox | AI Council</text>
+
+          <!-- Down connector from Muse to Choose from List -->
+          <path d="M 720 144 L 720 176 L 429 176 L 429 200" fill="none" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+          <!-- Row 2: Choose from List -->
+          <rect x="274" y="206" width="310" height="66" rx="10" fill="#102133" stroke="#38bdf8" stroke-width="1.8"/>
+          <text x="290" y="229" fill="#7dd3fc" font-size="11" font-weight="700" font-family="sans-serif">4. CHOOSE FROM LIST</text>
+          <text x="290" y="248" fill="#f1f5f9" font-size="13" font-weight="700" font-family="sans-serif">Select Multiple = ON</text>
+          <text x="290" y="264" fill="#98a6bd" font-size="11" font-family="sans-serif">Gemini, ChatGPT, Perplexity, Copilot, Muse, Claude</text>
+
+          <!-- Split to Decision Diamond & Inline Bots -->
+          <path d="M 274 239 L 154 239 L 154 300" fill="none" stroke="#10b981" stroke-width="2" marker-end="url(#arrowGreen)"/>
+          <path d="M 584 239 L 690 239 L 690 296" fill="none" stroke="#ef4444" stroke-width="2" marker-end="url(#arrowRed)"/>
+
+          <!-- Left: Inline Bots -->
+          <rect x="24" y="306" width="260" height="72" rx="10" fill="#132520" stroke="#10b981" stroke-width="1.8"/>
+          <text x="38" y="330" fill="#6ee7b7" font-size="11" font-weight="700" font-family="sans-serif">5A. INLINE BOT CALLS</text>
+          <text x="38" y="349" fill="#f1f5f9" font-size="13" font-weight="700" font-family="sans-serif">Text Staging Box</text>
+          <text x="38" y="366" fill="#98a6bd" font-size="11" font-family="sans-serif">Select Variable chips (no Ask Each Time)</text>
+
+          <!-- Right: Claude Gate Decision -->
+          <polygon points="690,298 815,342 690,386 565,342" fill="#2a1416" stroke="#ef4444" stroke-width="1.8"/>
+          <text x="690" y="338" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="700" font-family="sans-serif">IF HHmm &gt;= 1440</text>
+          <text x="690" y="354" text-anchor="middle" fill="#f1f5f9" font-size="11" font-family="sans-serif">(2:40 PM PT+)</text>
+
+          <!-- Yes/No labels -->
+          <text x="530" y="332" fill="#6ee7b7" font-size="11" font-weight="700" font-family="sans-serif">YES</text>
+          <text x="702" y="408" fill="#fca5a5" font-size="11" font-weight="700" font-family="sans-serif">NO: SKIP</text>
+
+          <!-- Yes path to Ask Claude -->
+          <line x1="565" y1="342" x2="495" y2="342" stroke="#10b981" stroke-width="2" marker-end="url(#arrowGreen)"/>
+          <rect x="330" y="310" width="160" height="64" rx="10" fill="#132520" stroke="#10b981" stroke-width="1.8"/>
+          <text x="344" y="334" fill="#6ee7b7" font-size="11" font-weight="700" font-family="sans-serif">5B. RUN CLAUDE</text>
+          <text x="344" y="352" fill="#f1f5f9" font-size="12" font-weight="700" font-family="sans-serif">Include in Relay</text>
+          <text x="344" y="366" fill="#98a6bd" font-size="10.5" font-family="sans-serif">Reset window open</text>
+
+          <!-- Converge to Row 3: Wait to Return -> Append to Ai Council -->
+          <path d="M 154 378 L 154 446" fill="none" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrowAmber)"/>
+          <path d="M 410 374 L 410 416 L 260 416 L 260 446" fill="none" stroke="#10b981" stroke-width="2" marker-end="url(#arrowGreen)"/>
+          <path d="M 690 386 L 690 420 L 580 420 L 580 446" fill="none" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrowRed)"/>
+
+          <!-- Wait to Return -->
+          <rect x="24" y="454" width="330" height="72" rx="10" fill="#291f10" stroke="#f59e0b" stroke-width="1.8"/>
+          <text x="40" y="478" fill="#fcd34d" font-size="11" font-weight="700" font-family="sans-serif">6. WAIT TO RETURN (RELAY PAUSE)</text>
+          <text x="40" y="497" fill="#f1f5f9" font-size="13" font-weight="700" font-family="sans-serif">Copy Prompt -&gt; Open Copilot -&gt; Wait</text>
+          <text x="40" y="514" fill="#98a6bd" font-size="11" font-family="sans-serif">Then Muse deep link: hatch://thread/b20ce8a7...</text>
+
+          <line x1="354" y1="490" x2="438" y2="490" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+          <!-- Append to Ai Council -->
+          <rect x="446" y="454" width="390" height="72" rx="10" fill="#102133" stroke="#38bdf8" stroke-width="1.8"/>
+          <text x="462" y="478" fill="#7dd3fc" font-size="11" font-weight="700" font-family="sans-serif">7. APPEND TO AI COUNCIL</text>
+          <text x="462" y="497" fill="#f1f5f9" font-size="13" font-weight="700" font-family="sans-serif">Append to Note: [Notes from Find Notes]</text>
+          <text x="462" y="514" fill="#98a6bd" font-size="11" font-family="sans-serif">Helper: Stage Council Reply | ClickUp stays PAUSED</text>
+        </svg>
+      </div>
+    </div></div>
+    <div class="sub-panel merged-source" id="vk-sub10">
+      <div class="sim-box">
+        <div class="tester-controls" style="justify-content:space-between;">
+          <div>
+            <strong>Mode:</strong>
+            <button type="button" class="btn primary" id="simModeBefore">Before 2:40 PM PT (Skip Claude)</button>
+            <button type="button" class="btn" id="simModeAfter">After 2:40 PM PT (Include Claude)</button>
+          </div>
+          <div>
+            <button type="button" class="btn" id="simPrevBtn">Prev</button>
+            <button type="button" class="btn primary" id="simNextBtn">Next</button>
+            <button type="button" class="btn" id="simResetBtn">Reset</button>
+          </div>
+        </div>
+        <div class="sim-output" id="vkSimLiveBox"></div>
+      </div>
+      <div class="card">
+      <h2>#10 Interactive Step-Through Simulator</h2>
+      <p class="muted">Step through Siri X one block at a time. Flip the time toggle to watch the <code>2:40 PM PT</code> (<code>HHmm &gt;= 1440</code>) Claude branch include or skip live.</p>
+
+      <div class="sim-controls">
+        <button class="btn" type="button" id="vk-simPrevBtn">Prev</button>
+        <button class="btn primary" type="button" id="vk-simNextBtn">Next</button>
+        <button class="btn" type="button" id="vk-simResetBtn">Reset</button>
+        <label class="sim-toggle" for="vk-simTimeToggle">
+          <input type="checkbox" id="vk-simTimeToggle">
+          <span id="vk-simTimeLabel">Current Time: BEFORE 2:40 PM PT (HHmm = 1425)</span>
+        </label>
+      </div>
+
+      <div class="sim-stage" id="vk-simStage">
+        <div class="row-between">
+          <strong id="vk-simStepHeading">Step 1 of 8</strong>
+          <span class="pill blue" id="vk-simStepBadge">Active</span>
+        </div>
+        <h3 id="vk-simStepTitle" style="margin-top:8px;"></h3>
+        <p id="vk-simStepDesc" style="margin:4px 0 8px;"></p>
+        <div class="small"><strong>Action:</strong> <code id="vk-simStepAction"></code></div>
+        <div class="small" style="margin-top:4px;"><strong>State / Output:</strong> <span id="vk-simStepState"></span></div>
+      </div>
+
+      <div class="sim-step-list" id="vk-simChipList"></div>
+    </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 6: BLUEPRINT ==================== -->
+  <section class="master-panel" id="panel-blueprint" role="tabpanel">
+    <div class="card">
+      <h2>Upgraded Blueprint Architecture &amp; Specs</h2>
+      <p class="muted">Merged from <code>siri-x-upgraded-blueprint.html</code>. Includes Flowchart #6, 14-Step Audit, 6 Non-API Workarounds, Snag Notes, Mock Run Simulator, and 5-Item Quick Test.</p>
+    </div>
+    <div class="sub-tabs" role="tablist">
+      <button type="button" class="sub-tab-btn active" data-subtab="bp-sub-flw">Flowchart #6</button>
+      <button type="button" class="sub-tab-btn" data-subtab="bp-sub-cmp">Compare (14 Steps)</button>
+      <button type="button" class="sub-tab-btn" data-subtab="bp-sub-blp">6 Workarounds &amp; Slots</button>
+      <button type="button" class="sub-tab-btn" data-subtab="bp-sub-notes">Simple Notes &amp; Snags</button>
+      <button type="button" class="sub-tab-btn" data-subtab="bp-sub-sim">Mock Run Sim</button>
+      <button type="button" class="sub-tab-btn" data-subtab="bp-sub-test">Quick Test (5 Items)</button>
+    </div>
+    <div class="sub-panel active merged-source" id="bp-sub-flw"><div class="card">
+      <div class="row-between">
+        <div>
+          <h2>Flowchart #6: Interactive Relay Map</h2>
+          <p class="muted" style="margin:0;">Tap any node box to open its step drawer with exact Shortcuts action details.</p>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn" id="bp-btnExpandAll" type="button">Expand All</button>
+          <button class="btn" id="bp-btnCollapseAll" type="button">Collapse All</button>
+        </div>
+      </div>
+
+      <div class="flow-grid" id="bp-flowchartContainer">
+        <div class="flow-group green" data-group="phase1">
+          <div class="flow-group-head"><span>Phase 1: Inline Automated Core (Steps 1 to 8)</span><span class="group-chevron">v</span></div>
+          <div class="flow-group-body">
+            <button class="node-box green" type="button" data-node="n1"><div><div class="node-title">1. Share Sheet + Fallback Ask</div><div class="node-sub">Grab highlighted text or fall back to Ask for Text</div></div><span class="pill green">Not Started</span></button>
+            <div class="flow-arrow">v</div>
+            <button class="node-box green" type="button" data-node="n2"><div><div class="node-title">2. Choose from List (Multi-Select ON)</div><div class="node-sub">Pick only the AI bots needed for this run</div></div><span class="pill green">Not Started</span></button>
+            <div class="flow-arrow">v</div>
+            <button class="node-box green" type="button" data-node="n3"><div><div class="node-title">3. Inline Bot Calls (Selected Bots)</div><div class="node-sub">Run active native shortcut actions (Gemini, ChatGPT, Perplexity, etc.)</div></div><span class="pill green">Inline</span></button>
+            <div class="flow-arrow">v</div>
+            <button class="node-box green" type="button" data-node="n4"><div><div class="node-title">4. Text Staging Box (Select Variable Chips)</div><div class="node-sub">Combine labeled replies in one Text block (no Ask Each Time)</div></div><span class="pill amber">Started</span></button>
+            <div class="flow-arrow">v</div>
+            <button class="node-box green" type="button" data-node="n5"><div><div class="node-title">5. Find Notes (Ai Council, Limit 1)</div><div class="node-sub">Bypass picky Apple Notes dropdown picker</div></div><span class="pill amber">Needs Wire</span></button>
+            <div class="flow-arrow">v</div>
+            <button class="node-box green" type="button" data-node="n6"><div><div class="node-title">6. Append Staged Block to Ai Council</div><div class="node-sub">Write Phase 1 summary safely to the single council note</div></div><span class="pill green">Exists</span></button>
+            <div class="flow-arrow">v</div>
+            <button class="node-box green" type="button" data-node="n7"><div><div class="node-title">7. Copy Prompt to Clipboard (Relay Prep)</div><div class="node-sub">Stage exact relay prompt before leaving Shortcuts</div></div><span class="pill red">Flagged Step 7</span></button>
+            <div class="flow-arrow">v</div>
+            <button class="node-box green" type="button" data-node="n8"><div><div class="node-title">8. Open Copilot + Wait to Return</div><div class="node-sub">Pause Shortcuts until you swipe back from Copilot</div></div><span class="pill amber">Drag Here</span></button>
+          </div>
+        </div>
+
+        <div class="flow-group amber" data-group="phase2">
+          <div class="flow-group-head"><span>Phase 2: Manual Relay Handoffs (Steps 9 to 10)</span><span class="group-chevron">v</span></div>
+          <div class="flow-group-body">
+            <button class="node-box amber" type="button" data-node="n9"><div><div class="node-title">9. Muse Direct Thread Deep Link (Open URLs)</div><div class="node-sub">hatch://thread/b20ce8a7-6e24-4c04-a992-930fbe04a6be</div></div><span class="pill amber">Swap Action</span></button>
+            <div class="flow-arrow">v</div>
+            <button class="node-box amber" type="button" data-node="n10"><div><div class="node-title">10. Manual Paste + Reply Staging</div><div class="node-sub">Copy manual bot reply, trigger Stage Council Reply helper</div></div><span class="pill amber">Manual</span></button>
+          </div>
+        </div>
+
+        <div class="flow-group red" data-group="gated">
+          <div class="flow-group-head"><span>Gated / Paused Actions</span><span class="group-chevron">v</span></div>
+          <div class="flow-group-body">
+            <button class="node-box red" type="button" data-node="n11"><div><div class="node-title">Claude: After 2:40 PM PT (Time-Gated If Skip)</div><div class="node-sub">Skip automatically before 2:40 PM PT so limit never blocks Steps 1-10</div></div><span class="pill red">Time-Gated</span></button>
+            <button class="node-box gray" type="button" data-node="n12"><div><div class="node-title">ClickUp: PAUSED (Free AI Limit)</div><div class="node-sub">Excluded from active run; Free Forever AI limit hit</div></div><span class="pill gray">PAUSED</span></button>
+          </div>
+        </div>
+
+        <div class="flow-group blue" data-group="helper">
+          <div class="flow-group-head"><span>Helper Mini-Shortcut (Blue)</span><span class="group-chevron">v</span></div>
+          <div class="flow-group-body">
+            <button class="node-box blue" type="button" data-node="n13"><div><div class="node-title">Stage Council Reply (3-Block Helper)</div><div class="node-sub">Get Clipboard &gt; Find Notes (Ai Council, Limit 1) &gt; Append Clipboard to Notes</div></div><span class="pill blue">7-Tap Build</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row-between">
+        <div>
+          <h2>#2 Color-Coded Numbered Checklist (1 to 14)</h2>
+          <p class="muted" style="margin:0;">Tap to check off steps as you update Siri X on iPhone. Saved locally.</p>
+        </div>
+        <button class="btn" id="bp-btnResetChecklist" type="button">Reset</button>
+      </div>
+      <div class="progress-wrap" aria-label="Checklist progress"><div class="progress-bar" id="bp-checklistBar"></div></div>
+      <div class="row-between muted" style="margin-bottom:10px;">
+        <span id="bp-checklistStats">0 of 14 completed (0%)</span>
+        <span>Green=Phase 1, Amber=Phase 2, Red=Gated, Gray=Paused, Blue=Helper</span>
+      </div>
+      <div id="bp-checklistContainer"></div>
+    </div></div>
+    <div class="sub-panel merged-source" id="bp-sub-cmp"><div class="card">
+      <h2>14-Step Audit: Screenshot Baseline vs. Upgraded Blueprint</h2>
+      <p class="muted">Grounded in your 11:11 to 11:25 AM PT screenshots (anything changed on your phone after that is UNVERIFIED). Steps <strong>7</strong> and <strong>14</strong> are flagged below.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Step</th><th>Original Screenshot Baseline</th><th>Upgraded Blueprint</th><th>Status / Flag</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1</strong></td><td>Manual text prompt on launch only</td><td>Share Sheet input + Fallback Ask for Text</td><td><span class="tag-amber">Not Started</span></td></tr>
+            <tr><td><strong>2</strong></td><td>No bot selector (runs all actions rigidly)</td><td>Choose from List (Multi-Select ON)</td><td><span class="tag-amber">Not Started</span></td></tr>
+            <tr><td><strong>3</strong></td><td>Inline bot action sequence</td><td>If-gated inline actions for selected bots only</td><td><span class="tag-ok">Keep Core</span></td></tr>
+            <tr><td><strong>4</strong></td><td>Scattered or Ask Each Time outputs</td><td>Single Text Staging Box with Select Variable chips</td><td><span class="tag-amber">Started</span></td></tr>
+            <tr><td><strong>5</strong></td><td>Direct Append picker (note selector snag)</td><td>Find Notes (Name contains Ai Council, Limit 1)</td><td><span class="tag-amber">Needs Wire</span></td></tr>
+            <tr><td><strong>6</strong></td><td>Append to Note (Ai Council)</td><td>Append Text Staging Box variable into found note</td><td><span class="tag-ok">Exists</span></td></tr>
+            <tr class="flag-row"><td><strong>7</strong></td><td><strong>FLAGGED:</strong> Wait/relay prompt handling misaligned; manual copy risk before Copilot</td><td>Explicitly Copy Prompt to Clipboard before Open Copilot</td><td><span class="tag-warn">FLAGGED (Step 7)</span></td></tr>
+            <tr><td><strong>8</strong></td><td>Open Copilot without pause placed directly after it</td><td>Open Copilot &gt; Wait to Return directly underneath</td><td><span class="tag-amber">Drag Wait Here</span></td></tr>
+            <tr><td><strong>9</strong></td><td>Create new chat (Muse)</td><td>Open URLs: <code>hatch://thread/b20ce8a7-6e24-4c04-a992-930fbe04a6be</code></td><td><span class="tag-amber">Swap Action</span></td></tr>
+            <tr><td><strong>10</strong></td><td>Unstructured manual return / paste</td><td>Manual paste into Muse/Copilot, copy reply, trigger helper</td><td><span class="tag-amber">Upgrade</span></td></tr>
+            <tr><td><strong>11</strong></td><td>Ask Claude ran unconditionally</td><td>Time-Gated If Skip for Claude (After 2:40 PM PT)</td><td><span class="tag-warn">Time-Gated</span></td></tr>
+            <tr><td><strong>12</strong></td><td>ClickUp AI seat referenced</td><td>ClickUp: PAUSED (Free Forever AI limit hit)</td><td><span class="tag-amber">PAUSED</span></td></tr>
+            <tr><td><strong>13</strong></td><td>Stage Council Reply hit Ai Council picker snag</td><td>3-block helper: Get Clipboard &gt; Find Notes &gt; Append</td><td><span class="tag-blue">Started</span></td></tr>
+            <tr class="flag-row"><td><strong>14</strong></td><td><strong>FLAGGED:</strong> Wait to Return sat at the bottom after Ask Claude</td><td>Remove bottom duplicate Wait to Return; keep clean final output</td><td><span class="tag-warn">FLAGGED (Step 14)</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div></div>
+    <div class="sub-panel merged-source" id="bp-sub-blp"><div class="card">
+      <h2>All 6 Non-API Workarounds</h2>
+      <p class="muted">Zero paid APIs required. Built strictly from native iOS Shortcuts blocks.</p>
+      <div class="grid-2">
+        <div class="card" style="margin:0; background:var(--bg-card);"><h3>1. Share Sheet + Fallback Ask</h3><p class="muted">Turn on <strong>Show in Share Sheet</strong> so Siri X grabs highlighted text automatically. Add an <strong>If</strong> block: if Shortcut Input has no value, run <strong>Ask for Text</strong> and set Prompt.</p><span class="pill green">Not Started</span></div>
+        <div class="card" style="margin:0; background:var(--bg-card);"><h3>2. Choose from List (Multi-Select ON)</h3><p class="muted">Create a <strong>List</strong> of active bots, pass it to <strong>Choose from List</strong> with <strong>Select Multiple = ON</strong>, and gate each bot with <em>If Chosen Item contains [Bot Name]</em>.</p><span class="pill green">Not Started</span></div>
+        <div class="card" style="margin:0; background:var(--bg-card);"><h3>3. Text Staging Box + Find Notes Trick</h3><p class="muted">Use one <strong>Text</strong> action containing labeled <strong>Select Variable</strong> chips (never Ask Each Time). Then run <strong>Find Notes</strong> (Name contains <code>Ai Council</code>, Limit 1) right before <strong>Append to Note</strong>.</p><span class="pill amber">Started</span></div>
+        <div class="card" style="margin:0; background:var(--bg-card);"><h3>4. Wait to Return Relay</h3><p class="muted">Drag <strong>Wait to Return</strong> from the bottom of Siri X to sit right between <strong>Open Copilot</strong> and <strong>Muse</strong>. Your prompt stays on the clipboard and Shortcuts pauses until you swipe back.</p><span class="pill amber">Drag Between</span></div>
+        <div class="card" style="margin:0; background:var(--bg-card);"><h3>5. Time-Gated If Skip for Claude (2:40 PM PT)</h3><p class="muted">Format current time (24h <code>HHmm</code>) and compare as number: <strong>If Time &gt;= 1440</strong>, run Ask Claude. Otherwise skip silently so Claude's limit never blocks Steps 1 to 10.</p><span class="pill red">After 2:40 PM PT</span></div>
+        <div class="card" style="margin:0; background:var(--bg-card);"><h3>6. Muse Direct Thread Deep Link</h3><p class="muted">Swap <em>Create new chat (Muse)</em> to <strong>Open URLs</strong> pointing directly at your verified AI Council side chat:</p><div class="mono-box" id="bp-museLinkBox">hatch://thread/b20ce8a7-6e24-4c04-a992-930fbe04a6be</div><div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;"><button class="btn primary" type="button" data-copy-target="bp-museLinkBox">Copy Deep Link</button><span class="copy-status" id="bp-status-museLinkBox"></span></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>URL Encode Test Slots</h2>
+      <p class="muted">Test how a short prompt looks URL-encoded before experimenting with URL-scheme launchers.</p>
+      <label for="bp-urlTestInput" class="muted">Sample Prompt:</label>
+      <input type="text" id="bp-urlTestInput" class="text-input" value="Compare Phase 1 and Phase 2 relay tradeoffs in 3 bullets">
+      <div class="mono-box" id="bp-urlEncodedOut"></div>
+      <div class="mono-box" id="bp-urlSlotPreview"></div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+        <button class="btn" type="button" data-copy-target="bp-urlEncodedOut">Copy Encoded Text</button>
+        <button class="btn" type="button" data-copy-target="bp-urlSlotPreview">Copy Test Slot</button>
+        <span class="copy-status" id="bp-status-urlEncodedOut"></span>
+        <span class="copy-status" id="bp-status-urlSlotPreview"></span>
+      </div>
+    </div>
+    <div class="card" style="border-color: var(--gray-bd);">
+      <div class="row-between"><h2 style="margin:0;">ClickUp Status: PAUSED</h2><span class="pill gray">Free AI Limit Hit</span></div>
+      <p class="muted" style="margin:6px 0 0;">ClickUp stays paused and unchecked by default because its Free Forever AI limit is currently exhausted.</p>
+    </div></div>
+    <div class="sub-panel merged-source" id="bp-sub-notes"><div class="card">
+      <h2>Snag #1: 7-Tap Stage Council Reply Build</h2>
+      <p class="muted">A tiny 3-block helper shortcut so saving any manual bot reply into <code>Ai Council</code> takes one tap.</p>
+      <ol style="padding-left:20px; margin:8px 0;">
+        <li>Open Shortcuts &gt; tap <strong>+</strong> and name it <strong>Stage Council Reply</strong>.</li>
+        <li>Search and add <strong>Get Clipboard</strong>.</li>
+        <li>Search and add <strong>Find Notes</strong>.</li>
+        <li>Set Filter: <strong>Name contains</strong> <code>Ai Council</code>.</li>
+        <li>Toggle <strong>Limit</strong> ON and set it to <strong>1</strong>.</li>
+        <li>Search and add <strong>Append to Note</strong>.</li>
+        <li>Wire Input 1 to <strong>Clipboard</strong> and Note slot to <strong>Notes</strong> (magic variable from Find Notes).</li>
+      </ol>
+      <div class="mono-box">Get Clipboard
+  -&gt; Find Notes (Name contains "Ai Council", Limit = 1)
+  -&gt; Append [Clipboard] to [Notes]</div>
+    </div>
+    <div class="card">
+      <h2>Snag #2: Refined Note Picker Fix + 2-Step Find Notes Trick</h2>
+      <ol style="padding-left:20px; margin:8px 0;">
+        <li><strong>The Problem:</strong> Selecting <code>Ai Council</code> directly inside <em>Append to Note</em> drops the selection or freezes the picker.</li>
+        <li><strong>Step 1 (Find Notes):</strong> Run <code>Find Notes</code> with <strong>Name contains</strong> <code>Ai Council</code> and <strong>Limit 1</strong> directly above Append.</li>
+        <li><strong>Step 2 (Append Variable):</strong> Long-press the blue Note parameter inside <em>Append to Note</em>, tap <strong>Select Variable</strong>, and pick <strong>Notes</strong> from Find Notes.</li>
+      </ol>
+      <p style="margin:10px 0 0; padding:10px 12px; background:var(--bg-card); border-left:4px solid var(--blue); border-radius:8px; font-size:13px;">
+        <strong>Why Google Docs / Keep aren't used directly here:</strong> Neither Google Docs nor Google Keep exposes a reliable native iOS Shortcuts single-tap append block without API/OAuth setup, whereas Apple Notes works offline on-device via Find Notes + Append.
+      </p>
+    </div></div>
+    <div class="sub-panel merged-source" id="bp-sub-sim"><div class="card">
+      <h2>Mock Run Simulator + Ai Council Preview</h2>
+      <p class="muted">Toggle options below to preview what Siri X runs and stages into <code>Ai Council</code>. ClickUp is unchecked by default.</p>
+      <div class="row-between" style="background:var(--bg-card); padding:10px 12px; border-radius:12px; border:1px solid var(--border); margin:10px 0;">
+        <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:600; font-size:13.5px;"><input type="checkbox" id="bp-simShareSheet" checked style="width:17px; height:17px; accent-color:#10B981;"> Share Sheet Input Present</label>
+        <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:600; font-size:13.5px;"><input type="checkbox" id="bp-simAfterClaude" style="width:17px; height:17px; accent-color:#EF4444;"> Time is After 2:40 PM PT (Claude Eligible)</label>
+      </div>
+      <div class="sim-toggles" id="bp-simBotToggles">
+        <label class="sim-chip"><input type="checkbox" value="Gemini" checked> Gemini</label>
+        <label class="sim-chip"><input type="checkbox" value="ChatGPT" checked> ChatGPT</label>
+        <label class="sim-chip"><input type="checkbox" value="Perplexity" checked> Perplexity</label>
+        <label class="sim-chip"><input type="checkbox" value="Copilot" checked> Copilot (Relay)</label>
+        <label class="sim-chip"><input type="checkbox" value="Muse" checked> Muse (Deep Link)</label>
+        <label class="sim-chip"><input type="checkbox" value="Claude" checked> Claude (2:40 PM PT)</label>
+        <label class="sim-chip" style="border-color:var(--gray-bd); color:#CBD5E1;"><input type="checkbox" value="ClickUp"> ClickUp (PAUSED)</label>
+      </div>
+      <label for="bp-simPromptText" class="muted">Simulated Prompt:</label>
+      <input type="text" id="bp-simPromptText" class="text-input" value="Audit Siri X Phase 1 and Phase 2 relay flow">
+      <div style="margin-top:12px;"><h3 style="margin-bottom:4px;">Execution Trace</h3><div class="mono-box" id="bp-simTraceOut"></div></div>
+      <div style="margin-top:10px;"><div class="row-between"><h3 style="margin:0;">Ai Council Note Preview</h3><button class="btn primary" type="button" data-copy-target="bp-simCouncilPreview">Copy Preview</button></div><span class="copy-status" id="bp-status-simCouncilPreview" style="margin-left:0;"></span><div class="mono-box" id="bp-simCouncilPreview"></div></div>
+    </div></div>
+    <div class="sub-panel merged-source" id="bp-sub-test"><div class="card">
+      <div class="row-between">
+        <div><h2>5-Item Post-Setup Quick Test</h2><p class="muted" style="margin:0;">Verify every upgraded workaround right after editing Siri X on iPhone.</p></div>
+        <span class="pill green" id="bp-quickTestPill">0 / 5 Passed</span>
+      </div>
+      <div id="bp-quickTestContainer" style="margin-top:10px;"></div>
+    </div></div>
+  </section>
+
+  <!-- ==================== TAB 7: TROUBLESHOOTING ==================== -->
+  <section class="master-panel" id="panel-troubleshooting" role="tabpanel">
+    <div class="card">
+      <h2>Combined Troubleshooting &amp; Known Gotchas</h2>
+      <p class="muted">Consolidated from Steps 1-2, Steps 3-7, and Upgraded Blueprint (Snag #1 and Snag #2).</p>
+    </div>
+    <div class="card merged-source">
+      <h3>From Steps 1-2 Guide</h3>
+      <section class="card">
+        <h2>#1 Text Staging &amp; Find Notes Gotchas</h2>
+        <p class="muted">Tap any issue below to see the fast fix.</p>
+        <div class="accordion">
+          <details class="acc-item">
+            <summary>
+              <span>Wrong note picker (appended to plain text or old note)</span>
+              <span class="acc-chevron">&#9654;</span>
+            </summary>
+            <div class="acc-body">
+              <p>If you tap the note field in <strong>Append to Note</strong> and pick a static note from the list, it can lose link or target the wrong duplicate note.</p>
+              <p><strong>Fix:</strong> Press and hold the note field in <strong>Append to Note</strong> (or tap <strong>Clear Variable</strong>), tap <strong>Select Variable</strong>, and tap the <strong>Notes</strong> output chip directly under your <strong>Find Notes</strong> action.</p>
+            </div>
+          </details>
+
+          <details class="acc-item">
+            <summary>
+              <span>Missing Limit 1 (writes to multiple notes or slows down)</span>
+              <span class="acc-chevron">&#9654;</span>
+            </summary>
+            <div class="acc-body">
+              <p>Without <strong>Limit</strong> turned on, <strong>Find Notes</strong> returns every note whose name matches <code>Ai Council</code>.</p>
+              <p><strong>Fix:</strong> Turn the <strong>Limit</strong> switch ON inside <strong>Find Notes</strong>, set it to <strong>1 Note</strong>, and set <strong>Sort by</strong> to <strong>Last Modified Date</strong> with <strong>Order</strong> set to <strong>Latest First</strong>.</p>
+            </div>
+          </details>
+
+          <details class="acc-item">
+            <summary>
+              <span>Append vs Create (keeps spawning duplicate notes)</span>
+              <span class="acc-chevron">&#9654;</span>
+            </summary>
+            <div class="acc-body">
+              <p><strong>Create Note</strong> always makes a brand-new note on every run, which breaks continuity for bot replies.</p>
+              <p><strong>Fix:</strong> Use <strong>Append to Note</strong> so your staged prompt and replies land in one living <code>Ai Council</code> note. Only use <strong>Create Note</strong> once if the note does not exist yet.</p>
+            </div>
+          </details>
+
+          <details class="acc-item">
+            <summary>
+              <span>Variable tap (variable inserted in wrong spot or missing)</span>
+              <span class="acc-chevron">&#9654;</span>
+            </summary>
+            <div class="acc-body">
+              <p>On iPhone, tapping inside the <strong>Text</strong> box places the cursor wherever you last touched, so variables can end up before <code>Prompt:</code>.</p>
+              <p><strong>Fix:</strong> Place the cursor right after <code>Prompt: </code>, scroll the strip above the keyboard to tap <strong>Select Variable</strong> (or pick the exact prompt output chip), and verify the line reads <code>Prompt: [Your Prompt Variable]</code>.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>#2 Wait to Return Relay Gotchas</h2>
+        <p class="muted">Tap any issue below for the fast fix.</p>
+        <div class="accordion">
+          <details class="acc-item">
+            <summary>
+              <span>Wait to Return hanging (never resumes when coming back)</span>
+              <span class="acc-chevron">&#9654;</span>
+            </summary>
+            <div class="acc-body">
+              <p>If <strong>Wait to Return</strong> sits at the very bottom after an inline action, or if you switch back to the wrong app (like Home Screen instead of Shortcuts), the shortcut stays paused.</p>
+              <p><strong>Fix:</strong> Confirm <strong>Wait to Return</strong> is placed directly under <strong>Open App</strong> or <strong>Open URLs</strong>. When done copying the AI reply, swipe up or tap the Dynamic Island / app switcher to return specifically to the <strong>Shortcuts</strong> app so it detects your return immediately.</p>
+            </div>
+          </details>
+
+          <details class="acc-item">
+            <summary>
+              <span>Wrong clipboard content (appends your old prompt instead of reply)</span>
+              <span class="acc-chevron">&#9654;</span>
+            </summary>
+            <div class="acc-body">
+              <p>If you copied your prompt before opening the AI app and forgot to tap Copy on the AI's reply, <strong>Get Clipboard</strong> grabs your old prompt again.</p>
+              <p><strong>Fix:</strong> Copy the bot's reply right before switching back to Shortcuts. Even better, add a quick <strong>If Clipboard equals [Prompt]</strong> check (or <strong>Ask for Text</strong> fallback) so Siri X prompts you instead of saving the prompt twice.</p>
+            </div>
+          </details>
+
+          <details class="acc-item">
+            <summary>
+              <span>Missing staging note variable (Append drops target or creates duplicate)</span>
+              <span class="acc-chevron">&#9654;</span>
+            </summary>
+            <div class="acc-body">
+              <p>After adding a second <strong>Append to Note</strong> action inside a relay loop, Shortcuts sometimes defaults its note slot to plain text or a static picker.</p>
+              <p><strong>Fix:</strong> Long-press the blue note parameter inside <strong>Append to Note</strong>, tap <strong>Clear Variable</strong> if needed, choose <strong>Select Variable</strong>, and pick the <strong>Notes</strong> output pill from your Step #1 <strong>Find Notes</strong> action (<code>Ai Council</code>, <code>Limit 1</code>).</p>
+            </div>
+          </details>
+
+          <details class="acc-item">
+            <summary>
+              <span>iOS background timeout (shortcut cancels while you wait on a slow bot)</span>
+              <span class="acc-chevron">&#9654;</span>
+            </summary>
+            <div class="acc-body">
+              <p>iOS can suspend a running shortcut in memory if you stay inside another app for several minutes, use Low Power Mode, or open heavy apps.</p>
+              <p><strong>Fix:</strong> Keep the relay crisp by copying each reply as soon as it finishes and returning to Shortcuts right away. If a long run still times out, copy the reply and trigger your <strong>Stage Council Reply</strong> helper shortcut manually so the answer is never lost.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+    <div class="card merged-source">
+      <h3>From Steps 3-7 Guide</h3>
+      <div class="card">
+      <h2>Troubleshooting &amp; Known Snags</h2>
+      <p class="muted">Quick fixes for the exact bottlenecks surfaced in the Siri X upgraded blueprint audit.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Symptom / Snag</th><th>Root Cause</th><th>Verified Fix</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Append to Note drops <code>Ai Council</code> or freezes picker</strong></td>
+              <td>Direct Apple Notes dropdown selector bug in iOS Shortcuts.</td>
+              <td>Place <code>Find Notes</code> (<code>Name contains "Ai Council"</code>, <code>Limit 1</code>) directly above <code>Append to Note</code>, then long-press the Note slot -&gt; <code>Select Variable</code> -&gt; choose <code>Notes</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>Prompt pops up "Ask Each Time" inside Text box</strong></td>
+              <td>Placeholder left unset instead of linked magic variable.</td>
+              <td>Remove <code>Ask Each Time</code>; tap the variable slot and pick the real <code>Select Variable</code> chip for each bot output.</td>
+            </tr>
+            <tr>
+              <td><strong>Copilot opens with empty or wrong clipboard</strong></td>
+              <td>FLAGGED Step 7: clipboard copy missed before app switch.</td>
+              <td>Place <code>Copy [Prompt] to clipboard</code> directly above <code>Open App: Copilot</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>Shortcuts keeps running past Copilot before you reply</strong></td>
+              <td><code>Wait to Return</code> sits at the bottom of Siri X instead of after Copilot.</td>
+              <td>Drag <code>Wait to Return</code> directly between <code>Open App: Copilot</code> and the Muse <code>Open URLs</code> action; delete any duplicate bottom <code>Wait to Return</code> (FLAGGED Step 14).</td>
+            </tr>
+            <tr>
+              <td><strong>Muse opens a blank chat instead of AI Council thread</strong></td>
+              <td>Still using <em>Create new chat (Muse)</em> action.</td>
+              <td>Swap to <code>Open URLs</code> with <code>hatch://thread/b20ce8a7-6e24-4c04-a992-930fbe04a6be</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>Claude rate limit interrupts Steps 1 to 10</strong></td>
+              <td><code>Ask Claude</code> runs unconditionally before 2:40 PM PT.</td>
+              <td>Wrap inside <code>Format Date [Current Date] custom "HHmm"</code> + <code>If [Formatted Date as Number] &gt;= 1440</code>. Leave <code>Otherwise</code> empty.</td>
+            </tr>
+            <tr>
+              <td><strong>ClickUp fails or hits quota</strong></td>
+              <td>Free Forever AI limit hit.</td>
+              <td>Keep ClickUp PAUSED and excluded from the <code>List</code> action until reset.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    </div>
+    <div class="card merged-source">
+      <h3>From Upgraded Blueprint (Snag #1 &amp; Snag #2)</h3>
+      <div class="card">
+      <h2>Snag #1: 7-Tap Stage Council Reply Build</h2>
+      <p class="muted">A tiny 3-block helper shortcut so saving any manual bot reply into <code>Ai Council</code> takes one tap.</p>
+      <ol style="padding-left:20px; margin:8px 0;">
+        <li>Open Shortcuts &gt; tap <strong>+</strong> and name it <strong>Stage Council Reply</strong>.</li>
+        <li>Search and add <strong>Get Clipboard</strong>.</li>
+        <li>Search and add <strong>Find Notes</strong>.</li>
+        <li>Set Filter: <strong>Name contains</strong> <code>Ai Council</code>.</li>
+        <li>Toggle <strong>Limit</strong> ON and set it to <strong>1</strong>.</li>
+        <li>Search and add <strong>Append to Note</strong>.</li>
+        <li>Wire Input 1 to <strong>Clipboard</strong> and Note slot to <strong>Notes</strong> (magic variable from Find Notes).</li>
+      </ol>
+      <div class="mono-box">Get Clipboard
+  -&gt; Find Notes (Name contains "Ai Council", Limit = 1)
+  -&gt; Append [Clipboard] to [Notes]</div>
+    </div>
+    <div class="card">
+      <h2>Snag #2: Refined Note Picker Fix + 2-Step Find Notes Trick</h2>
+      <ol style="padding-left:20px; margin:8px 0;">
+        <li><strong>The Problem:</strong> Selecting <code>Ai Council</code> directly inside <em>Append to Note</em> drops the selection or freezes the picker.</li>
+        <li><strong>Step 1 (Find Notes):</strong> Run <code>Find Notes</code> with <strong>Name contains</strong> <code>Ai Council</code> and <strong>Limit 1</strong> directly above Append.</li>
+        <li><strong>Step 2 (Append Variable):</strong> Long-press the blue Note parameter inside <em>Append to Note</em>, tap <strong>Select Variable</strong>, and pick <strong>Notes</strong> from Find Notes.</li>
+      </ol>
+      <p style="margin:10px 0 0; padding:10px 12px; background:var(--bg-card); border-left:4px solid var(--blue); border-radius:8px; font-size:13px;">
+        <strong>Why Google Docs / Keep aren't used directly here:</strong> Neither Google Docs nor Google Keep exposes a reliable native iOS Shortcuts single-tap append block without API/OAuth setup, whereas Apple Notes works offline on-device via Find Notes + Append.
+      </p>
+    </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 8: PROMPTS ==================== -->
+  <section class="master-panel" id="panel-prompts" role="tabpanel">
+    <div class="card">
+      <h2>Combined Copy-Ready Prompts</h2>
+      <p class="muted">All copy-ready Prompts merged from all 4 Siri X HTML files. Each textarea supports iPhone Select All and Copy.</p>
+    </div>
+    <div class="card merged-source">
+      <h3>Steps 1-2 Prompts</h3>
+      <section class="card">
+        <h2>Copy-Paste Prompts for Siri X #1</h2>
+        <p class="muted">Use these ready-made prompts to test your staged note flow right after finishing Steps 1 to 5.</p>
+
+        <div class="copy-box" style="margin-top: 12px;">
+          <div class="copy-box-label">
+            <span>Test Prompt (Verify Staging + Append)</span>
+            <span class="badge badge-ok">Quick Test</span>
+          </div>
+          <textarea readonly class="copy-textarea tall" id="s12-prompt-test">Reply with "Siri X #1 OK" and summarize in one short sentence what I asked you.</textarea>
+          <div class="copy-actions">
+            <button type="button" class="btn btn-sm" data-select="prompt-test">Select All</button>
+            <button type="button" class="btn btn-sm btn-primary" data-copy="prompt-test">Copy Prompt</button>
+          </div>
+        </div>
+
+        <div class="copy-box" style="margin-top: 12px;">
+          <div class="copy-box-label">
+            <span>Follow-Up Help Prompt (If Stuck on a Step)</span>
+            <span class="badge badge-accent">Troubleshoot</span>
+          </div>
+          <textarea readonly class="copy-textarea tall" id="s12-prompt-stuck">I am setting up Siri X #1 (Text Staging Box + Find Notes). I am stuck on Step [NUMBER]. Give me the exact iPhone tap sequence in 3 short lines.</textarea>
+          <div class="copy-actions">
+            <button type="button" class="btn btn-sm" data-select="prompt-stuck">Select All</button>
+            <button type="button" class="btn btn-sm btn-primary" data-copy="prompt-stuck">Copy Prompt</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Copy-Paste Prompts for Siri X #2</h2>
+        <p class="muted">Use these prompts to test your Wait to Return relay loop cleanly or get quick help if a step stalls.</p>
+
+        <div class="copy-box" style="margin-top: 12px;">
+          <div class="copy-box-label">
+            <span>Relay Loop Test Prompt</span>
+            <span class="badge badge-ok">Quick Test</span>
+          </div>
+          <textarea readonly class="copy-textarea tall" id="s12-prompt-relay-test">Reply with "Siri X #2 Relay OK" plus a 1-line summary of the prompt you received so I can copy this answer back to Shortcuts.</textarea>
+          <div class="copy-actions">
+            <button type="button" class="btn btn-sm" data-select="prompt-relay-test">Select All</button>
+            <button type="button" class="btn btn-sm btn-primary" data-copy="prompt-relay-test">Copy Prompt</button>
+          </div>
+        </div>
+
+        <div class="copy-box" style="margin-top: 12px;">
+          <div class="copy-box-label">
+            <span>Follow-Up Help Prompt (If Stuck on a Step)</span>
+            <span class="badge badge-accent">Troubleshoot</span>
+          </div>
+          <textarea readonly class="copy-textarea tall" id="s12-prompt-relay-stuck">I am setting up Siri X #2 (Wait to Return Relay) on iPhone Shortcuts. I am stuck on Step [NUMBER]. Give me the exact iPhone tap sequence in 3 short lines.</textarea>
+          <div class="copy-actions">
+            <button type="button" class="btn btn-sm" data-select="prompt-relay-stuck">Select All</button>
+            <button type="button" class="btn btn-sm btn-primary" data-copy="prompt-relay-stuck">Copy Prompt</button>
+          </div>
+        </div>
+
+        <div class="copy-box" style="margin-top: 12px;">
+          <div class="copy-box-label">
+            <span>Reply Staging Header Template</span>
+            <span class="badge badge-warn">Paste into Append</span>
+          </div>
+          <textarea readonly class="copy-textarea tall" id="s12-prompt-append-tpl">--- AI Reply ---
+[Insert Clipboard Variable Here]</textarea>
+          <div class="copy-actions">
+            <button type="button" class="btn btn-sm" data-select="prompt-append-tpl">Select All</button>
+            <button type="button" class="btn btn-sm btn-primary" data-copy="prompt-append-tpl">Copy Template</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="card merged-source">
+      <h3>Steps 3-7 Relay Prompts</h3>
+      <div class="card">
+      <div class="row-between">
+        <div>
+          <h2 style="margin:0;">Relay Prompts (iPhone-Safe Copy)</h2>
+          <p class="muted" style="margin:4px 0 0;">Readonly textareas with Select All and Copy (<code>execCommand('copy')</code> fallback included).</p>
+        </div>
+        <span class="pill accent">Copy-Ready</span>
+      </div>
+
+      <div class="copy-box" style="margin-top:12px;">
+        <div class="copy-box-head">
+          <span class="copy-box-title">1. @power-operator-phrasing Relay Prompt (Verbatim from Blueprint)</span>
+        </div>
+        <textarea class="copy-area tall" id="s37-copy-prompt-relay" readonly>ROLE: AI Council Relay Analyst (Multi-Bot Synthesis).
+TASK: Evaluate the prompt below using strict source-of-truth grounding. Separate verified facts from assumptions or unknowns.
+
+OUTPUT FORMAT (keep compact for mobile Apple Notes staging):
+1. Core Answer (max 3 crisp sentences).
+2. Key Tradeoffs / Risks (max 3 bullets).
+3. Recommended Next Action (1 concrete step).
+4. Confidence: High / Medium / Low (with 1-line reason).
+
+CONSTRAINTS:
+- Flag any unverified claim explicitly as UNVERIFIED.
+- Zero filler intros or sign-offs.
+- Do not fabricate metrics, links, or tool outputs.
+
+PROMPT:
+[PASTE OR INSERT SHORTCUT INPUT HERE]</textarea>
+        <div class="copy-actions">
+          <button class="btn btn-sm" type="button" data-select-target="s37-copy-prompt-relay">Select All</button>
+          <button class="btn primary btn-sm" type="button" data-copy-target="s37-copy-prompt-relay">Copy Prompt</button>
+          <span class="copy-status" id="s37-status-copy-prompt-relay"></span>
+        </div>
+      </div>
+
+      <div class="copy-box">
+        <div class="copy-box-head">
+          <span class="copy-box-title">2. Quick Post-Build Verification Prompt</span>
+        </div>
+        <textarea class="copy-area" id="s37-copy-prompt-verify" readonly rows="6">I just finished configuring Siri X Steps #3 to #7 on iPhone:
+- #3 Stage Council Reply helper (Get Clipboard -> Find Notes "Ai Council" Limit 1 -> Append)
+- #4 Muse Open URLs (hatch://thread/b20ce8a7-6e24-4c04-a992-930fbe04a6be)
+- #5 Claude time gate (Format Date HHmm >= 1440 / 2:40 PM PT)
+- #6 Choose from List (Select Multiple ON; ClickUp paused)
+- #7 Show in Share Sheet + If Shortcut Input has any value / Ask for Text
+Help me run a 5-step smoke test and flag any missed variable wiring.</textarea>
+        <div class="copy-actions">
+          <button class="btn btn-sm" type="button" data-select-target="s37-copy-prompt-verify">Select All</button>
+          <button class="btn primary btn-sm" type="button" data-copy-target="s37-copy-prompt-verify">Copy Prompt</button>
+          <span class="copy-status" id="s37-status-copy-prompt-verify"></span>
+        </div>
+      </div>
+    </div>
+    </div>
+    <div class="card merged-source">
+      <h3>Visual Kit Prompts</h3>
+      <div class="card">
+      <h2>Prompts (Copy-Ready Helpers)</h2>
+      <p class="muted">Select All and Copy any helper prompt below. Uses iPhone-safe <code>&lt;textarea readonly&gt;</code> with <code>execCommand('copy')</code> fallback.</p>
+      <div id="vk-promptsContainer"></div>
+    </div>
+    </div>
+    <div class="card merged-source">
+      <h3>Upgraded Blueprint Operator Prompt</h3>
+      <div class="card">
+      <div class="row-between">
+        <div><h2>@power-operator-phrasing Relay Prompt</h2><p class="muted" style="margin:0;">iPhone-safe Select All + Copy with automatic <code>execCommand('copy')</code> fallback.</p></div>
+        <span class="pill blue">Copy-Ready</span>
+      </div>
+      <textarea id="bp-relayPromptArea" class="prompt-area" readonly>ROLE: AI Council Relay Analyst (Multi-Bot Synthesis).
+TASK: Evaluate the prompt below using strict source-of-truth grounding. Separate verified facts from assumptions or unknowns.
+
+OUTPUT FORMAT (keep compact for mobile Apple Notes staging):
+1. Core Answer (max 3 crisp sentences).
+2. Key Tradeoffs / Risks (max 3 bullets).
+3. Recommended Next Action (1 concrete step).
+4. Confidence: High / Medium / Low (with 1-line reason).
+
+CONSTRAINTS:
+- Flag any unverified claim explicitly as UNVERIFIED.
+- Zero filler intros or sign-offs.
+- Do not fabricate metrics, links, or tool outputs.
+
+PROMPT:
+[PASTE OR INSERT SHORTCUT INPUT HERE]</textarea>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:10px;">
+        <button class="btn" id="bp-btnSelectPrompt" type="button">Select All</button>
+        <button class="btn primary" id="bp-btnCopyPrompt" type="button">Copy Prompt</button>
+        <span class="copy-status" id="bp-status-relayPrompt"></span>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 9: AGENT PLANS ==================== -->
+  <section class="master-panel" id="panel-agentplans" role="tabpanel">
+    <div class="card">
+      <h2>Combined Agent Plans &amp; Verification Specs</h2>
+      <p class="muted">All Agent Plans, 2-Phase Split Relay Plan, Freeform blueprint notes, and PiP multitasking tips merged from all 4 files.</p>
+    </div>
+    <div class="card merged-source">
+      <h3>Steps 1-2 Agent Plans &amp; Verification Spec</h3>
+      <section class="card">
+        <h2>Siri X #1 Agent Plans &amp; Verification Spec</h2>
+        <p class="muted">Keeps Siri X #1 verified before moving on to the Wait to Return relay upgrade.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Phase</th>
+                <th>Goal</th>
+                <th>Pass Check</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Siri X #1 (Now)</strong></td>
+                <td>Add <code>Text</code> staging box above first note action, add <code>Find Notes</code> (<code>Name is Ai Council</code>, <code>Limit 1</code>, latest modified), and point final <code>Append to Note</code> to <code>Notes</code> output.</td>
+                <td>Running Siri X writes both the staged <code>Prompt:</code> header and the reply into one <code>Ai Council</code> note.</td>
+              </tr>
+              <tr>
+                <td><strong>Sanity Check</strong></td>
+                <td>Run twice in a row with two different test prompts to confirm no duplicate note is created.</td>
+                <td>Apple Notes still shows one latest <code>Ai Council</code> note containing both entries in order.</td>
+              </tr>
+              <tr>
+                <td><strong>Next Step</strong></td>
+                <td>Proceed to Siri X #2 only after all 5 checkboxes stay checked and both test runs append cleanly.</td>
+                <td>No wrong-note or missing-variable warnings appear during Shortcuts run.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Siri X #2 Agent Plans &amp; Verification Spec</h2>
+        <p class="muted">Focused rollout plan for <strong>Siri X #2: Wait to Return Relay</strong> aligned with Step #1 and the master blueprint (<code>siri-x-upgraded-blueprint.html</code>).</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Phase</th>
+                <th>Goal</th>
+                <th>Pass Check</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Siri X #1 (Prerequisite)</strong></td>
+                <td><code>Text</code> staging box above first note action plus <code>Find Notes</code> (<code>Name is Ai Council</code>, <code>Limit 1</code>, latest modified).</td>
+                <td><code>Notes</code> variable pill exists and points to one living <code>Ai Council</code> note.</td>
+              </tr>
+              <tr>
+                <td><strong>Siri X #2 (Now)</strong></td>
+                <td>Place <code>Wait to Return</code> directly after each external AI app / URL deep link, followed by <code>Get Clipboard</code> (with optional empty-clipboard fallback) and <code>Append to Note</code> using Step #1's <code>Notes</code> output.</td>
+                <td>Switching back to Shortcuts resumes automatically and appends <code>--- AI Reply ---</code> + copied bot answer to <code>Ai Council</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Sanity Check</strong></td>
+                <td>Run one full relay loop from prompt entry through external app copy and return to Shortcuts; verify zero duplicate notes or prompt overwrites.</td>
+                <td>One <code>Ai Council</code> note contains staged prompt followed by the captured reply in exact order.</td>
+              </tr>
+              <tr>
+                <td><strong>Phase Boundary</strong></td>
+                <td>Keep <strong>ClickUp</strong> paused (Free AI limit) and keep <strong>Claude</strong> time-gated after 2:40 PM PT per blueprint so Step #2 finishes cleanly.</td>
+                <td>No blocked bot interrupts the Wait to Return handoff sequence.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+    <div class="card merged-source">
+      <h3>Steps 3-7: 2-Phase Split Relay Plan</h3>
+      <div class="card">
+      <h2>2-Phase Split Relay Plan &amp; Handoff</h2>
+      <p class="muted">Separates fast inline automation from manual app handoffs so one blocked bot never stalls the entire council run.</p>
+      <div class="grid-2">
+        <div class="card sub" style="border-left:4px solid var(--ok);">
+          <h3 style="margin-top:0;">Phase 1: Inline Core (Steps 1 to 8)</h3>
+          <ul style="padding-left:18px; margin:6px 0; font-size:13.5px;">
+            <li>Grab text via <strong>Share Sheet</strong> or fallback <strong>Ask for Text</strong> (#7).</li>
+            <li>Multi-select only the bots needed today via <strong>Choose from List</strong> (#6).</li>
+            <li>Stage all inline outputs (Gemini, ChatGPT, Perplexity) inside one <strong>Text</strong> box with <code>Select Variable</code> chips.</li>
+            <li>Save to <code>Ai Council</code> via <code>Find Notes</code> (Limit 1) + <code>Append to Note</code>.</li>
+            <li>Copy relay prompt to clipboard (FLAGGED Step 7), open Copilot, then pause with <code>Wait to Return</code>.</li>
+          </ul>
+        </div>
+        <div class="card sub" style="border-left:4px solid var(--warn);">
+          <h3 style="margin-top:0;">Phase 2: Manual Relay (Steps 9 to 10)</h3>
+          <ul style="padding-left:18px; margin:6px 0; font-size:13.5px;">
+            <li>Swipe back from Copilot to trigger Muse direct thread deep link (<code>hatch://thread/b20ce8a7-6e24-4c04-a992-930fbe04a6be</code>) (#4).</li>
+            <li>Paste prompt, wait for reply, copy it, and run <strong>Stage Council Reply</strong> (#3).</li>
+            <li><strong>Claude</strong> runs ONLY if <code>HHmm &gt;= 1440</code> (2:40 PM PT); otherwise skips silently (#5).</li>
+            <li>Remove duplicate bottom <code>Wait to Return</code> (FLAGGED Step 14).</li>
+            <li><strong>ClickUp: PAUSED</strong> (Free Forever AI limit hit; excluded until reset).</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Reference Files (Untouched)</h3>
+      <ul style="padding-left:18px; margin:6px 0; font-size:13px; color:var(--text-muted);">
+        <li>Master Blueprint: <code>siri-x-upgraded-blueprint.html</code> (source of truth for every deep link, action, variable, note title, and 2:40 PM PT rule).</li>
+        <li>Companion Guide: <code>siri-x-steps-1-2-guide.html</code> (covers Steps #1 and #2).</li>
+      </ul>
+    </div>
+    </div>
+    <div class="card merged-source">
+      <h3>Visual Kit: #4 Freeform &amp; #8 PiP Guides + Links</h3>
+      <div class="card">
+      <h2>#4 Freeform Sticky-Note Blueprint (iOS Manual Setup)</h2>
+      <p class="muted">iOS Freeform boards cannot be written directly from HTML. Recreate this 4-column board in Freeform in under 3 minutes.</p>
+      <div class="note-box info">
+        <strong>Board Title:</strong> <code>Siri X Council Map</code> | <strong>Suggested Colors:</strong> Green (Automated), Amber (Manual Relay), Red (Gated / Paused), Blue (Helper)
+      </div>
+      <div class="toc-grid" style="margin-top:12px;">
+        <div class="toc-card" style="cursor:default;border-top:3px solid var(--green);">
+          <div class="toc-head"><span>Column 1: Phase 1</span><span class="pill green">Green Notes</span></div>
+          <div class="small">1. Share Sheet + Fallback Ask<br>2. Find Notes (Ai Council, Limit 1)<br>3. Choose from List (Multi-Select)<br>4. Text Staging Box</div>
+        </div>
+        <div class="toc-card" style="cursor:default;border-top:3px solid var(--amber);">
+          <div class="toc-head"><span>Column 2: Muse + Relay</span><span class="pill amber">Amber Notes</span></div>
+          <div class="small">1. Send Email (Compose OFF)<br>2. Subject: AI Council<br>3. Deep Link: <code>hatch://thread/b20ce8a7...</code><br>4. Copy Prompt -&gt; Open Copilot -&gt; Wait to Return</div>
+        </div>
+        <div class="toc-card" style="cursor:default;border-top:3px solid var(--red);">
+          <div class="toc-head"><span>Column 3: Gates / Paused</span><span class="pill red">Red Notes</span></div>
+          <div class="small">1. Claude: If HHmm &gt;= 1440 run<br>2. Before 2:40 PM PT: Skip silently<br>3. ClickUp: PAUSED (Free AI limit)</div>
+        </div>
+        <div class="toc-card" style="cursor:default;border-top:3px solid var(--blue);">
+          <div class="toc-head"><span>Column 4: Helper</span><span class="pill blue">Blue Note</span></div>
+          <div class="small">Stage Council Reply (3 blocks):<br>Get Clipboard -&gt; Find Notes (Ai Council, Limit 1) -&gt; Append to Note</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>#8 PiP / Split-Screen (3-Tap iPhone Tip)</h2>
+      <p class="muted">Since iOS apps cannot be rearranged programmatically from HTML, use this fast 3-tap flow while editing Siri X on iPhone.</p>
+      <ol style="margin:8px 0 0;padding-left:20px;">
+        <li><strong>Tap 1 (Pin Guide):</strong> Open this saved <code>siri-x-visual-kit-all-in-one.html</code> file in Safari (or keep the Canvas card open).</li>
+        <li><strong>Tap 2 (Switch Fast):</strong> Open Apple Shortcuts, then swipe horizontally along the bottom home bar to flip directly between Shortcuts and this visual kit without losing your scroll position.</li>
+        <li><strong>Tap 3 (Side-by-Side Option):</strong> On iPad or Mac, place Safari on one side and Shortcuts on the other. On iPhone, use the <strong>#3 Comment Cards</strong> tab to paste phase headers so you can build straight inside Shortcuts without leaving the app.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2>Saved Reference Links</h2>
+      <div class="link-row">
+        <p style="margin:6px 0;"><a href="https://drive.google.com/file/d/1QOW0U9iNpbMgp327PzzYk_ZqijM8OGZk/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Open siri-x-upgraded-blueprint.html in Drive</a></p>
+        <p style="margin:6px 0;"><a href="https://drive.google.com/drive/folders/1_rjS-9f_PGxetpCY_Bwm2dicY-YepCPA" target="_blank" rel="noopener noreferrer">Open HTML Sync Files Folder in Drive</a></p>
+      </div>
+    </div>
+    </div>
+    <div class="card merged-source">
+      <h3>Upgraded Blueprint Agent Plans</h3>
+      <div class="card">
+      <h2>2-Phase Split Relay Plan</h2>
+      <p class="muted">Separates fast inline automation from manual app handoffs so a single blocked bot never stalls your whole council run.</p>
+      <div class="grid-2">
+        <div class="card" style="margin:0; border-left:4px solid var(--green); background:var(--bg-card);">
+          <h3>Phase 1: Inline Core (Steps 1 to 8)</h3>
+          <ul style="padding-left:18px; margin:6px 0; font-size:13.5px;">
+            <li>Grab text via Share Sheet or Ask for Text.</li>
+            <li>Multi-select only the bots needed today.</li>
+            <li>Stage all inline outputs inside one Text box using Select Variable chips.</li>
+            <li>Save to <code>Ai Council</code> via Find Notes (Limit 1) + Append.</li>
+            <li>Copy relay prompt to clipboard, open Copilot, then pause with Wait to Return.</li>
+          </ul>
+        </div>
+        <div class="card" style="margin:0; border-left:4px solid var(--amber); background:var(--bg-card);">
+          <h3>Phase 2: Manual Relay (Steps 9 to 10)</h3>
+          <ul style="padding-left:18px; margin:6px 0; font-size:13.5px;">
+            <li>Swipe back from Copilot to trigger Muse direct thread deep link (<code>hatch://thread/b20ce8a7-6e24-4c04-a992-930fbe04a6be</code>).</li>
+            <li>Paste prompt, wait for reply, copy it, and run <strong>Stage Council Reply</strong>.</li>
+            <li>Claude runs ONLY if time &gt;= 2:40 PM PT (otherwise skipped cleanly).</li>
+            <li><strong>ClickUp: PAUSED</strong> (Free Forever AI limit hit; excluded until reset).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="hubToast" role="status" aria-live="polite">Copied!</div>
+
+<script>
+(function() {
+  "use strict";
+
+  /* 1. Strictly scoped iPhone 17 Dynamic Island clearance + breathing pill ONLY on iPhone 17 */
+  function detectDevice() {
+    try {
+      var ua = navigator.userAgent || "";
+      var isIos = /iPhone/i.test(ua);
+      var w = Math.min(window.screen.width || 0, window.screen.height || 0);
+      var h = Math.max(window.screen.width || 0, window.screen.height || 0);
+      var dpr = window.devicePixelRatio || 1;
+      var isIp17 = isIos && w >= 400 && w <= 404 && h >= 870 && h <= 876 && dpr >= 2.9;
+      var badge = document.getElementById("deviceProfileBadge");
+      if (isIp17) {
+        document.documentElement.classList.add("is-iphone-17");
+        if (badge) badge.textContent = "iPhone 17 (Dynamic Island Pill Active)";
+      } else if (isIos && w === 390 && h === 844 && dpr >= 2.9) {
+        document.documentElement.classList.remove("is-iphone-17");
+        if (badge) badge.textContent = "iPhone 12 (Notch Safe-Area)";
+      } else {
+        document.documentElement.classList.remove("is-iphone-17");
+        if (badge) badge.textContent = "Standard Responsive";
+      }
+    } catch (e) {}
+  }
+  detectDevice();
+  window.addEventListener("orientationchange", detectDevice);
+
+  /* 2. Safe Toast */
+  var toastTimer = null;
+  function showToast(msg) {
+    var t = document.getElementById("hubToast");
+    if (!t) return;
+    t.textContent = msg || "Copied!";
+    t.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function() { t.classList.remove("show"); }, 1700);
+  }
+
+  /* 3. iPhone-safe Copy & Select All (Clipboard API + execCommand fallback) */
+  function selectElementText(el) {
+    if (!el) return;
+    try {
+      el.focus();
+      if (typeof el.select === "function") el.select();
+      if (typeof el.setSelectionRange === "function") el.setSelectionRange(0, 999999);
+    } catch (e) {}
+  }
+
+  function copyTextFromEl(el, btn) {
+    if (!el) return;
+    var val = (typeof el.value === "string") ? el.value : (el.textContent || "");
+    function done() {
+      showToast("Copied to clipboard");
+      if (btn) {
+        var orig = btn.getAttribute("data-orig-label") || btn.textContent;
+        btn.setAttribute("data-orig-label", orig);
+        btn.textContent = "Copied!";
+        btn.classList.add("copied");
+        setTimeout(function() {
+          btn.textContent = orig;
+          btn.classList.remove("copied");
+        }, 1400);
+      }
+    }
+    function fallback() {
+      try {
+        selectElementText(el);
+        var ok = document.execCommand("copy");
+        if (ok) { done(); return; }
+      } catch (e) {}
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = val;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, 999999);
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        done();
+      } catch (err) {
+        showToast("Tap Select All, then Copy");
+      }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(val).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  document.addEventListener("click", function(ev) {
+    var selBtn = ev.target.closest ? ev.target.closest("[data-select],[data-select-target]") : null;
+    if (selBtn) {
+      var sid = selBtn.getAttribute("data-select") || selBtn.getAttribute("data-select-target");
+      var selEl = document.getElementById(sid);
+      if (selEl) { selectElementText(selEl); showToast("Selected! Tap Copy"); }
+      return;
+    }
+
+    var cpyBtn = ev.target.closest ? ev.target.closest("[data-copy],[data-copy-target]") : null;
+    if (cpyBtn) {
+      var cid = cpyBtn.getAttribute("data-copy") || cpyBtn.getAttribute("data-copy-target");
+      var cEl = document.getElementById(cid);
+      if (cEl) { copyTextFromEl(cEl, cpyBtn); return; }
+    }
+
+    /* Legacy copy buttons inside merged sections */
+    var legacyCopy = ev.target.closest ? ev.target.closest(".copy-btn") : null;
+    if (legacyCopy && !legacyCopy.getAttribute("data-copy") && !legacyCopy.getAttribute("data-copy-target")) {
+      var wrap = legacyCopy.closest(".copy-wrap,.card,.step-card,.prompt-card,.copy-card");
+      if (wrap) {
+        var ta = wrap.querySelector("textarea,pre,code");
+        if (ta) { copyTextFromEl(ta, legacyCopy); return; }
+      }
+    }
+  });
+
+  /* Copy All 6 Freeform Boxes shortcut button */
+  var copyAllBtn = document.getElementById("copyAllFreeformBtn");
+  if (copyAllBtn) {
+    copyAllBtn.addEventListener("click", function() {
+      copyTextFromEl(document.getElementById("ff-all-pack"), copyAllBtn);
+    });
+  }
+
+  /* 4. Top-level Master Tab switching */
+  function activateMasterTab(tabKey) {
+    var btns = document.querySelectorAll(".master-tab-btn");
+    var panels = document.querySelectorAll(".master-panel");
+    for (var i = 0; i < btns.length; i++) {
+      var active = btns[i].getAttribute("data-master-tab") === tabKey;
+      btns[i].classList.toggle("active", active);
+      btns[i].setAttribute("aria-selected", active ? "true" : "false");
+    }
+    for (var j = 0; j < panels.length; j++) {
+      panels[j].classList.toggle("active", panels[j].id === "panel-" + tabKey);
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  var masterBtns = document.querySelectorAll(".master-tab-btn");
+  for (var m = 0; m < masterBtns.length; m++) {
+    masterBtns[m].addEventListener("click", function() {
+      activateMasterTab(this.getAttribute("data-master-tab"));
+    });
+  }
+
+  var jumpBtns = document.querySelectorAll("[data-jump-master]");
+  for (var jb = 0; jb < jumpBtns.length; jb++) {
+    jumpBtns[jb].addEventListener("click", function() {
+      activateMasterTab(this.getAttribute("data-jump-master"));
+    });
+  }
+
+  /* 5. Sub-tab switching */
+  var subBtns = document.querySelectorAll(".sub-tab-btn");
+  for (var sb = 0; sb < subBtns.length; sb++) {
+    subBtns[sb].addEventListener("click", function() {
+      var target = this.getAttribute("data-subtab");
+      var bar = this.closest(".sub-tabs");
+      var section = this.closest(".master-panel");
+      if (bar) {
+        var siblings = bar.querySelectorAll(".sub-tab-btn");
+        for (var i = 0; i < siblings.length; i++) siblings[i].classList.remove("active");
+      }
+      this.classList.add("active");
+      if (section) {
+        var subPanels = section.querySelectorAll(".sub-panel");
+        for (var j = 0; j < subPanels.length; j++) {
+          subPanels[j].classList.toggle("active", subPanels[j].id === target);
+        }
+      }
+    });
+  }
+
+  /* 6. Interactive Accordion toggles inside merged Blueprint / Visual Kit */
+  document.addEventListener("click", function(ev) {
+    var head = ev.target.closest ? ev.target.closest(".flow-group-head,.acc-head") : null;
+    if (!head) return;
+    var parent = head.closest(".flow-group,.acc-item");
+    if (parent) {
+      parent.classList.toggle("collapsed");
+      var chev = head.querySelector(".group-chevron,.acc-chev");
+      if (chev) chev.textContent = parent.classList.contains("collapsed") ? ">" : "v";
+    }
+  });
+
+  /* 7. Steps 1-2 Checkbox Persistence (safe localStorage) */
+  var S12_KEY = "siri_x_master_hub_s12_v1";
+  function loadS12() {
+    try { return JSON.parse(localStorage.getItem(S12_KEY) || "{}"); } catch (e) { return {}; }
+  }
+  function saveS12(obj) {
+    try { localStorage.setItem(S12_KEY, JSON.stringify(obj)); } catch (e) {}
+  }
+  function updateS12Progress() {
+    var boxes = document.querySelectorAll('#panel-steps12 input[type="checkbox"]');
+    var done = 0;
+    for (var i = 0; i < boxes.length; i++) {
+      if (boxes[i].checked) done++;
+    }
+    var pct = boxes.length ? Math.round((done / boxes.length) * 100) : 0;
+    var fill = document.getElementById("s12ProgressFill");
+    var txt = document.getElementById("s12ProgressText");
+    if (fill) fill.style.width = pct + "%";
+    if (txt) txt.textContent = done + " / " + boxes.length + " checkboxes complete (" + pct + "%) - saved locally.";
+  }
+  var s12State = loadS12();
+  var s12Boxes = document.querySelectorAll('#panel-steps12 input[type="checkbox"]');
+  for (var b = 0; b < s12Boxes.length; b++) {
+    (function(box, idx) {
+      var key = box.id || ("s12_cb_" + idx);
+      if (s12State[key]) box.checked = true;
+      box.addEventListener("change", function() {
+        s12State[key] = box.checked;
+        saveS12(s12State);
+        updateS12Progress();
+      });
+    })(s12Boxes[b], b);
+  }
+  updateS12Progress();
+  var s12Reset = document.getElementById("s12ResetBtn");
+  if (s12Reset) {
+    s12Reset.addEventListener("click", function() {
+      s12State = {};
+      saveS12(s12State);
+      for (var i = 0; i < s12Boxes.length; i++) s12Boxes[i].checked = false;
+      updateS12Progress();
+      showToast("Steps 1-2 reset");
+    });
+  }
+
+  /* 8. Step #5 Interactive HHmm >= 1440 Gate Tester */
+  function evalGate(rawVal) {
+    var n = parseInt(rawVal, 10);
+    var box = document.getElementById("gateResultBox");
+    if (!box) return;
+    if (isNaN(n) || n < 0 || n > 2359 || (n % 100) >= 60) {
+      box.innerHTML = '<span class="pill red">INVALID</span> Enter valid 24-hour HHmm (e.g. <code>0930</code>, <code>1439</code>, <code>1440</code>).';
+      return;
+    }
+    var hh = Math.floor(n / 100);
+    var mm = n % 100;
+    var ampm = hh >= 12 ? "PM" : "AM";
+    var h12 = hh % 12 || 12;
+    var timeStr = h12 + ":" + (mm < 10 ? "0" + mm : mm) + " " + ampm + " PT";
+    if (n >= 1440) {
+      box.innerHTML = '<span class="pill green">INCLUDE CLAUDE</span> <strong>' + n + ' (' + timeStr + ')</strong> &gt;= <code>1440</code>. Gate is OPEN: run Claude step in full council relay.';
+    } else {
+      box.innerHTML = '<span class="pill amber">SKIP CLAUDE</span> <strong>' + n + ' (' + timeStr + ')</strong> &lt; <code>1440</code>. Gate skips Claude and routes straight to Muse / remaining apps.';
+    }
+  }
+  var gateBtn = document.getElementById("gateTestBtn");
+  var gateInp = document.getElementById("gateHHmmInput");
+  if (gateBtn && gateInp) {
+    gateBtn.addEventListener("click", function() { evalGate(gateInp.value); });
+    document.getElementById("gatePresetBefore").addEventListener("click", function() { gateInp.value = "1439"; evalGate("1439"); });
+    document.getElementById("gatePresetAt").addEventListener("click", function() { gateInp.value = "1440"; evalGate("1440"); });
+    document.getElementById("gatePresetNow").addEventListener("click", function() {
+      try {
+        var parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", hour12: false, hour: "2-digit", minute: "2-digit" }).formatToParts(new Date());
+        var h = "00", m = "00";
+        for (var i = 0; i < parts.length; i++) {
+          if (parts[i].type === "hour") h = parts[i].value === "24" ? "00" : parts[i].value;
+          if (parts[i].type === "minute") m = parts[i].value;
+        }
+        gateInp.value = String(parseInt(h + m, 10));
+        evalGate(gateInp.value);
+      } catch (e) {
+        gateInp.value = "1440";
+        evalGate("1440");
+      }
+    });
+    evalGate(gateInp.value);
+  }
+
+  /* 9. Visual Kit #10 Interactive Simulator (Before / After 2:40 PM PT Toggle) */
+  var SIM_BEFORE = [
+    { step: 1, title: "Input Staging", tag: "INLINE", desc: "Share Sheet or Ask for Input saves prompt text to clipboard and staging_text variable." },
+    { step: 2, title: "Find Ai Council Note", tag: "INLINE", desc: "Find Notes filters Name is Ai Council (Limit 1; creates note if missing)." },
+    { step: 3, title: "Muse Deep Link / Silent Email", tag: "ACTIVE", desc: "Opens hatch://thread/b20ce8a7-6e24-4c04-a992-930fbe04a6be OR sends silent email (Show Compose Sheet OFF, Subject: AI Council, From: your verified Muse mailbox)." },
+    { step: 4, title: "Claude Time Gate (Before 2:40 PM PT)", tag: "SKIPPED", desc: "HHmm < 1440 -> Claude is cleanly skipped without blocking the relay." },
+    { step: 5, title: "App 2 & App 3 Manual Relay", tag: "MANUAL", desc: "Wait to Return pauses Shortcuts while you paste staging_text and copy each reply." },
+    { step: 6, title: "Save Reply to Ai Council", tag: "DONE", desc: "Appends timestamped replies to Apple Note Ai Council and fires confirmation notification." }
+  ];
+  var SIM_AFTER = [
+    { step: 1, title: "Input Staging", tag: "INLINE", desc: "Share Sheet or Ask for Input saves prompt text to clipboard and staging_text variable." },
+    { step: 2, title: "Find Ai Council Note", tag: "INLINE", desc: "Find Notes filters Name is Ai Council (Limit 1; creates note if missing)." },
+    { step: 3, title: "Muse Deep Link / Silent Email", tag: "ACTIVE", desc: "Opens hatch://thread/b20ce8a7-6e24-4c04-a992-930fbe04a6be OR sends silent email (Show Compose Sheet OFF, Subject: AI Council, From: your verified Muse mailbox)." },
+    { step: 4, title: "Claude Time Gate (After 2:40 PM PT)", tag: "ACTIVE", desc: "HHmm >= 1440 -> Claude step runs! Opens/relays staging_text to Claude and captures reply." },
+    { step: 5, title: "App 2 & App 3 Manual Relay", tag: "MANUAL", desc: "Wait to Return pauses Shortcuts while you paste staging_text and copy each reply." },
+    { step: 6, title: "Save Reply to Ai Council", tag: "DONE", desc: "Appends timestamped replies (including Claude) to Apple Note Ai Council and notifies you." }
+  ];
+  var simMode = "before";
+  var simIdx = 0;
+  function renderSim() {
+    var list = simMode === "before" ? SIM_BEFORE : SIM_AFTER;
+    if (simIdx < 0) simIdx = 0;
+    if (simIdx >= list.length) simIdx = list.length - 1;
+    var item = list[simIdx];
+    var box = document.getElementById("vkSimLiveBox");
+    if (!box) return;
+    var cls = item.tag === "SKIPPED" ? "amber" : item.tag === "ACTIVE" || item.tag === "DONE" ? "green" : "blue";
+    box.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><strong>Step ' + item.step + ' of ' + list.length + ': ' + item.title + '</strong><span class="pill ' + cls + '">' + item.tag + '</span></div><p class="small" style="margin:8px 0 0;color:#dce6f5;">' + item.desc + '</p>';
+    var mb = document.getElementById("simModeBefore");
+    var ma = document.getElementById("simModeAfter");
+    if (mb) mb.classList.toggle("primary", simMode === "before");
+    if (ma) ma.classList.toggle("primary", simMode === "after");
+  }
+  var mbBtn = document.getElementById("simModeBefore");
+  var maBtn = document.getElementById("simModeAfter");
+  if (mbBtn && maBtn) {
+    mbBtn.addEventListener("click", function() { simMode = "before"; simIdx = 3; renderSim(); });
+    maBtn.addEventListener("click", function() { simMode = "after"; simIdx = 3; renderSim(); });
+    document.getElementById("simPrevBtn").addEventListener("click", function() { simIdx--; renderSim(); });
+    document.getElementById("simNextBtn").addEventListener("click", function() { simIdx++; renderSim(); });
+    document.getElementById("simResetBtn").addEventListener("click", function() { simIdx = 0; renderSim(); });
+    renderSim();
+  }
+
+  /* 10. Render Visual Kit extracted arrays (#2 Checklist, #3 Comments, #6 Accordion, #7 Flowchart) */
+  try {
+    var vkChecklist = [
+    { id: 'c1', color: 'green', tag: 'Inline / Done', title: '1. Share Sheet + Fallback Ask for Text', desc: 'Enable Show in Share Sheet; if Shortcut Input has no value, run Ask for Text.' },
+    { id: 'c2', color: 'green', tag: 'Inline / Done', title: '2. Find Notes (Ai Council, Limit 1)', desc: 'Filter Name contains Ai Council with Limit set to 1 to bypass the Apple Notes dropdown picker snag.' },
+    { id: 'c3', color: 'green', tag: 'Inline / Done', title: '3. Choose from List (Multi-Select ON)', desc: 'Create bot list, toggle Select Multiple ON, and gate each bot with If Chosen Item contains.' },
+    { id: 'c4', color: 'green', tag: 'Inline / Done', title: '4. Single Text Staging Box', desc: 'Combine labeled inline replies using Select Variable chips (never Ask Each Time).' },
+    { id: 'c5', color: 'green', tag: 'Inline / Done', title: '5. Append Staged Block to Ai Council', desc: 'Wire Append to Note directly to the Notes magic variable from Find Notes.' },
+    { id: 'c6', color: 'amber', tag: 'Manual Tap', title: '6. Silent Muse Email Fallback', desc: 'Add Send Email with Show Compose Sheet OFF, verified Muse mailbox as From, Subject AI Council.' },
+    { id: 'c7', color: 'amber', tag: 'Manual Tap', title: '7. Copy Prompt to Clipboard Before Copilot', desc: 'Explicitly stage the relay prompt on the Clipboard right before leaving Shortcuts.' },
+    { id: 'c8', color: 'amber', tag: 'Manual Tap', title: '8. Move Wait to Return Right After Open Copilot', desc: 'Drag Wait to Return from the bottom of Siri X to sit directly under Open Copilot.' },
+    { id: 'c9', color: 'amber', tag: 'Manual Tap', title: '9. Muse Direct Thread Deep Link (Open URLs)', desc: 'Swap Create new chat (Muse) to Open URLs pointing to hatch://thread/b20ce8a7-6e24-4c04-a992-930fbe04a6be.' },
+    { id: 'c10', color: 'red', tag: 'Time-Gated', title: '10. Claude Time-Gated If Skip (2:40 PM PT)', desc: 'Format current time as HHmm number; run Ask Claude only if HHmm >= 1440, otherwise skip silently.' },
+    { id: 'c11', color: 'red', tag: 'Paused', title: '11. ClickUp Excluded (PAUSED)', desc: 'Leave ClickUp unchecked and excluded until Free Forever AI limit resets.' },
+    { id: 'c12', color: 'blue', tag: 'Helper', title: '12. Build Stage Council Reply Helper', desc: '3 blocks: Get Clipboard -> Find Notes (Ai Council, Limit 1) -> Append to Note.' }
+  ];
+    var vkChkMount = document.getElementById("vkChecklistMount");
+    if (vkChkMount && vkChecklist && vkChecklist.length) {
+      var chHtml = "";
+      for (var ci = 0; ci < vkChecklist.length; ci++) {
+        var it = vkChecklist[ci];
+        var clr = it.color === "green" ? "green" : it.color === "red" ? "red" : "amber";
+        chHtml += '<label class="checklist-item"><input type="checkbox" data-vk-id="' + (it.id || ci) + '"><div><div class="step-title"><strong>' + (it.title || it.label || "") + '</strong> <span class="pill ' + clr + '">' + (it.badge || it.phase || clr.toUpperCase()) + '</span></div><div class="small">' + (it.detail || it.desc || it.note || "") + '</div></div></label>';
+      }
+      vkChkMount.innerHTML = chHtml;
+    }
+  } catch (e) {}
+
+  try {
+    var vkComments = [
+    {
+      id: 'cm1',
+      title: 'PHASE 1: INPUT & NOTE STAGING',
+      pill: 'Green',
+      color: 'green',
+      text: '=== PHASE 1: INPUT & NOTE STAGING ===\n1. Share Sheet Input -> If empty, Ask for Text\n2. Find Notes (Name contains "Ai Council", Limit = 1)\n3. Choose from List (Select Multiple = ON)\n4. Run selected inline bots -> Stage in ONE Text box\n5. Append staged summary to Notes magic variable'
+    },
+    {
+      id: 'cm2',
+      title: 'PHASE 2: MUSE EMAIL FALLBACK',
+      pill: 'Amber',
+      color: 'amber',
+      text: '=== PHASE 2: MUSE EMAIL FALLBACK ===\n- Action: Send Email\n- Show Compose Sheet: OFF (silent send)\n- From: your verified Muse mailbox\n- Subject: AI Council\n- Body: Prompt variable\n- Direct thread backup (Open URLs): hatch://thread/b20ce8a7-6e24-4c04-a992-930fbe04a6be'
+    },
+    {
+      id: 'cm3',
+      title: 'PHASE 3: TIME-GATED CLAUDE SKIP',
+      pill: 'Red',
+      color: 'red',
+      text: '=== PHASE 3: TIME-GATED CLAUDE SKIP ===\n- Format Date (Current Date, Custom: HHmm) -> Number\n- If HHmm >= 1440 (2:40 PM PT or later):\n    Run Ask Claude\n- Otherwise:\n    Skip silently so rate limit never blocks Steps 1-10\n- Note: ClickUp stays PAUSED (Free Forever AI limit hit)'
+    },
+    {
+      id: 'cm4',
+      title: 'PHASE 4: COUNCIL RELAY',
+      pill: 'Blue',
+      color: 'blue',
+      text: '=== PHASE 4: COUNCIL RELAY ===\n1. Copy Prompt to Clipboard\n2. Open Copilot\n3. Wait to Return (directly below Open Copilot)\n4. Paste reply into Muse / Copilot manually if needed\n5. Copy reply -> Run helper: Stage Council Reply\n   (Get Clipboard -> Find Notes "Ai Council" Limit 1 -> Append to Note)'
+    }
+  ];
+    var vkCmtMount = document.getElementById("vkCommentsMount");
+    if (vkCmtMount && vkComments && vkComments.length) {
+      var cmHtml = "";
+      for (var cmi = 0; cmi < vkComments.length; cmi++) {
+        var cm = vkComments[cmi];
+        var taId = "vk-cmt-ta-" + cmi;
+        cmHtml += '<div class="step-card"><div class="ff-head"><span>' + (cm.title || ("Comment " + (cmi+1))) + '</span><span class="pill blue">Copy</span></div><textarea id="' + taId + '" class="copy-box" readonly>' + String(cm.text || cm.body || "").replace(/</g, "&lt;") + '</textarea><div class="copy-actions"><button type="button" class="select-btn" data-select="' + taId + '">Select All</button><button type="button" class="copy-btn primary" data-copy="' + taId + '">Copy</button></div></div>';
+      }
+      vkCmtMount.innerHTML = cmHtml;
+    }
+  } catch (e) {}
+
+  try {
+    var vkAcc = [
+    {
+      color: 'green',
+      title: 'Phase 1: Input, Bot Picker & Note Staging (Automated Core)',
+      steps: [
+        'Turn on Show in Share Sheet so Siri X grabs highlighted text automatically.',
+        'Add If Shortcut Input has no value -> Ask for Text.',
+        'Run Find Notes with filter Name contains Ai Council and Limit = 1.',
+        'Create a List of active bots, pass to Choose from List (Select Multiple ON), and run selected inline bot actions.',
+        'Combine labeled outputs inside one Text Staging Box using Select Variable chips, then Append to Note.'
+      ]
+    },
+    {
+      color: 'amber',
+      title: 'Phase 2: Silent Muse Email Fallback & Direct Thread Link',
+      steps: [
+        'Add Send Email with Show Compose Sheet toggled OFF for silent handoff.',
+        'Set From to your verified Muse mailbox and Subject to AI Council.',
+        'Set Body to your Prompt variable.',
+        'For direct thread viewing, use Open URLs with hatch://thread/b20ce8a7-6e24-4c04-a992-930fbe04a6be.'
+      ]
+    },
+    {
+      color: 'red',
+      title: 'Phase 3: Time-Gated Claude Skip (2:40 PM PT) & ClickUp Pause',
+      steps: [
+        'Add Format Date on Current Date using Custom format HHmm.',
+        'Convert to Number and add If HHmm >= 1440 (2:40 PM PT or later).',
+        'Place Ask Claude inside the If branch only. Leave Otherwise empty so it skips silently.',
+        'Keep ClickUp PAUSED and unchecked until its Free Forever AI limit resets.'
+      ]
+    },
+    {
+      color: 'blue',
+      title: 'Phase 4: Council Relay & 3-Block Helper Shortcut',
+      steps: [
+        'Copy your Prompt variable to Clipboard right before opening Copilot.',
+        'Place Wait to Return directly beneath Open Copilot (never at the bottom of the shortcut).',
+        'Build Stage Council Reply helper: Get Clipboard -> Find Notes (Ai Council, Limit 1) -> Append to Note.',
+        'After swiping back from Copilot or Muse, run Stage Council Reply to save replies cleanly.'
+      ]
+    }
+  ];
+    var vkAccMount = document.getElementById("vkAccordionMount");
+    if (vkAccMount && vkAcc && vkAcc.length) {
+      var aHtml = "";
+      for (var ai = 0; ai < vkAcc.length; ai++) {
+        var ac = vkAcc[ai];
+        var bodyTxt = Array.isArray(ac.steps || ac.items) ? (ac.steps || ac.items).map(function(x){ return "<li>" + x + "</li>"; }).join("") : (ac.body || ac.detail || "");
+        aHtml += '<div class="acc-item' + (ai > 0 ? " collapsed" : "") + '"><button type="button" class="acc-head"><span>' + (ac.title || ("Phase " + (ai+1))) + '</span><span class="acc-chev">' + (ai > 0 ? ">" : "v") + '</span></button><div class="acc-body">' + (Array.isArray(ac.steps || ac.items) ? "<ul>" + bodyTxt + "</ul>" : bodyTxt) + '</div></div>';
+      }
+      vkAccMount.innerHTML = aHtml;
+    }
+  } catch (e) {}
+
+  try {
+    var vkFlow = [
+    { num: 'Node 1', color: 'green', title: 'Share Sheet + Ask Fallback', sub: 'Capture prompt', action: 'If Shortcut Input has no value -> Ask for Text', binding: 'Output: Prompt (Text variable)', gotcha: 'Always turn on Show in Share Sheet inside shortcut details so highlighted text passes in automatically.' },
+    { num: 'Node 2', color: 'green', title: 'Find Notes (Ai Council)', sub: 'Limit = 1', action: 'Find Notes where Name contains "Ai Council", Limit = 1', binding: 'Output: Notes (Magic Variable)', gotcha: 'Fixes the Apple Notes dropdown picker freeze/drop snag inside Append to Note.' },
+    { num: 'Node 3', color: 'amber', title: 'Muse Email Fallback', sub: 'Silent send', action: 'Send Email (Show Compose Sheet: OFF)', binding: 'From: your verified Muse mailbox | Subject: AI Council | Body: Prompt', gotcha: 'Toggle Show Compose Sheet OFF so it sends silently without interrupting the relay flow.' },
+    { num: 'Node 4', color: 'blue', title: 'Choose from List', sub: 'Multi-Select ON', action: 'List -> Choose from List (Select Multiple: ON)', binding: 'Output: Chosen Item (List)', gotcha: 'Use "If Chosen Item contains [Bot]" rather than exact equals so multiple bots run in one pass.' },
+    { num: 'Node 5', color: 'green', title: 'Text Staging Box', sub: 'Inline replies', action: 'Text block with labeled Select Variable chips', binding: 'Output: StagedSummary (Text)', gotcha: 'Never leave Ask Each Time attached inside the Text block or the run will pause unexpectedly.' },
+    { num: 'Node 6', color: 'red', title: 'Claude Time Gate', sub: 'HHmm >= 1440', action: 'Format Date (HHmm) -> Number -> If >= 1440', binding: 'Runs Ask Claude only at or after 2:40 PM PT', gotcha: 'Leave the Otherwise branch empty so rate limits never block Steps 1 to 10.' },
+    { num: 'Node 7', color: 'amber', title: 'Wait to Return', sub: 'Copilot / Muse pause', action: 'Copy to Clipboard -> Open Copilot -> Wait to Return', binding: 'Uses system Clipboard for relay prompt', gotcha: 'Must sit directly below Open Copilot, NOT at the bottom of the shortcut after Claude.' },
+    { num: 'Node 8', color: 'blue', title: 'Append to Ai Council', sub: 'Save + Helper', action: 'Append to Note (Input: StagedSummary, Note: Notes)', binding: 'Note bound to Node 2 Magic Variable', gotcha: 'Use Stage Council Reply helper (Get Clipboard -> Find Notes -> Append) for manual replies.' }
+  ];
+    var vkFlwMount = document.getElementById("vkFlowMount");
+    if (vkFlwMount && vkFlow && vkFlow.length) {
+      var fHtml = '<div class="ff-grid">';
+      for (var fi = 0; fi < vkFlow.length; fi++) {
+        var fn = vkFlow[fi];
+        var fc = fn.color === "green" ? "green" : fn.color === "amber" ? "amber" : fn.color === "red" ? "purple" : "";
+        fHtml += '<div class="ff-box ' + fc + '"><div class="ff-head"><span>' + (fn.title || fn.name || ("Node " + (fi+1))) + '</span><span class="pill blue">' + (fn.tag || fn.badge || fn.phase || "Step") + '</span></div><div class="small"><strong>Action:</strong> ' + (fn.action || fn.desc || "") + '</div>' + (fn.detail ? '<div class="small" style="margin-top:4px;">' + fn.detail + '</div>' : '') + '</div>';
+      }
+      fHtml += '</div>';
+      vkFlwMount.innerHTML = fHtml;
+    }
+  } catch (e) {}
+
+})();
+</script>
+</body>
+</html>
+<!-- EOF_MARKER -->
