@@ -622,9 +622,104 @@
   .merged-source .gotcha-item { background: rgba(245,176,65,0.08); border: 1px solid rgba(245,176,65,0.3); border-radius: var(--radius-sm); padding: 10px 12px; margin-bottom: 8px; }
   .merged-source .callout { background: rgba(77,163,255,0.08); border-left: 3px solid var(--accent); padding: 10px 12px; border-radius: 6px; margin: 10px 0; }
 </style>
+<!-- SAFARI_ORIENTATION_FIX -->
+<style id="safari-orientation-fix">
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    -webkit-text-size-adjust: 100%;
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+  body {
+    padding-top: max(12px, env(safe-area-inset-top));
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+    padding-bottom: max(108px, calc(env(safe-area-inset-bottom) + 88px));
+  }
+  label.step-row, .step-row {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+    width: 100%;
+  }
+  .step-content {
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+    overflow-wrap: break-word;
+  }
+  .step-content .step-num {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .step-content .step-text,
+  .step-content .step-note {
+    margin: 4px 0 0 0;
+  }
+  .step-item input[type="checkbox"],
+  label.step-row input[type="checkbox"],
+  .checklist-item input[type="checkbox"] {
+    flex: 0 0 auto !important;
+    margin: 2px 0 0 0 !important;
+    width: 20px;
+    height: 20px;
+  }
+  .step-inline-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    flex-shrink: 0;
+    align-items: center;
+  }
+  .btn, button.btn, .copy-btn, .select-btn, [data-copy], [data-select] {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    min-height: 36px;
+  }
+  nav.master-tabs, .tabs, .tab-bar, [role="tablist"] {
+    display: flex;
+    flex-wrap: wrap !important;
+    overflow-x: visible !important;
+    gap: 6px;
+  }
+  .master-tab-btn {
+    min-height: 36px;
+    white-space: nowrap;
+  }
+  @media (max-width: 640px) {
+    .step-item {
+      flex-wrap: wrap !important;
+      align-items: flex-start !important;
+    }
+    .step-inline-actions {
+      width: 100% !important;
+      margin-top: 8px !important;
+      padding-left: 30px !important;
+    }
+    .copy-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .copy-actions .btn {
+      flex: 0 0 auto;
+    }
+  }
+  @media (orientation: landscape) {
+    body {
+      padding-left: max(20px, env(safe-area-inset-left));
+      padding-right: max(20px, env(safe-area-inset-right));
+      padding-bottom: max(96px, calc(env(safe-area-inset-bottom) + 72px));
+    }
+  }
+</style>
+<!-- /SAFARI_ORIENTATION_FIX -->
 </head>
 <body>
-<!-- NOTION_HUB_NAV_BAR --><nav aria-label="Notion Hub Navigation" style="position:relative;z-index:9998;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:8px 12px;margin:8px auto 10px auto;max-width:1080px;border-radius:12px;background:#121722;border:1px solid #2a344c;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif;"><a href="https://app.notion.com/p/Siri-X-Setup-Checklist-Live-Two-Way-442514f00e78817f8870c19c40b872b1" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:#1c2436;border:1px solid #35507d;color:#cfe6ff;text-decoration:none;font-weight:600;font-size:12.5px;line-height:1.2;white-space:nowrap;">📋 Siri X Checklist (Notion)</a><a href="https://app.notion.com/p/Drive-HTML-Siri-X-Original-Plan-Hub-442514f00e7881c5b136d82e471dc7c1" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:#1c2436;border:1px solid #35507d;color:#cfe6ff;text-decoration:none;font-weight:600;font-size:12.5px;line-height:1.2;white-space:nowrap;">🗂 Drive HTML Hub (Notion)</a><a href="https://grabeials.github.io/siri-x-hub/" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:#1c2436;border:1px solid #35507d;color:#cfe6ff;text-decoration:none;font-weight:600;font-size:12.5px;line-height:1.2;white-space:nowrap;">🌐 GitHub Pages Live</a></nav><!-- /NOTION_HUB_NAV_BAR -->
+<!-- NOTION_HUB_NAV_BAR --><nav aria-label="Notion Hub Navigation" style="position:relative;z-index:9998;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:8px 12px;margin:8px auto 10px auto;max-width:1080px;border-radius:12px;background:#121722;border:1px solid #2a344c;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif;"><a href="https://app.notion.com/p/Siri-X-Setup-Checklist-Live-Two-Way-442514f00e78817f8870c19c40b872b1" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:#1c2436;border:1px solid #35507d;color:#cfe6ff;text-decoration:none;font-weight:600;font-size:12.5px;line-height:1.2;white-space:nowrap;flex-shrink:0;">📋 Siri X Checklist (Notion)</a><a href="https://app.notion.com/p/Drive-HTML-Siri-X-Original-Plan-Hub-442514f00e7881c5b136d82e471dc7c1" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:#1c2436;border:1px solid #35507d;color:#cfe6ff;text-decoration:none;font-weight:600;font-size:12.5px;line-height:1.2;white-space:nowrap;flex-shrink:0;">🗂 Drive HTML Hub (Notion)</a><a href="https://grabeials.github.io/siri-x-hub/" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:#1c2436;border:1px solid #35507d;color:#cfe6ff;text-decoration:none;font-weight:600;font-size:12.5px;line-height:1.2;white-space:nowrap;flex-shrink:0;">🌐 GitHub Pages Live</a></nav><!-- /NOTION_HUB_NAV_BAR -->
 
 <div class="ip17-island-pill" aria-hidden="true">Siri X Hub</div>
 <div class="hub-wrap">
