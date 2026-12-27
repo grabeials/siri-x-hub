@@ -6595,6 +6595,359 @@
     }
 
   </style>
+
+  <style id="rb-plain-english-tags-css">
+    .rb-orig-tag {
+      display: inline-flex;
+      align-items: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.15;
+      padding: 1px 5px;
+      margin-left: 5px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(15, 23, 42, 0.72);
+      color: rgba(186, 200, 219, 0.82);
+      text-transform: uppercase;
+      vertical-align: middle;
+      white-space: nowrap;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: none;
+    }
+    .tab-btn .rb-orig-tag,
+    .sh-tab-btn .rb-orig-tag,
+    .sh-chip-btn .rb-orig-tag,
+    .rb-rcp-mode-btn .rb-orig-tag,
+    .hero-gear-pill .rb-orig-tag,
+    .hero-frame-pill .rb-orig-tag,
+    .hero-details-pill .rb-orig-tag {
+      font-size: 8px;
+      padding: 1px 4px;
+      margin-left: 4px;
+      opacity: 0.85;
+    }
+    .rb-primary-tabs .tab-btn,
+    .sh-title,
+    h2, h3 {
+      flex-wrap: wrap;
+    }
+    .rb-primary-tabs .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      max-width: 100%;
+    }
+    #btn-open-settings-hub .sh-pill-lbl {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      flex-wrap: nowrap;
+    }
+    @media (max-width: 400px) {
+      .rb-orig-tag {
+        font-size: 8px;
+        padding: 1px 4px;
+        margin-left: 4px;
+      }
+      .sh-chip-btn .rb-orig-tag,
+      .rb-rcp-mode-btn .rb-orig-tag {
+        font-size: 7.5px;
+        padding: 1px 3px;
+      }
+    }
+  </style>
+
+  <style id="rb-hub-drawers-css">
+    .rb-drawer-hub-card {
+      margin: 10px 0 12px;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(15, 23, 42, 0.56);
+    }
+    .rb-drawer-hub-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f1f5f9;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .rb-drawer-hub-sub {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-bottom: 10px;
+    }
+    .rb-drawer-hub-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .rb-drawer-hub-btn {
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(30, 41, 59, 0.8);
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      cursor: pointer;
+    }
+    .rb-drawer-hub-btn[aria-pressed="true"] {
+      border-color: rgba(56, 189, 248, 0.72);
+      background: rgba(14, 116, 144, 0.35);
+      color: #f0f9ff;
+    }
+  </style>
+
+  <style id="rb-devtools-v0237-css">
+    .rb-dt-group {
+      margin-top: 8px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(9, 15, 29, 0.78);
+      overflow: hidden;
+    }
+    .rb-dt-group > summary {
+      list-style: none;
+      min-height: 44px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #f1f5f9;
+      cursor: pointer;
+      user-select: none;
+      background: rgba(15, 23, 42, 0.75);
+    }
+    .rb-dt-group > summary::-webkit-details-marker { display: none; }
+    .rb-dt-sum-left {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      min-width: 0;
+    }
+    .rb-dt-body {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .rb-dt-subcard {
+      padding: 9px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-width: 0;
+    }
+    .rb-dt-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .rb-dt-note {
+      font-size: 10.5px;
+      color: #94a3b8;
+      line-height: 1.35;
+    }
+    .rb-dt-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .rb-dt-grid2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .rb-dt-grid3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .rb-dt-btn {
+      min-height: 44px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(30, 41, 59, 0.88);
+      color: #e2e8f0;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 3px;
+      text-align: center;
+      max-width: 100%;
+    }
+    .rb-dt-btn.is-active {
+      border-color: rgba(56, 189, 248, 0.8);
+      background: rgba(14, 116, 144, 0.42);
+      color: #f0f9ff;
+    }
+    .rb-dt-btn.is-danger {
+      border-color: rgba(244, 63, 94, 0.42);
+      background: rgba(136, 19, 55, 0.28);
+      color: #ffe4e6;
+    }
+    .rb-dt-input, .rb-dt-select, .rb-dt-textarea {
+      width: 100%;
+      box-sizing: border-box;
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(2, 6, 23, 0.9);
+      color: #f1f5f9;
+      font-size: 12px;
+      font-family: inherit;
+    }
+    .rb-dt-textarea {
+      min-height: 92px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10.5px;
+      line-height: 1.35;
+      resize: vertical;
+    }
+    .rb-dt-color-row {
+      display: grid;
+      grid-template-columns: 1fr 48px;
+      gap: 8px;
+      align-items: center;
+      font-size: 11px;
+      color: #cbd5e1;
+    }
+    .rb-dt-color-row input[type="color"] {
+      width: 48px;
+      height: 44px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 8px;
+      background: transparent;
+      padding: 2px;
+      cursor: pointer;
+    }
+    .rb-dt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 220px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .rb-dt-item {
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      background: rgba(2, 6, 23, 0.72);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 11px;
+      color: #e2e8f0;
+      min-width: 0;
+    }
+    .rb-dt-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      min-width: 0;
+    }
+    .rb-dt-item-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+      min-width: 0;
+      font-weight: 600;
+    }
+    .rb-dt-drag-handle {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 8px;
+      border: 1px dashed rgba(56, 189, 248, 0.45);
+      background: rgba(14, 116, 144, 0.18);
+      color: #bae6fd;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      touch-action: none;
+      cursor: grab;
+      flex-shrink: 0;
+    }
+    .rb-dt-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .rb-dt-stat {
+      padding: 7px 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      background: rgba(2, 6, 23, 0.75);
+      font-size: 10.5px;
+      color: #94a3b8;
+    }
+    .rb-dt-stat strong {
+      display: block;
+      font-size: 13px;
+      color: #f8fafc;
+      margin-top: 2px;
+    }
+    body.rb-dt-debug-outlines * {
+      outline: 1px solid rgba(56, 189, 248, 0.28) !important;
+    }
+    body.rb-dt-debug-outlines [data-dt-small-tap="1"] {
+      outline: 2px solid rgba(251, 191, 36, 0.95) !important;
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.25) !important;
+    }
+    body.rb-dt-width-375 {
+      max-width: 375px !important;
+      margin: 0 auto !important;
+      border-left: 1px dashed rgba(56, 189, 248, 0.45);
+      border-right: 1px dashed rgba(56, 189, 248, 0.45);
+    }
+    body.rb-dt-width-390 {
+      max-width: 390px !important;
+      margin: 0 auto !important;
+      border-left: 1px dashed rgba(56, 189, 248, 0.45);
+      border-right: 1px dashed rgba(56, 189, 248, 0.45);
+    }
+  </style>
 </head>
 <body class="gate-locked split-preview-on">
   <canvas id="synapse-bg" aria-hidden="true"></canvas>
@@ -6693,7 +7046,7 @@
           </span>
         </span>
         <span class="gear-btn-meta">
-          <span>Settings</span>
+          <span><span class="sh-pill-lbl">Settings <span class="rb-orig-tag">MDS-10</span></span></span>
           <span class="gear-btn-sub">3D Hub &amp; Controls</span>
         </span>
       </button>
@@ -6759,23 +7112,36 @@
     <div class="sh-dialog" id="settings-hub-dialog">
       <div class="sh-head">
         <div class="sh-title-wrap">
-          <h3 class="sh-title" id="settings-hub-title">ReeseBrain Settings Hub</h3>
+          <h3 class="sh-title" id="settings-hub-title">Settings <span class="rb-orig-tag">MDS-10</span></h3>
           <div class="sh-dna-strip" id="sh-physics-dna">Physics DNA: MDS-10 (Magneto-Detent Spring) | w=0.00</div>
         </div>
         <button type="button" class="hc-close-btn" id="sh-btn-close">Done</button>
       </div>
       <div class="sh-tabs" role="tablist" aria-label="Settings hub sections">
-        <button type="button" class="sh-tab-btn" role="tab" id="shtab-controls" data-sh-tab="controls" aria-selected="true">Controls</button>
-        <button type="button" class="sh-tab-btn" role="tab" id="shtab-effects" data-sh-tab="effects" aria-selected="false">Effects &amp; Colors</button>
-        <button type="button" class="sh-tab-btn" role="tab" id="shtab-info" data-sh-tab="info" aria-selected="false">Info &amp; Shared UI</button>
-        <button type="button" class="sh-tab-btn" role="tab" id="shtab-safari" data-sh-tab="safari" aria-selected="false">Safari Info</button>
+        <button type="button" class="sh-tab-btn" role="tab" id="shtab-controls" data-sh-tab="controls" aria-selected="true">Controls <span class="rb-orig-tag">CTL</span></button>
+        <button type="button" class="sh-tab-btn" role="tab" id="shtab-effects" data-sh-tab="effects" aria-selected="false">Look &amp; Color <span class="rb-orig-tag">FX</span></button>
+        <button type="button" class="sh-tab-btn" role="tab" id="shtab-info" data-sh-tab="info" aria-selected="false">About App <span class="rb-orig-tag">SHARED UI</span></button>
+        <button type="button" class="sh-tab-btn" role="tab" id="shtab-safari" data-sh-tab="safari" aria-selected="false">Device Info <span class="rb-orig-tag">SAFARI</span></button>
       </div>
       <div class="sh-body">
         <div class="sh-pane active" id="shpane-controls" role="tabpanel" aria-labelledby="shtab-controls">
+                    <div class="rb-drawer-hub-card" id="rb-hub-drawers-card">
+            <div class="rb-drawer-hub-title">Cards &amp; Drawers <span class="rb-orig-tag">DRAWERS</span></div>
+            <div class="rb-drawer-hub-sub">Moved here to keep the main screen clean and avoid duplicate buttons.</div>
+            <div class="rb-drawer-hub-row">
+              <button class="rb-drawer-hub-btn" id="btn-expand-all" type="button">Open All <span class="rb-orig-tag">EXPAND</span></button>
+              <button class="rb-drawer-hub-btn" id="btn-collapse-all" type="button">Close All <span class="rb-orig-tag">COLLAPSE</span></button>
+            </div>
+            <div class="rb-drawer-hub-sub" style="margin-bottom:6px;">Default on load</div>
+            <div class="rb-drawer-hub-row" style="margin-bottom:0;" role="group" aria-label="Default drawer state on load">
+              <button class="rb-drawer-hub-btn" id="rb-dd-closed" data-dd-state="closed" type="button" aria-pressed="true">Start Closed <span class="rb-orig-tag">DEFAULT</span></button>
+              <button class="rb-drawer-hub-btn" id="rb-dd-open" data-dd-state="open" type="button" aria-pressed="false">Start Open <span class="rb-orig-tag">ALL</span></button>
+            </div>
+          </div>
           <div class="rb-pz-card" id="rb-personalize-card">
             <div class="rb-pz-hdr">
               <div>
-                <div class="rb-pz-title">Personalize Vault</div>
+                <div class="rb-pz-title"Personalize <span class="rb-orig-tag">LOCAL</span></div>
                 <div class="rb-pz-sub">Saved locally on this device, reversible anytime</div>
               </div>
             </div>
@@ -6895,17 +7261,15 @@
             <div class="sh-chip-grid">
               <button type="button" class="sh-chip-btn" data-sh-jump="info">Info</button>
               <button type="button" class="sh-chip-btn" data-sh-jump="guides">Guides (3)</button>
-              <button type="button" class="sh-chip-btn" data-sh-jump="splitmap">Split Map</button>
-              <button type="button" class="sh-chip-btn" data-sh-jump="settings">Settings Tab</button>
-              <button type="button" class="sh-chip-btn" data-sh-jump="ideas">CORE:FRONTBRAIN</button>
+              <button type="button" class="sh-chip-btn" data-sh-jump="splitmap">Map <span class="rb-orig-tag">SPLIT MAP</span></button>
+              <button type="button" class="sh-chip-btn" data-sh-jump="settings">Settings <span class="rb-orig-tag">TAB</span></button>
+              <button type="button" class="sh-chip-btn" data-sh-jump="ideas">Ideas <span class="rb-orig-tag">FRONTBRAIN</span></button>
               <button type="button" class="sh-chip-btn" data-sh-jump="updates">Update Log</button>
             </div>
           </div>
           <div class="sh-section">
             <div class="sh-sec-lbl">Action Shortcuts</div>
             <div class="sh-chip-grid">
-              <button type="button" class="sh-chip-btn" data-sh-act="collapseAll">Collapse All</button>
-              <button type="button" class="sh-chip-btn" data-sh-act="expandAll">Expand All</button>
               <button type="button" class="sh-chip-btn" data-sh-act="toggleHeader">Toggle Header</button>
               <button type="button" class="sh-chip-btn" data-sh-act="toggleSplit">Toggle Split Map</button>
               <button type="button" class="sh-chip-btn" data-sh-act="copyReceipt">Copy Receipt</button>
@@ -6916,20 +7280,12 @@
             <div class="sh-sec-lbl">Hero &amp; View Controls (Moved Here to Declutter Hero)</div>
       <div class="hero-compact-actions" id="hero-compact-actions" aria-label="Header details and drawer controls">
         <div class="hero-frame-pill-row" id="hero-frame-pill-row">
-          <button type="button" id="btn-frame-pill" class="hero-frame-pill" role="button" aria-label="Customize hero bar layout and Split Map settings" aria-haspopup="dialog" data-live-ignore="true">
-            <span>FRAME</span><span class="hfp-chev" aria-hidden="true">v</span>
-          </button>
+          <button type="button" id="btn-frame-pill" class="hero-frame-pill" role="button" aria-label="Customize hero bar layout and Split Map settings" aria-haspopup="dialog" data-live-ignore="true">Layout <span class="rb-orig-tag">FRAME</span> v</button>
         </div>
-        <button type="button" id="btn-toggle-header-details" class="hero-details-pill" aria-expanded="false" aria-controls="header-details-wrap" data-live-ignore="true">
-          <span class="hero-details-chev" aria-hidden="true">&gt;</span>
-          <span class="hero-details-lbl">Header Details</span>
-        </button>
-        <button type="button" id="btn-toggle-all-drawers" class="quick-live-btn rb-master-drawer-btn" aria-pressed="false" data-live-ignore="true">Expand All Drawers</button>
-        <button type="button" id="btn-toggle-split-preview" class="split-preview-toggle" aria-pressed="true" data-live-ignore="true">
-          <span class="sp-dot" aria-hidden="true"></span>
-          <span class="sp-lbl">Split Map: ON</span>
-        </button>
-        <button type="button" id="btn-jump-split-map-tab" class="split-map-jump-btn" data-live-ignore="true">Open Split Map</button>
+        <button type="button" id="btn-toggle-header-details" class="hero-details-pill" aria-expanded="false" aria-controls="header-details-wrap" data-live-ignore="true">&gt; More Details <span class="rb-orig-tag">HDR</span></button>
+        <button type="button" id="btn-toggle-all-drawers" class="quick-live-btn rb-master-drawer-btn" aria-pressed="false" data-live-ignore="true">Open All Cards <span class="rb-orig-tag">DRAWERS</span></button>
+        <button type="button" id="btn-toggle-split-preview" class="split-preview-toggle" aria-pressed="true" data-live-ignore="true">Preview Map: ON <span class="rb-orig-tag">SPLIT MAP</span></button>
+        <button type="button" id="btn-jump-split-map-tab" class="split-map-jump-btn" data-live-ignore="true">View Map <span class="rb-orig-tag">SPLIT MAP</span></button>
       </div>
       <p class="sm-inline-hint" id="sh-split-hint"><strong>What Split Map does:</strong> Highlights shared UI template (<strong>FRAME</strong>) vs your saved items (<strong>DATA</strong>) with neon borders. Tap <strong>Open Split Map</strong> to jump straight to the color studio.</p>
 
@@ -7017,9 +7373,9 @@
         <div class="rb-rcp-head">
           <span class="rb-rcp-title">Change Receipt</span>
           <div class="rb-rcp-seg" role="group" aria-label="Change receipt format mode">
-            <button type="button" class="rb-rcp-mode-btn" data-rcp-mode="vars">Vars</button>
-            <button type="button" class="rb-rcp-mode-btn" data-rcp-mode="card">Card</button>
-            <button type="button" class="rb-rcp-mode-btn" data-rcp-mode="both">Both</button>
+            <button type="button" class="rb-rcp-mode-btn" data-rcp-mode="vars">Codes <span class="rb-orig-tag">VARS</span></button>
+            <button type="button" class="rb-rcp-mode-btn" data-rcp-mode="card">Preview <span class="rb-orig-tag">CARD</span></button>
+            <button type="button" class="rb-rcp-mode-btn" data-rcp-mode="both">Both <span class="rb-orig-tag">VARS+CARD</span></button>
           </div>
         </div>
         <div class="rb-rcp-card" data-rcp-card-box hidden>
@@ -7116,7 +7472,7 @@
       </div>
       <div class="hc-jump-row">
         <button type="button" class="hc-jump-btn" data-hc-jump="settings">Settings</button>
-        <button type="button" class="hc-jump-btn" data-hc-jump="splitmap">Split Map</button>
+        <button type="button" class="hc-jump-btn" data-hc-jump="splitmap">Map <span class="rb-orig-tag">SPLIT MAP</span></button>
         <button type="button" class="hc-jump-btn" data-hc-jump="info">Info Tab</button>
       </div>
       <button type="button" class="hc-reset-btn" data-hc-reset="true">Reset Layout &amp; Controls</button>
@@ -7125,18 +7481,18 @@
 
 
     <div class="rb-primary-tabs" id="rb-primary-tabs" role="tablist" aria-label="Primary Brain and Memory tabs">
-      <button class="tab-btn" role="tab" id="tab-core" aria-selected="true" aria-controls="panel-core" data-tab="core">Core / Active Brain</button>
-      <button class="tab-btn" role="tab" id="tab-archive" aria-selected="false" aria-controls="panel-archive" data-tab="archive">Deep Memory Archive</button>
+      <button class="tab-btn" role="tab" id="tab-core" aria-selected="true" aria-controls="panel-core" data-tab="core">Active Brain <span class="rb-orig-tag">CORE</span></button>
+      <button class="tab-btn" role="tab" id="tab-archive" aria-selected="false" aria-controls="panel-archive" data-tab="archive">Saved Memories <span class="rb-orig-tag">ARCHIVE</span></button>
     </div>
     <nav class="tabs tabs--collapsed" id="main-nav-tabs" role="tablist" aria-label="More vault sections">
-      <button class="tab-btn" role="tab" id="tab-guide" aria-selected="false" aria-controls="panel-guide" data-tab="guide">How to Pull &amp; Restore</button>
-      <button class="tab-btn tab-btn-frontbrain" role="tab" id="tab-ideas" aria-selected="false" aria-controls="panel-ideas" data-tab="ideas">CORE:FRONTBRAIN</button>
-      <button class="tab-btn" role="tab" id="tab-important" aria-selected="false" aria-controls="panel-important" data-tab="important">Most Important</button>
-      <button class="tab-btn" role="tab" id="tab-dx" aria-selected="false" aria-controls="panel-dx" data-tab="dx">DX Core (101-103)</button>
-      <button class="tab-btn" role="tab" id="tab-info" aria-selected="false" aria-controls="panel-info" data-tab="info">Info</button>
-      <button class="tab-btn" role="tab" id="tab-updates" aria-selected="false" aria-controls="panel-updates" data-tab="updates">Update Log</button>
-      <button class="tab-btn" role="tab" id="tab-changelog" aria-selected="false" aria-controls="panel-changelog" data-tab="changelog">Change Log</button>
-      <button class="tab-btn" role="tab" id="tab-guides" aria-selected="false" aria-controls="panel-guides" data-tab="guides">Guides (3)</button>
+      <button class="tab-btn" role="tab" id="tab-guide" aria-selected="false" aria-controls="panel-guide" data-tab="guide">Restore Guide <span class="rb-orig-tag">GUIDE</span></button>
+      <button class="tab-btn tab-btn-frontbrain" role="tab" id="tab-ideas" aria-selected="false" aria-controls="panel-ideas" data-tab="ideas">Ideas &amp; Plans <span class="rb-orig-tag">CORE:FRONTBRAIN</span></button>
+      <button class="tab-btn" role="tab" id="tab-important" aria-selected="false" aria-controls="panel-important" data-tab="important">Key Summary <span class="rb-orig-tag">IMPORTANT</span></button>
+      <button class="tab-btn" role="tab" id="tab-dx" aria-selected="false" aria-controls="panel-dx" data-tab="dx">Top 3 Fixes <span class="rb-orig-tag">DX 101-103</span></button>
+      <button class="tab-btn" role="tab" id="tab-info" aria-selected="false" aria-controls="panel-info" data-tab="info">Quick Info <span class="rb-orig-tag">INFO</span></button>
+      <button class="tab-btn" role="tab" id="tab-updates" aria-selected="false" aria-controls="panel-updates" data-tab="updates">Updates <span class="rb-orig-tag">UPDATE LOG</span></button>
+      <button class="tab-btn" role="tab" id="tab-changelog" aria-selected="false" aria-controls="panel-changelog" data-tab="changelog">History <span class="rb-orig-tag">CHANGELOG</span></button>
+      <button class="tab-btn" role="tab" id="tab-guides" aria-selected="false" aria-controls="panel-guides" data-tab="guides">Guides (3) <span class="rb-orig-tag">GUIDES</span></button>
       <button class="tab-btn" role="tab" id="tab-settings" aria-selected="false" aria-controls="panel-settings" data-tab="settings" hidden aria-hidden="true">Settings</button>
       <button class="tab-btn tab-collapse-btn" type="button" id="btn-toggle-nav-tabs" aria-expanded="false" aria-controls="main-nav-tabs" data-live-ignore="true"><span class="tab-collapse-chev" aria-hidden="true">^</span><span class="tab-collapse-lbl">More Tabs</span></button>
     </nav>
@@ -7173,10 +7529,7 @@
           </div>
           <div class="result-meta">
             <span id="archive-count">All 15 verbatim memories grouped by category</span>
-            <div class="btn-row">
-              <button class="btn btn-subtle" id="btn-expand-all" type="button">Expand All</button>
-              <button class="btn btn-subtle" id="btn-collapse-all" type="button">Collapse All</button>
-            </div>
+            <span class="rb-orig-tag" title="Moved into Settings Hub">DRAWERS IN SETTINGS</span>
           </div>
         </div>
         <div id="archive-groups"></div>
@@ -7562,7 +7915,7 @@
         </g>
       </svg>
             <div class="rbsec-head-copy">
-              <h2 style="margin:0 0 4px 0;">Top-3 DX Core Features (Group 11: Items 101-103)</h2>
+              <h2 style="margin:0 0 4px 0;">Top 3 Fixes <span class="rb-orig-tag">DX CORE 101-103</span></h2>
               <div class="dx-sub" style="margin:0;">Preserved crimson neural mark (scoped secondary instance; main splash stays v0.2.2)</div>
             </div>
           </div>
@@ -7809,7 +8162,7 @@
 
       <section id="panel-info" class="tab-panel" role="tabpanel" aria-labelledby="tab-info">
         <div class="guide-card">
-          <h2>Quick-Reference Info Card</h2>
+          <h2>Quick Info <span class="rb-orig-tag">REF</span></h2>
           <div style="margin: 10px 0 14px 0;">
             <div class="rb-five-ways" id="rb-five-ways-info" aria-label="5 Ways to Change Layout and Split Map">
             <div class="rb-fw-head">
@@ -7880,7 +8233,7 @@
         </div>
 
         <div class="guide-card" id="info-safari-profile">
-          <h2>What Safari Shows &amp; Knows About You</h2>
+          <h2>What Your Browser Sees <span class="rb-orig-tag">SAFARI</span></h2>
           <p class="sm-p">
             Live, read-only snapshot collected strictly inside your browser (offline, zero network requests, nothing leaves your device). Safari intentionally hides private identifiers such as your real name, Apple ID, phone number, or exact IP address.
           </p>
@@ -8034,10 +8387,28 @@
 
       <section id="panel-updates" class="tab-panel" role="tabpanel" aria-labelledby="tab-updates">
         <div class="guide-card">
-          <h2>Brain Update Log</h2>
+          <h2>Update Log <span class="rb-orig-tag">HISTORY</span></h2>
           <p class="subtitle" style="margin-bottom: 12px;">
             Verified state updates across Agent Reeses memories, Google Drive ReeseBrain folders, private GitHub sync, and Bridge Part 18 parity (Parts 1-17 sealed).
           </p>
+
+          <div class="log-entry">
+              <div class="log-head">
+                <span class="log-title">ReeseBrain.html v0.2.37 - Comprehensive Dev Tools Suite</span>
+                <span class="status-badge status-Live">Live</span>
+              </div>
+              <div class="log-meta">2026-12-27 PT | DEV TOOLS SUITE (4 GROUPS) + QA | APPEND-ONLY PERMANENT HISTORY</div>
+              <p class="log-body">Added a cleanly organized 4-group collapsible <strong>Dev Tools Suite</strong> inside <code>#rb-mm-dev-drawer</code> (<code>44px</code> min tap targets, plain-English labels with compact <code>.rb-orig-tag</code> pills, zero overflow at <code>375x812</code>/<code>390x844</code>): (1) <strong>Layout &amp; Controls</strong> (touch drag-and-drop reorder + Up/Down/Pin, Combine Buttons, Hide/Show + Show Hidden Only filter, Move Between Groups across Nav/Cards/Setup, Custom Shortcut/Clone button), (2) <strong>Visual &amp; Responsive Debug</strong> (Outline + <code>&lt;44px</code> Tap-Target Debugger, 375px/390px/Full Width Simulator, Live CSS Variable Tweaker), (3) <strong>State, Diff &amp; Export</strong> (LocalStorage Inspector with byte sizes/inline edit/delete, full JSON Export/Download/Restore Snapshot, Undo/Redo stack, Live Diff Viewer + enhanced Copy Changes), and (4) <strong>Diagnostics &amp; Resets</strong> (inline error/warning log, DOM/drawers/overflow/viewport readout, and 8 granular reset buttons). Preserved all <code>v0.2.36 (r2)</code> features. Parent <code>v0.2.36 (r2)</code>: 953072 bytes, SHA-256 <code>573936587e6bfee3...</code>.</p>
+            </div>
+
+          <div class="log-entry">
+              <div class="log-head">
+                <span class="log-title">ReeseBrain.html v0.2.37 - Plain-English Labels + Tags &amp; Drawer Controls in Settings Hub</span>
+                <span class="status-badge status-Live">Live</span>
+              </div>
+              <div class="log-meta">2026-12-27 PT | PLAIN ENGLISH + COMPACT TAGS + DRAWERS IN SETTINGS HUB | APPEND-ONLY PERMANENT HISTORY</div>
+              <p class="log-body">Updated visible buttons, tabs, Settings Hub controls, and section headings to everyday plain English with compact inline original-name tag pills (<code>.rb-orig-tag</code>: e.g., <code>CORE</code>, <code>ARCHIVE</code>, <code>MDS-10</code>, <code>FRAME</code>, <code>DATA</code>, <code>SPLIT MAP</code>, <code>DX-001</code>). Moved drawer controls (<code>#btn-expand-all</code>, <code>#btn-collapse-all</code>) out of the Saved Memories toolbar into a dedicated <strong>Cards &amp; Drawers</strong> section inside the Settings Hub, removed duplicate anonymous Expand/Collapse chips, and added a reversible <strong>Default on load</strong> toggle (<code>Start Closed</code> / <code>Start Open</code> via <code>reesebrain_drawer_default_v1</code>). Parent <code>v0.2.36</code>: 948036 bytes, SHA-256 <code>1324fd8f999fd7d4...</code>.</p>
+            </div>
 
           <div class="log-entry">
               <div class="log-head">
@@ -8509,7 +8880,7 @@
       <!-- APPEND-ONLY PERMANENT HISTORY: NEVER delete, truncate, or roll back entries during reverts. -->
       <section id="panel-changelog" class="tab-panel" role="tabpanel" aria-labelledby="tab-changelog">
         <div class="guide-card">
-          <h2>ReeseBrain.html Permanent Append-Only Change Log</h2>
+          <h2>Full Change History <span class="rb-orig-tag">APPEND-ONLY</span></h2>
           <div class="cl-rule-banner">
             <strong>APPEND-ONLY PERMANENT HISTORY:</strong> NEVER delete, truncate, or roll back entries during reverts. Every release, fix, privacy redaction, backup, and revert is preserved chronologically alongside its commit SHA, byte size, and backup link.
           </div>
@@ -8818,11 +9189,11 @@
           <div class="guides-subtabs" role="tablist" aria-label="Guides sub-tabs">
             <button type="button" class="guides-subtab-btn" id="gsubtab-locks" role="tab" aria-selected="true" aria-controls="guides-subpanel-locks" data-gsubtab="locks">Locks Guide (5)</button>
             <button type="button" class="guides-subtab-btn" id="gsubtab-filters" role="tab" aria-selected="false" aria-controls="guides-subpanel-filters" data-gsubtab="filters">Filters, Tags &amp; Sorting Guide</button>
-            <button type="button" class="guides-subtab-btn" id="gsubtab-splitmap" role="tab" aria-selected="false" aria-controls="guides-subpanel-splitmap" data-gsubtab="splitmap">Split Map</button>
+            <button type="button" class="guides-subtab-btn" id="gsubtab-splitmap" role="tab" aria-selected="false" aria-controls="guides-subpanel-splitmap" data-gsubtab="splitmap">Map <span class="rb-orig-tag">SPLIT MAP</span></button>
           </div>
           <div id="guides-subpanel-locks" class="guides-subpanel active" role="tabpanel" aria-labelledby="gsubtab-locks">
             <div class="guide-card" data-no-auto-drawer="true">
-          <h2>Locks &amp; Cross-Agent Governance (5 Animated 3D SVG Locks)</h2>
+          <h2>Safety Locks <span class="rb-orig-tag">5 SVG LOCKS</span></h2>
           <p class="subtitle" style="margin-bottom: 10px;">
             Visual-only governance markers for now (non-blocking: tapping any lock badge shows its rule without preventing edits). They tell Agent Reeses, Agent Sour-Patch, and any future agent exactly what may be updated, appended, reviewed, or never touched.
           </p>
@@ -9098,7 +9469,7 @@
             <div class="guide-card" data-no-auto-drawer="true">
               <div class="sm-stack">
                 <div>
-                  <h2 style="margin:0 0 6px 0;">Split Map Studio (100% View-Only Preview)</h2>
+                  <h2 style="margin:0 0 6px 0;">Layout Preview <span class="rb-orig-tag">SPLIT MAP</span></h2>
                   <p class="sm-p">
                     This tab replaces the cramped legend box that used to sit under the top hero buttons. Right now, <strong>nothing has been moved or split</strong>: turning the preview ON or changing colors only updates the visual glow map on your screen so you can inspect the plan before anything is refactored.
                   </p>
@@ -9212,9 +9583,9 @@
         <div class="rb-rcp-head">
           <span class="rb-rcp-title">Change Receipt</span>
           <div class="rb-rcp-seg" role="group" aria-label="Change receipt format mode">
-            <button type="button" class="rb-rcp-mode-btn" data-rcp-mode="vars">Vars</button>
-            <button type="button" class="rb-rcp-mode-btn" data-rcp-mode="card">Card</button>
-            <button type="button" class="rb-rcp-mode-btn" data-rcp-mode="both">Both</button>
+            <button type="button" class="rb-rcp-mode-btn" data-rcp-mode="vars">Codes <span class="rb-orig-tag">VARS</span></button>
+            <button type="button" class="rb-rcp-mode-btn" data-rcp-mode="card">Preview <span class="rb-orig-tag">CARD</span></button>
+            <button type="button" class="rb-rcp-mode-btn" data-rcp-mode="both">Both <span class="rb-orig-tag">VARS+CARD</span></button>
           </div>
         </div>
         <div class="rb-rcp-card" data-rcp-card-box hidden>
@@ -9256,7 +9627,7 @@
 
       <section id="panel-settings" class="tab-panel" role="tabpanel" aria-labelledby="tab-settings">
         <div class="guide-card">
-          <h2>Settings &amp; Feature Control Panel</h2>
+          <h2>App Controls <span class="rb-orig-tag">MDS-10</span></h2>
           <p class="subtitle" style="margin-bottom: 12px;">
             Every toggle and slider updates live CSS/JS state immediately and saves safely to device localStorage (inside try/catch).
           </p>
@@ -9334,7 +9705,7 @@
           </div>
 
           <div class="setting-group" id="setting-group-fx-dim">
-            <h3>Effects &amp; Glow Intensity (DATA &amp; Shared UI)</h3>
+            <h3>Glow &amp; Colors <span class="rb-orig-tag">DATA</span></h3>
             <p class="setting-desc" style="margin:0 0 8px 0;">Dim or turn off neon glows and gear motion anytime. Saved in <code>reesebrain_effects_v1</code> and synced live with the 3D Gear Settings Hub.</p>
             <div class="fx-preset-row">
               <button type="button" class="sh-chip-btn" data-fx-preset="full">Full Neon (100%)</button>
@@ -9388,7 +9759,7 @@
           </div>
 
           <div class="setting-group">
-            <h3>Audio (Procedural Web Audio)</h3>
+            <h3>Sound Effects <span class="rb-orig-tag">WEB AUDIO</span></h3>
             <div class="setting-row">
               <div class="setting-label">Master Sound<span class="setting-desc">Enable or mute all synthesized sound effects</span></div>
               <button type="button" class="toggle-btn" id="set-audio-master" data-setting="audioEnabled">ON</button>
@@ -14380,7 +14751,7 @@
         </div>
         <div class="rb-fd-actions">
           <button type="button" class="rb-fd-act-btn" id="rb-fd-jump-memories">Open Memories</button>
-          <button type="button" class="rb-fd-act-btn" id="rb-fd-jump-frontbrain">CORE:FRONTBRAIN</button>
+          <button type="button" class="rb-fd-act-btn" id="rb-fd-jump-frontbrain">Ideas <span class="rb-orig-tag">FRONTBRAIN</span></button>
         </div>
       </div>
     </div>
@@ -14643,7 +15014,7 @@
       <div class="rb-mm-head">
         <div class="rb-mm-head-top">
           <div class="rb-mm-head-titles">
-            <h2 class="rb-mm-title" id="rb-mm-title">All Items Map</h2>
+            <h2 class="rb-mm-title" id="rb-mm-title">All Items <span class="rb-orig-tag">MAP</span></h2>
             <p class="rb-mm-sub">Swap, rename, hide, pin, or combine buttons</p>
           </div>
           <button type="button" class="hc-close-btn" id="rb-mm-close">Done</button>
@@ -14670,52 +15041,174 @@
 
       <div id="rb-mm-dev-drawer" class="rb-mm-dev-drawer" hidden>
         <div class="rb-mm-dev-head">
-          <span class="rb-mm-dev-title">Dev Controls</span>
-          <span class="rb-mm-dev-sub">Reversible local overrides</span>
+          <span class="rb-mm-dev-title">Dev Tools Suite <span class="rb-orig-tag">v0.2.37</span></span>
+          <span class="rb-mm-dev-sub">Reversible local tools</span>
         </div>
-        <div class="rb-mm-dev-card">
-          <div class="rb-mm-dev-title">Combine Buttons (pick 2+)</div>
-          <div class="rb-mm-dev-picks" id="rb-mm-combine-picks"></div>
-          <div class="rb-mm-dev-combine-row">
-            <input type="text" id="rb-mm-combine-label" class="rb-mm-text-input" placeholder="Combined button label..." aria-label="Combined button label">
-            <button type="button" class="rb-mm-mini-btn is-save" id="rb-mm-combine-apply" style="min-width:86px;padding:0 10px;">Combine</button>
+
+        <details class="rb-dt-group" id="rb-dt-layout" open>
+          <summary><span class="rb-dt-sum-left">Layout &amp; Controls <span class="rb-orig-tag">LAYOUT</span></span><span class="rb-orig-tag">5</span></summary>
+          <div class="rb-dt-body">
+            <div class="rb-dt-subcard">
+              <div class="rb-dt-label">Touch Drag Reorder <span class="rb-orig-tag">DRAG+ORDER</span></div>
+              <div class="rb-dt-note">Drag handle or use Up, Down, and Pin to reorder items.</div>
+              <div class="rb-dt-list" id="rb-dt-reorder-list"></div>
+            </div>
+
+            <div class="rb-dt-subcard">
+              <div class="rb-dt-label">Combine Buttons <span class="rb-orig-tag">PICK 2+</span></div>
+              <div class="rb-mm-dev-picks" id="rb-mm-combine-picks"></div>
+              <div class="rb-mm-dev-combine-row">
+                <input type="text" id="rb-mm-combine-label" class="rb-mm-text-input" placeholder="Combined button label..." aria-label="Combined button label">
+                <button type="button" class="rb-mm-mini-btn is-save" id="rb-mm-combine-apply" style="min-width:86px;min-height:44px;padding:0 10px;">Combine</button>
+              </div>
+              <div class="rb-mm-combined-list" id="rb-mm-combined-list"></div>
+            </div>
+
+            <div class="rb-dt-subcard">
+              <div class="rb-dt-label">Hide / Show Items <span class="rb-orig-tag">VISIBILITY</span></div>
+              <div class="rb-dt-row">
+                <button type="button" class="rb-dt-btn" id="rb-dt-hide-only" aria-pressed="false">Show Hidden Only <span class="rb-orig-tag">FILTER</span></button>
+              </div>
+              <div class="rb-dt-list" id="rb-dt-hide-list"></div>
+            </div>
+
+            <div class="rb-dt-subcard">
+              <div class="rb-dt-label">Move Between Groups <span class="rb-orig-tag">NAV/CARDS/SETUP</span></div>
+              <select id="rb-dt-move-item" class="rb-dt-select" aria-label="Item to move"></select>
+              <div class="rb-dt-grid3">
+                <button type="button" class="rb-dt-btn" data-dt-move="Nav">To Nav</button>
+                <button type="button" class="rb-dt-btn" data-dt-move="Cards">To Cards</button>
+                <button type="button" class="rb-dt-btn" data-dt-move="Setup">To Setup</button>
+              </div>
+              <div class="rb-dt-list" id="rb-dt-moves-list"></div>
+            </div>
+
+            <div class="rb-dt-subcard">
+              <div class="rb-dt-label">Custom Shortcut / Clone <span class="rb-orig-tag">CLONE</span></div>
+              <input type="text" id="rb-dt-clone-label" class="rb-dt-input" maxlength="36" placeholder="Shortcut label..." aria-label="Shortcut label">
+              <select id="rb-dt-clone-target" class="rb-dt-select" aria-label="Shortcut target">
+                <option value="tab-core">Active Brain (CORE)</option>
+                <option value="tab-archive">Saved Memories (ARCHIVE)</option>
+                <option value="tab-guide">Restore Guide (GUIDE)</option>
+                <option value="tab-ideas">Ideas &amp; Plans (FRONTBRAIN)</option>
+                <option value="tab-important">Key Summary (IMPORTANT)</option>
+                <option value="tab-dx">Top 3 Fixes (DX)</option>
+                <option value="tab-info">Quick Info (INFO)</option>
+                <option value="tab-updates">Updates (LOG)</option>
+                <option value="settings-hub">Settings Hub (MDS-10)</option>
+              </select>
+              <button type="button" class="rb-dt-btn is-active" id="rb-dt-clone-add">Add Shortcut <span class="rb-orig-tag">SAVE</span></button>
+              <div class="rb-dt-list" id="rb-dt-clone-list"></div>
+            </div>
           </div>
-          <div class="rb-mm-combined-list" id="rb-mm-combined-list"></div>
-        </div>
-        <div class="rb-mm-dev-card">
-          <div class="rb-mm-dev-title">Quick Reset Overrides</div>
-          <div class="rb-mm-reset-grid">
-            <button type="button" class="rb-mm-mini-btn is-reset" id="rb-mm-reset-combined">Reset Comb.</button>
-            <button type="button" class="rb-mm-mini-btn is-reset" id="rb-mm-reset-text">Reset Text</button>
-            <button type="button" class="rb-mm-mini-btn is-reset" id="rb-mm-reset-all-dev">Reset All</button>
+        </details>
+
+        <details class="rb-dt-group" id="rb-dt-visual">
+          <summary><span class="rb-dt-sum-left">Visual &amp; Responsive Debug <span class="rb-orig-tag">DEBUG</span></span><span class="rb-orig-tag">3</span></summary>
+          <div class="rb-dt-body">
+            <div class="rb-dt-subcard">
+              <div class="rb-dt-label">Outline &amp; Tap-Target Debugger <span class="rb-orig-tag">44PX</span></div>
+              <button type="button" class="rb-dt-btn" id="rb-dt-outline-toggle" aria-pressed="false">Toggle Outlines <span class="rb-orig-tag">OFF</span></button>
+              <div class="rb-dt-note" id="rb-dt-tap-report">Highlights visible buttons shorter than 44px in amber.</div>
+            </div>
+
+            <div class="rb-dt-subcard">
+              <div class="rb-dt-label">Live Width Simulator <span class="rb-orig-tag">VIEWPORT</span></div>
+              <div class="rb-dt-grid3">
+                <button type="button" class="rb-dt-btn" id="rb-dt-w-375" data-dt-width="375">375px <span class="rb-orig-tag">MINI</span></button>
+                <button type="button" class="rb-dt-btn" id="rb-dt-w-390" data-dt-width="390">390px <span class="rb-orig-tag">17</span></button>
+                <button type="button" class="rb-dt-btn is-active" id="rb-dt-w-full" data-dt-width="full">Full <span class="rb-orig-tag">100%</span></button>
+              </div>
+              <div class="rb-dt-note" id="rb-dt-width-status">Active frame: Full Width</div>
+            </div>
+
+            <div class="rb-dt-subcard">
+              <div class="rb-dt-label">Live CSS Variable Tweaker <span class="rb-orig-tag">CSS VARS</span></div>
+              <div class="rb-dt-color-row"><span>Background <span class="rb-orig-tag">--bg</span></span><input type="color" id="rb-dt-css-bg" value="#000000"></div>
+              <div class="rb-dt-color-row"><span>Surface <span class="rb-orig-tag">--surface</span></span><input type="color" id="rb-dt-css-surface" value="#0b1220"></div>
+              <div class="rb-dt-color-row"><span>Border <span class="rb-orig-tag">--border</span></span><input type="color" id="rb-dt-css-border" value="#334155"></div>
+              <div class="rb-dt-color-row"><span>Accent <span class="rb-orig-tag">--accent</span></span><input type="color" id="rb-dt-css-accent" value="#38bdf8"></div>
+              <label class="rb-dt-label" for="rb-dt-css-radius">Corner Radius <span class="rb-orig-tag" id="rb-dt-css-radius-val">12px</span></label>
+              <input type="range" id="rb-dt-css-radius" min="4" max="24" value="12" style="min-height:44px;width:100%;">
+              <label class="rb-dt-label" for="rb-dt-css-font">Font Scale <span class="rb-orig-tag" id="rb-dt-css-font-val">100%</span></label>
+              <input type="range" id="rb-dt-css-font" min="85" max="125" value="100" style="min-height:44px;width:100%;">
+            </div>
           </div>
-        </div>
+        </details>
+
+        <details class="rb-dt-group" id="rb-dt-state">
+          <summary><span class="rb-dt-sum-left">State, Diff &amp; Export <span class="rb-orig-tag">STATE</span></span><span class="rb-orig-tag">4</span></summary>
+          <div class="rb-dt-body">
+            <div class="rb-dt-subcard">
+              <div class="rb-dt-label">Undo / Redo History <span class="rb-orig-tag">STACK</span></div>
+              <div class="rb-dt-grid2">
+                <button type="button" class="rb-dt-btn" id="rb-dt-undo">Undo <span class="rb-orig-tag">BACK</span></button>
+                <button type="button" class="rb-dt-btn" id="rb-dt-redo">Redo <span class="rb-orig-tag">FWD</span></button>
+              </div>
+              <div class="rb-dt-note" id="rb-dt-hist-status">Undo: 0 | Redo: 0</div>
+            </div>
+
+            <div class="rb-dt-subcard">
+              <div class="rb-dt-label">LocalStorage Inspector <span class="rb-orig-tag" id="rb-dt-ls-total">0 B</span></div>
+              <button type="button" class="rb-dt-btn" id="rb-dt-ls-refresh">Refresh Keys <span class="rb-orig-tag">SCAN</span></button>
+              <div class="rb-dt-list" id="rb-dt-ls-list"></div>
+            </div>
+
+            <div class="rb-dt-subcard">
+              <div class="rb-dt-label">Full JSON Snapshot <span class="rb-orig-tag">EXPORT/IMPORT</span></div>
+              <textarea id="rb-dt-json-box" class="rb-dt-textarea" placeholder="Snapshot JSON appears here..." aria-label="Snapshot JSON"></textarea>
+              <div class="rb-dt-grid3">
+                <button type="button" class="rb-dt-btn" id="rb-dt-json-export">Export</button>
+                <button type="button" class="rb-dt-btn" id="rb-dt-json-download">Download</button>
+                <button type="button" class="rb-dt-btn is-active" id="rb-dt-json-import">Restore</button>
+              </div>
+              <div class="rb-dt-note" id="rb-dt-json-status">Exports and restores all reesebrain_* keys.</div>
+            </div>
+
+            <div class="rb-dt-subcard">
+              <div class="rb-dt-label">Live Diff Viewer &amp; Copy <span class="rb-orig-tag">DIFF</span></div>
+              <textarea id="rb-dt-diff-box" class="rb-dt-textarea" readonly aria-label="Live diff viewer"></textarea>
+              <div class="rb-dt-grid2">
+                <button type="button" class="rb-dt-btn" id="rb-dt-diff-refresh">Refresh Diff</button>
+                <button type="button" class="rb-dt-btn is-active" id="rb-dt-copy-all">Copy Changes</button>
+              </div>
+              <div class="rb-dt-note" id="rb-dt-copy-status">Includes edits, swaps, order, hide, combine, moves, clones, CSS vars.</div>
+            </div>
+          </div>
+        </details>
+
+        <details class="rb-dt-group" id="rb-dt-diag">
+          <summary><span class="rb-dt-sum-left">Diagnostics &amp; Resets <span class="rb-orig-tag">HEALTH</span></span><span class="rb-orig-tag">2</span></summary>
+          <div class="rb-dt-body">
+            <div class="rb-dt-subcard">
+              <div class="rb-dt-label">Runtime Health <span class="rb-orig-tag">v0.2.37</span></div>
+              <div class="rb-dt-stat-grid" id="rb-dt-health-grid">
+                <div class="rb-dt-stat">DOM Nodes<strong id="rb-dt-st-dom">0</strong></div>
+                <div class="rb-dt-stat">Open Drawers<strong id="rb-dt-st-drawers">0</strong></div>
+                <div class="rb-dt-stat">Overflow X<strong id="rb-dt-st-ovf">0px</strong></div>
+                <div class="rb-dt-stat">Viewport<strong id="rb-dt-st-vp">0x0</strong></div>
+              </div>
+              <button type="button" class="rb-dt-btn" id="rb-dt-health-refresh">Refresh Health <span class="rb-orig-tag">LIVE</span></button>
+              <div class="rb-dt-note" id="rb-dt-err-log">Errors: 0 | Warnings: 0</div>
+            </div>
+
+            <div class="rb-dt-subcard">
+              <div class="rb-dt-label">Granular Resets <span class="rb-orig-tag">SAFE</span></div>
+              <div class="rb-dt-grid2">
+                <button type="button" class="rb-dt-btn is-danger" id="rb-dt-reset-order">Reset Order</button>
+                <button type="button" class="rb-dt-btn is-danger" id="rb-mm-reset-combined">Reset Comb.</button>
+                <button type="button" class="rb-dt-btn is-danger" id="rb-mm-reset-text">Reset Text</button>
+                <button type="button" class="rb-dt-btn is-danger" id="rb-dt-reset-hidden">Reset Hidden</button>
+                <button type="button" class="rb-dt-btn is-danger" id="rb-dt-reset-moves">Reset Moves/Clones</button>
+                <button type="button" class="rb-dt-btn is-danger" id="rb-dt-reset-css">Reset CSS/Colors</button>
+                <button type="button" class="rb-dt-btn is-danger" id="rb-dt-reset-pz">Reset Personalize</button>
+                <button type="button" class="rb-dt-btn is-danger" id="rb-mm-reset-all-dev">Reset All</button>
+              </div>
+            </div>
+          </div>
+        </details>
       </div>
 
-      <div id="rb-mm-receipt-drawer" class="rb-mm-receipt-drawer" hidden>
-      <div class="rb-rcp-box" data-rb-receipt-widget="mm">
-        <div class="rb-rcp-head">
-          <span class="rb-rcp-title">Change Receipt</span>
-          <div class="rb-rcp-seg" role="group" aria-label="Change receipt format mode">
-            <button type="button" class="rb-rcp-mode-btn" data-rcp-mode="vars">Vars</button>
-            <button type="button" class="rb-rcp-mode-btn" data-rcp-mode="card">Card</button>
-            <button type="button" class="rb-rcp-mode-btn" data-rcp-mode="both">Both</button>
-          </div>
-        </div>
-        <div class="rb-rcp-card" data-rcp-card-box hidden>
-          <div class="rb-rcp-card-hd">
-            <span>ReeseBrain Change Receipt</span>
-            <span class="rb-rcp-card-stamp" data-rcp-stamp>LIVE</span>
-          </div>
-          <div class="rb-rcp-lines" data-rcp-lines></div>
-        </div>
-        <div class="rb-rcp-vars-wrap" data-rcp-vars-box>RB32{}</div>
-        <div class="rb-rcp-actions">
-          <button type="button" class="rb-rcp-copy-btn" data-rcp-copy-btn>Copy Report</button>
-          <span class="rb-rcp-status" data-rcp-status aria-live="polite"></span>
-        </div>
-      </div>
-      </div>
       <div class="rb-mm-list" id="rb-mm-list"></div>
     </div>
   </div>
@@ -16451,6 +16944,744 @@
         applyPz(Object.assign({}, DEFAULTS));
       };
       window.rbGetPersonalizeSummary = summaryPz;
+    })();
+  </script>
+
+
+  <script id="rb-hub-drawers-js">
+    (function () {
+      var KEY = "reesebrain_drawer_default_v1";
+      function getMode() {
+        try { return localStorage.getItem(KEY) === "open" ? "open" : "closed"; } catch (e) { return "closed"; }
+      }
+      function syncBtns(mode) {
+        var c = document.getElementById("rb-dd-closed");
+        var o = document.getElementById("rb-dd-open");
+        if (c) c.setAttribute("aria-pressed", mode === "closed" ? "true" : "false");
+        if (o) o.setAttribute("aria-pressed", mode === "open" ? "true" : "false");
+      }
+      function applyMode(mode) {
+        var drawers = document.querySelectorAll("details.rb-drawer");
+        for (var i = 0; i < drawers.length; i++) {
+          drawers[i].open = (mode === "open");
+        }
+        syncBtns(mode);
+      }
+      document.addEventListener("DOMContentLoaded", function () {
+        var mode = getMode();
+        syncBtns(mode);
+        if (mode === "open") {
+          setTimeout(function () { applyMode("open"); }, 80);
+        }
+        var c = document.getElementById("rb-dd-closed");
+        var o = document.getElementById("rb-dd-open");
+        if (c) c.addEventListener("click", function () {
+          try { localStorage.setItem(KEY, "closed"); } catch (e) {}
+          applyMode("closed");
+        });
+        if (o) o.addEventListener("click", function () {
+          try { localStorage.setItem(KEY, "open"); } catch (e) {}
+          applyMode("open");
+        });
+      });
+    })();
+  </script>
+
+
+  <script id="rb-devtools-v0237-js">
+    (function () {
+      var KEY_ORDER = "reesebrain_item_order_v1";
+      var KEY_HIDDEN = "reesebrain_hidden_items_v1";
+      var KEY_MOVES = "reesebrain_group_overrides_v1";
+      var KEY_CLONES = "reesebrain_custom_clones_v1";
+      var KEY_CSS = "reesebrain_css_tweaks_v1";
+      var KEY_WIDTH = "reesebrain_width_sim_v1";
+      var KEY_PZ = "reesebrain_personalize_v1";
+      var KEY_TEXT = "reesebrain_text_overrides_v1";
+      var KEY_COMB = "reesebrain_combined_buttons_v1";
+      var TRACKED_KEYS = [KEY_ORDER, KEY_HIDDEN, KEY_MOVES, KEY_CLONES, KEY_CSS, KEY_WIDTH, KEY_PZ, KEY_TEXT, KEY_COMB];
+
+      var errLog = [];
+      var warnLog = [];
+      var undoStack = [];
+      var redoStack = [];
+      var showHiddenOnly = false;
+      var outlinesOn = false;
+
+      var origWarn = console.warn;
+      console.warn = function () {
+        try {
+          warnLog.push(Array.prototype.slice.call(arguments).join(" ").slice(0, 140));
+          if (warnLog.length > 30) warnLog.shift();
+        } catch (e) {}
+        return origWarn.apply(console, arguments);
+      };
+      window.addEventListener("error", function (e) {
+        errLog.push(String((e && e.message) || e).slice(0, 160));
+        if (errLog.length > 30) errLog.shift();
+        refreshHealth();
+      });
+      window.addEventListener("unhandledrejection", function (e) {
+        errLog.push("Promise: " + String((e && e.reason) || e).slice(0, 150));
+        if (errLog.length > 30) errLog.shift();
+        refreshHealth();
+      });
+
+      function readJSON(k, fallback) {
+        try {
+          var v = localStorage.getItem(k);
+          return v ? JSON.parse(v) : fallback;
+        } catch (e) { return fallback; }
+      }
+      function writeJSON(k, val) {
+        try { localStorage.setItem(k, JSON.stringify(val)); } catch (e) {}
+      }
+
+      function snapshotState() {
+        var snap = {};
+        for (var i = 0; i < TRACKED_KEYS.length; i++) {
+          var k = TRACKED_KEYS[i];
+          snap[k] = localStorage.getItem(k);
+        }
+        return JSON.stringify(snap);
+      }
+      function restoreSnapshot(str) {
+        try {
+          var snap = JSON.parse(str);
+          for (var i = 0; i < TRACKED_KEYS.length; i++) {
+            var k = TRACKED_KEYS[i];
+            if (snap[k] === null || typeof snap[k] === "undefined") localStorage.removeItem(k);
+            else localStorage.setItem(k, snap[k]);
+          }
+          applyCssTweaks();
+          applyWidthSim(localStorage.getItem(KEY_WIDTH) || "full");
+          renderAllDevTools();
+        } catch (e) {}
+      }
+      function pushUndo() {
+        var cur = snapshotState();
+        if (undoStack.length === 0 || undoStack[undoStack.length - 1] !== cur) {
+          undoStack.push(cur);
+          if (undoStack.length > 25) undoStack.shift();
+          redoStack = [];
+          updateHistStatus();
+        }
+      }
+      function updateHistStatus() {
+        var el = document.getElementById("rb-dt-hist-status");
+        if (el) el.textContent = "Undo: " + undoStack.length + " | Redo: " + redoStack.length;
+      }
+
+      function getCatalogItems() {
+        var items = [];
+        var seen = {};
+        var els = document.querySelectorAll(".rb-mm-row");
+        for (var i = 0; i < els.length; i++) {
+          var id = els[i].getAttribute("data-mm-id") || ("item_" + i);
+          if (seen[id]) continue;
+          seen[id] = 1;
+          var nmEl = els[i].querySelector(".rb-mm-name");
+          var nm = nmEl ? nmEl.textContent.replace(/\s+/g, " ").trim() : id;
+          items.push({ id: id, label: nm.slice(0, 42) });
+        }
+        if (items.length === 0) {
+          var fallback = [
+            ["tab-core", "Active Brain"],
+            ["tab-archive", "Saved Memories"],
+            ["tab-guide", "Restore Guide"],
+            ["tab-ideas", "Ideas & Plans"],
+            ["tab-important", "Key Summary"],
+            ["tab-dx", "Top 3 Fixes"],
+            ["tab-info", "Quick Info"],
+            ["btn-open-settings-hub", "Settings Hub"]
+          ];
+          for (var j = 0; j < fallback.length; j++) {
+            items.push({ id: fallback[j][0], label: fallback[j][1] });
+          }
+        }
+        return items;
+      }
+
+      function applyOrderToDOM(orderArr) {
+        if (!Array.isArray(orderArr)) return;
+        writeJSON(KEY_ORDER, orderArr);
+      }
+
+      function renderReorderList() {
+        var box = document.getElementById("rb-dt-reorder-list");
+        if (!box) return;
+        var base = getCatalogItems().slice(0, 14);
+        var saved = readJSON(KEY_ORDER, []);
+        var byId = {};
+        for (var i = 0; i < base.length; i++) byId[base[i].id] = base[i];
+        var ordered = [];
+        if (Array.isArray(saved)) {
+          for (var s = 0; s < saved.length; s++) {
+            if (byId[saved[s]]) {
+              ordered.push(byId[saved[s]]);
+              delete byId[saved[s]];
+            }
+          }
+        }
+        for (var b = 0; b < base.length; b++) {
+          if (byId[base[b].id]) ordered.push(base[b]);
+        }
+
+        box.innerHTML = "";
+        ordered.forEach(function (it, idx) {
+          var row = document.createElement("div");
+          row.className = "rb-dt-item";
+          row.setAttribute("data-dt-oid", it.id);
+          row.innerHTML =
+            '<div class="rb-dt-item-top">' +
+            '<span class="rb-dt-drag-handle" aria-label="Drag to reorder">::</span>' +
+            '<span class="rb-dt-item-name"></span>' +
+            '</div>' +
+            '<div class="rb-dt-grid3">' +
+            '<button type="button" class="rb-dt-btn" data-act="pin">Pin</button>' +
+            '<button type="button" class="rb-dt-btn" data-act="up">Up</button>' +
+            '<button type="button" class="rb-dt-btn" data-act="down">Down</button>' +
+            '</div>';
+          row.querySelector(".rb-dt-item-name").textContent = (idx + 1) + ". " + it.label;
+
+          function moveTo(newIdx) {
+            pushUndo();
+            var ids = ordered.map(function (x) { return x.id; });
+            var cur = ids.splice(idx, 1)[0];
+            ids.splice(Math.max(0, Math.min(ids.length, newIdx)), 0, cur);
+            applyOrderToDOM(ids);
+            renderReorderList();
+            refreshDiff();
+          }
+          row.querySelector('[data-act="pin"]').addEventListener("click", function () { moveTo(0); });
+          row.querySelector('[data-act="up"]').addEventListener("click", function () { moveTo(idx - 1); });
+          row.querySelector('[data-act="down"]').addEventListener("click", function () { moveTo(idx + 1); });
+
+          var handle = row.querySelector(".rb-dt-drag-handle");
+          var dragStartY = 0;
+          handle.addEventListener("pointerdown", function (ev) {
+            dragStartY = ev.clientY;
+            try { handle.setPointerCapture(ev.pointerId); } catch (e) {}
+          });
+          handle.addEventListener("pointerup", function (ev) {
+            var dy = ev.clientY - dragStartY;
+            if (Math.abs(dy) >= 24) {
+              var step = dy > 0 ? 1 : -1;
+              moveTo(idx + step);
+            }
+          });
+          box.appendChild(row);
+        });
+      }
+
+      function renderHideList() {
+        var box = document.getElementById("rb-dt-hide-list");
+        if (!box) return;
+        var hidden = readJSON(KEY_HIDDEN, {});
+        if (Array.isArray(hidden)) {
+          var map = {};
+          for (var i = 0; i < hidden.length; i++) map[hidden[i]] = true;
+          hidden = map;
+        }
+        var items = getCatalogItems().slice(0, 16);
+        box.innerHTML = "";
+        var shown = 0;
+        items.forEach(function (it) {
+          var isH = !!hidden[it.id];
+          if (showHiddenOnly && !isH) return;
+          shown++;
+          var row = document.createElement("div");
+          row.className = "rb-dt-item";
+          row.innerHTML =
+            '<div class="rb-dt-item-top">' +
+            '<span class="rb-dt-item-name"></span>' +
+            '<button type="button" class="rb-dt-btn' + (isH ? ' is-danger' : '') + '"></button>' +
+            '</div>';
+          row.querySelector(".rb-dt-item-name").textContent = it.label;
+          var btn = row.querySelector("button");
+          btn.textContent = isH ? "Show" : "Hide";
+          btn.addEventListener("click", function () {
+            pushUndo();
+            var h = readJSON(KEY_HIDDEN, {});
+            if (Array.isArray(h)) {
+              var m = {};
+              h.forEach(function (x) { m[x] = true; });
+              h = m;
+            }
+            if (h[it.id]) delete h[it.id];
+            else h[it.id] = true;
+            writeJSON(KEY_HIDDEN, h);
+            renderHideList();
+            refreshDiff();
+          });
+          box.appendChild(row);
+        });
+        if (shown === 0) {
+          var empty = document.createElement("div");
+          empty.className = "rb-dt-note";
+          empty.textContent = showHiddenOnly ? "No hidden items right now." : "No items found.";
+          box.appendChild(empty);
+        }
+      }
+
+      function renderMovesUI() {
+        var sel = document.getElementById("rb-dt-move-item");
+        var list = document.getElementById("rb-dt-moves-list");
+        if (!sel || !list) return;
+        var items = getCatalogItems().slice(0, 20);
+        sel.innerHTML = "";
+        items.forEach(function (it) {
+          var opt = document.createElement("option");
+          opt.value = it.id;
+          opt.textContent = it.label;
+          sel.appendChild(opt);
+        });
+        var moves = readJSON(KEY_MOVES, {});
+        list.innerHTML = "";
+        Object.keys(moves).forEach(function (id) {
+          var row = document.createElement("div");
+          row.className = "rb-dt-item";
+          row.innerHTML =
+            '<div class="rb-dt-item-top">' +
+            '<span class="rb-dt-item-name"></span>' +
+            '<button type="button" class="rb-dt-btn is-danger">Undo</button>' +
+            '</div>';
+          row.querySelector(".rb-dt-item-name").textContent = id + " -> " + moves[id];
+          row.querySelector("button").addEventListener("click", function () {
+            pushUndo();
+            var m = readJSON(KEY_MOVES, {});
+            delete m[id];
+            writeJSON(KEY_MOVES, m);
+            renderMovesUI();
+            refreshDiff();
+          });
+          list.appendChild(row);
+        });
+      }
+
+      function renderClones() {
+        var list = document.getElementById("rb-dt-clone-list");
+        if (!list) return;
+        var clones = readJSON(KEY_CLONES, []);
+        list.innerHTML = "";
+        clones.forEach(function (c, idx) {
+          var row = document.createElement("div");
+          row.className = "rb-dt-item";
+          row.innerHTML =
+            '<div class="rb-dt-item-top">' +
+            '<button type="button" class="rb-dt-btn is-active" style="flex:1;justify-content:flex-start;"></button>' +
+            '<button type="button" class="rb-dt-btn is-danger">Del</button>' +
+            '</div>';
+          var go = row.querySelectorAll("button")[0];
+          var del = row.querySelectorAll("button")[1];
+          go.textContent = c.label + " -> " + c.target;
+          go.addEventListener("click", function () {
+            if (c.target === "settings-hub") {
+              var sb = document.getElementById("btn-open-settings-hub");
+              if (sb) sb.click();
+            } else {
+              var t = document.getElementById(c.target);
+              if (t) t.click();
+            }
+          });
+          del.addEventListener("click", function () {
+            pushUndo();
+            var arr = readJSON(KEY_CLONES, []);
+            arr.splice(idx, 1);
+            writeJSON(KEY_CLONES, arr);
+            renderClones();
+            refreshDiff();
+          });
+          list.appendChild(row);
+        });
+      }
+
+      function applyCssTweaks() {
+        var tw = readJSON(KEY_CSS, {});
+        var root = document.documentElement;
+        if (tw.bg) root.style.setProperty("--bg", tw.bg);
+        if (tw.surface) root.style.setProperty("--surface", tw.surface);
+        if (tw.border) root.style.setProperty("--border", tw.border);
+        if (tw.accent) root.style.setProperty("--accent", tw.accent);
+        if (tw.radius) {
+          root.style.setProperty("--radius", tw.radius + "px");
+          var rv = document.getElementById("rb-dt-css-radius-val");
+          if (rv) rv.textContent = tw.radius + "px";
+        }
+        if (tw.font) {
+          root.style.fontSize = tw.font + "%";
+          var fv = document.getElementById("rb-dt-css-font-val");
+          if (fv) fv.textContent = tw.font + "%";
+        }
+      }
+
+      function applyWidthSim(mode) {
+        document.body.classList.remove("rb-dt-width-375", "rb-dt-width-390");
+        if (mode === "375") document.body.classList.add("rb-dt-width-375");
+        else if (mode === "390") document.body.classList.add("rb-dt-width-390");
+        try { localStorage.setItem(KEY_WIDTH, mode); } catch (e) {}
+        ["375", "390", "full"].forEach(function (m) {
+          var b = document.getElementById("rb-dt-w-" + m);
+          if (b) b.classList.toggle("is-active", m === mode);
+        });
+        var st = document.getElementById("rb-dt-width-status");
+        if (st) st.textContent = "Active frame: " + (mode === "full" ? "Full Width" : mode + "px preview");
+        refreshHealth();
+      }
+
+      function scanTapTargets() {
+        var prev = document.querySelectorAll("[data-dt-small-tap]");
+        for (var i = 0; i < prev.length; i++) prev[i].removeAttribute("data-dt-small-tap");
+        var small = 0;
+        if (outlinesOn) {
+          var btns = document.querySelectorAll("button, a[role='button'], [role='tab']");
+          for (var j = 0; j < btns.length; j++) {
+            var r = btns[j].getBoundingClientRect();
+            var cs = getComputedStyle(btns[j]);
+            if (r.width === 0 || r.height === 0 || cs.display === "none" || cs.visibility === "hidden") continue;
+            if (r.height < 43.5) {
+              btns[j].setAttribute("data-dt-small-tap", "1");
+              small++;
+            }
+          }
+        }
+        var rep = document.getElementById("rb-dt-tap-report");
+        if (rep) rep.textContent = outlinesOn ? ("Outlines ON | Small buttons (<44px): " + small) : "Highlights visible buttons shorter than 44px in amber.";
+      }
+
+      function renderLSInspector() {
+        var list = document.getElementById("rb-dt-ls-list");
+        var totEl = document.getElementById("rb-dt-ls-total");
+        if (!list) return;
+        list.innerHTML = "";
+        var total = 0;
+        var keys = [];
+        try {
+          for (var i = 0; i < localStorage.length; i++) {
+            var k = localStorage.key(i);
+            if (k && k.indexOf("reesebrain_") === 0) keys.push(k);
+          }
+        } catch (e) {}
+        keys.sort();
+        keys.forEach(function (k) {
+          var val = "";
+          try { val = localStorage.getItem(k) || ""; } catch (e) {}
+          var bytes = val.length + k.length;
+          total += bytes;
+          var row = document.createElement("div");
+          row.className = "rb-dt-item";
+          row.innerHTML =
+            '<div class="rb-dt-item-top">' +
+            '<span class="rb-dt-item-name"></span>' +
+            '<span class="rb-orig-tag">' + bytes + ' B</span>' +
+            '</div>' +
+            '<input type="text" class="rb-dt-input" aria-label="Value for ' + k + '">' +
+            '<div class="rb-dt-grid2">' +
+            '<button type="button" class="rb-dt-btn is-active">Save</button>' +
+            '<button type="button" class="rb-dt-btn is-danger">Delete</button>' +
+            '</div>';
+          row.querySelector(".rb-dt-item-name").textContent = k;
+          var inp = row.querySelector("input");
+          inp.value = val;
+          var btns = row.querySelectorAll("button");
+          btns[0].addEventListener("click", function () {
+            pushUndo();
+            try { localStorage.setItem(k, inp.value); } catch (e) {}
+            renderLSInspector();
+            refreshDiff();
+          });
+          btns[1].addEventListener("click", function () {
+            pushUndo();
+            try { localStorage.removeItem(k); } catch (e) {}
+            renderLSInspector();
+            refreshDiff();
+          });
+          list.appendChild(row);
+        });
+        if (totEl) totEl.textContent = total + " B";
+        if (keys.length === 0) {
+          var empty = document.createElement("div");
+          empty.className = "rb-dt-note";
+          empty.textContent = "No reesebrain_* keys stored yet.";
+          list.appendChild(empty);
+        }
+      }
+
+      function buildEnhancedExport() {
+        var base = "";
+        try {
+          if (typeof window.__rbOrigExport === "function") base = window.__rbOrigExport() || "";
+        } catch (e) {}
+        var lines = [];
+        if (base) lines.push(base);
+        var moves = readJSON(KEY_MOVES, {});
+        if (Object.keys(moves).length) lines.push("Group Moves: " + JSON.stringify(moves));
+        var clones = readJSON(KEY_CLONES, []);
+        if (clones.length) lines.push("Custom Clones: " + clones.map(function (c) { return c.label + "->" + c.target; }).join(", "));
+        var tw = readJSON(KEY_CSS, {});
+        if (Object.keys(tw).length) lines.push("CSS Tweaks: " + JSON.stringify(tw));
+        var w = "";
+        try { w = localStorage.getItem(KEY_WIDTH) || ""; } catch (e) {}
+        if (w && w !== "full") lines.push("Width Sim: " + w + "px");
+        var ord = readJSON(KEY_ORDER, []);
+        if (Array.isArray(ord) && ord.length) lines.push("Order (" + ord.length + "): " + ord.slice(0, 8).join(", "));
+        var hid = readJSON(KEY_HIDDEN, {});
+        var hCount = Array.isArray(hid) ? hid.length : Object.keys(hid).length;
+        if (hCount) lines.push("Hidden Count: " + hCount);
+        return lines.join("\n").trim() || "No active overrides.";
+      }
+
+      function refreshDiff() {
+        var box = document.getElementById("rb-dt-diff-box");
+        if (box) box.value = buildEnhancedExport();
+      }
+
+      function refreshHealth() {
+        var dom = document.getElementById("rb-dt-st-dom");
+        var drw = document.getElementById("rb-dt-st-drawers");
+        var ovf = document.getElementById("rb-dt-st-ovf");
+        var vp = document.getElementById("rb-dt-st-vp");
+        var er = document.getElementById("rb-dt-err-log");
+        if (dom) dom.textContent = String(document.getElementsByTagName("*").length);
+        if (drw) {
+          var ds = document.querySelectorAll("details.rb-drawer");
+          var op = 0;
+          for (var i = 0; i < ds.length; i++) if (ds[i].open) op++;
+          drw.textContent = op + "/" + ds.length;
+        }
+        if (ovf) ovf.textContent = Math.max(0, document.documentElement.scrollWidth - window.innerWidth) + "px";
+        if (vp) vp.textContent = window.innerWidth + "x" + window.innerHeight;
+        if (er) er.textContent = "Errors: " + errLog.length + " | Warnings: " + warnLog.length + (errLog.length ? (" | Last: " + errLog[errLog.length - 1]) : "");
+      }
+
+      function renderAllDevTools() {
+        renderReorderList();
+        renderHideList();
+        renderMovesUI();
+        renderClones();
+        renderLSInspector();
+        refreshDiff();
+        refreshHealth();
+        updateHistStatus();
+      }
+
+      function wire() {
+        if (typeof window.rbBuildChangesExportText === "function" && !window.__rbOrigExport) {
+          window.__rbOrigExport = window.rbBuildChangesExportText;
+          window.rbBuildChangesExportText = buildEnhancedExport;
+        }
+        applyCssTweaks();
+        var savedW = "full";
+        try { savedW = localStorage.getItem(KEY_WIDTH) || "full"; } catch (e) {}
+        if (savedW !== "full") applyWidthSim(savedW);
+
+        var bind = function (id, ev, fn) {
+          var el = document.getElementById(id);
+          if (el) el.addEventListener(ev, fn);
+        };
+
+        bind("rb-dt-hide-only", "click", function (ev) {
+          showHiddenOnly = !showHiddenOnly;
+          ev.currentTarget.setAttribute("aria-pressed", showHiddenOnly ? "true" : "false");
+          ev.currentTarget.classList.toggle("is-active", showHiddenOnly);
+          renderHideList();
+        });
+
+        document.querySelectorAll("[data-dt-move]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var sel = document.getElementById("rb-dt-move-item");
+            if (!sel || !sel.value) return;
+            pushUndo();
+            var m = readJSON(KEY_MOVES, {});
+            m[sel.value] = btn.getAttribute("data-dt-move");
+            writeJSON(KEY_MOVES, m);
+            renderMovesUI();
+            refreshDiff();
+          });
+        });
+
+        bind("rb-dt-clone-add", "click", function () {
+          var lbl = document.getElementById("rb-dt-clone-label");
+          var tgt = document.getElementById("rb-dt-clone-target");
+          if (!lbl || !tgt) return;
+          var txt = (lbl.value || "").trim();
+          if (!txt) return;
+          pushUndo();
+          var arr = readJSON(KEY_CLONES, []);
+          arr.push({ label: txt, target: tgt.value });
+          writeJSON(KEY_CLONES, arr);
+          lbl.value = "";
+          renderClones();
+          refreshDiff();
+        });
+
+        bind("rb-dt-outline-toggle", "click", function (ev) {
+          outlinesOn = !outlinesOn;
+          document.body.classList.toggle("rb-dt-debug-outlines", outlinesOn);
+          ev.currentTarget.setAttribute("aria-pressed", outlinesOn ? "true" : "false");
+          ev.currentTarget.classList.toggle("is-active", outlinesOn);
+          ev.currentTarget.innerHTML = 'Toggle Outlines <span class="rb-orig-tag">' + (outlinesOn ? "ON" : "OFF") + "</span>";
+          scanTapTargets();
+        });
+
+        ["375", "390", "full"].forEach(function (m) {
+          bind("rb-dt-w-" + m, "click", function () { applyWidthSim(m); });
+        });
+
+        [
+          ["rb-dt-css-bg", "bg"],
+          ["rb-dt-css-surface", "surface"],
+          ["rb-dt-css-border", "border"],
+          ["rb-dt-css-accent", "accent"],
+          ["rb-dt-css-radius", "radius"],
+          ["rb-dt-css-font", "font"]
+        ].forEach(function (pair) {
+          bind(pair[0], "input", function (ev) {
+            var tw = readJSON(KEY_CSS, {});
+            tw[pair[1]] = ev.target.value;
+            writeJSON(KEY_CSS, tw);
+            applyCssTweaks();
+            refreshDiff();
+          });
+        });
+
+        bind("rb-dt-undo", "click", function () {
+          if (!undoStack.length) return;
+          redoStack.push(snapshotState());
+          restoreSnapshot(undoStack.pop());
+          updateHistStatus();
+        });
+        bind("rb-dt-redo", "click", function () {
+          if (!redoStack.length) return;
+          undoStack.push(snapshotState());
+          restoreSnapshot(redoStack.pop());
+          updateHistStatus();
+        });
+
+        bind("rb-dt-ls-refresh", "click", renderLSInspector);
+
+        bind("rb-dt-json-export", "click", function () {
+          var data = {};
+          try {
+            for (var i = 0; i < localStorage.length; i++) {
+              var k = localStorage.key(i);
+              if (k && k.indexOf("reesebrain_") === 0) data[k] = localStorage.getItem(k);
+            }
+          } catch (e) {}
+          var box = document.getElementById("rb-dt-json-box");
+          var st = document.getElementById("rb-dt-json-status");
+          if (box) box.value = JSON.stringify(data, null, 2);
+          if (st) st.textContent = "Exported " + Object.keys(data).length + " keys.";
+        });
+
+        bind("rb-dt-json-download", "click", function () {
+          var box = document.getElementById("rb-dt-json-box");
+          if (!box || !box.value) return;
+          try {
+            var blob = new Blob([box.value], { type: "application/json" });
+            var a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = "reesebrain-snapshot-v0.2.37.json";
+            a.click();
+          } catch (e) {}
+        });
+
+        bind("rb-dt-json-import", "click", function () {
+          var box = document.getElementById("rb-dt-json-box");
+          var st = document.getElementById("rb-dt-json-status");
+          if (!box || !box.value.trim()) return;
+          try {
+            var parsed = JSON.parse(box.value);
+            pushUndo();
+            var count = 0;
+            Object.keys(parsed).forEach(function (k) {
+              if (k.indexOf("reesebrain_") === 0) {
+                localStorage.setItem(k, String(parsed[k]));
+                count++;
+              }
+            });
+            applyCssTweaks();
+            renderAllDevTools();
+            if (st) st.textContent = "Restored " + count + " keys.";
+          } catch (e) {
+            if (st) st.textContent = "Invalid JSON snapshot.";
+          }
+        });
+
+        bind("rb-dt-diff-refresh", "click", refreshDiff);
+        bind("rb-dt-copy-all", "click", function () {
+          var txt = buildEnhancedExport();
+          var box = document.getElementById("rb-dt-diff-box");
+          var st = document.getElementById("rb-dt-copy-status");
+          if (box) box.value = txt;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(function () {
+              if (st) st.textContent = "Copied!";
+            }, function () {
+              if (box) { box.select(); try { document.execCommand("copy"); } catch (e) {} }
+              if (st) st.textContent = "Ready to copy from box above.";
+            });
+          } else {
+            if (box) { box.select(); try { document.execCommand("copy"); } catch (e) {} }
+            if (st) st.textContent = "Ready to copy from box above.";
+          }
+        });
+
+        bind("rb-dt-health-refresh", "click", refreshHealth);
+
+        bind("rb-dt-reset-order", "click", function () {
+          pushUndo();
+          try { localStorage.removeItem(KEY_ORDER); } catch (e) {}
+          renderReorderList();
+          refreshDiff();
+        });
+        bind("rb-dt-reset-hidden", "click", function () {
+          pushUndo();
+          try { localStorage.removeItem(KEY_HIDDEN); } catch (e) {}
+          renderHideList();
+          refreshDiff();
+        });
+        bind("rb-dt-reset-moves", "click", function () {
+          pushUndo();
+          try { localStorage.removeItem(KEY_MOVES); localStorage.removeItem(KEY_CLONES); } catch (e) {}
+          renderMovesUI();
+          renderClones();
+          refreshDiff();
+        });
+        bind("rb-dt-reset-css", "click", function () {
+          pushUndo();
+          try { localStorage.removeItem(KEY_CSS); localStorage.removeItem(KEY_WIDTH); } catch (e) {}
+          ["--bg", "--surface", "--border", "--accent", "--radius"].forEach(function (v) { document.documentElement.style.removeProperty(v); });
+          document.documentElement.style.fontSize = "";
+          applyWidthSim("full");
+          refreshDiff();
+        });
+        bind("rb-dt-reset-pz", "click", function () {
+          pushUndo();
+          var r = document.getElementById("rb-pz-reset");
+          if (r) r.click();
+          else try { localStorage.removeItem(KEY_PZ); } catch (e) {}
+          refreshDiff();
+        });
+        bind("rb-mm-reset-all-dev", "click", function () {
+          pushUndo();
+          TRACKED_KEYS.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+          ["--bg", "--surface", "--border", "--accent", "--radius"].forEach(function (v) { document.documentElement.style.removeProperty(v); });
+          document.documentElement.style.fontSize = "";
+          applyWidthSim("full");
+          renderAllDevTools();
+        });
+
+        bind("rb-mm-toggle-dev", "click", function () {
+          setTimeout(renderAllDevTools, 60);
+        });
+        window.rbDevToolsRefresh = renderAllDevTools;
+        window.rbDevToolsBuildExport = buildEnhancedExport;
+        setTimeout(renderAllDevTools, 120);
+      }
+
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wire);
+      else wire();
     })();
   </script>
 
