@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Siri X Master Hub</title>
+<title>CutHub - Siri X &amp; Shortcuts Hub</title>
 <style>
   :root, :root[data-theme="dark"] {
     color-scheme: dark;
@@ -1230,10 +1230,401 @@ body.vm-full-sim, body.vm-full-tab {
   .unified-links-bar.is-open .ulb-drawer,.ulb-panel.is-active,.ulb-pop,.ulb-label-text.is-marquee{animation:none !important;}
 }
 </style>
+
+<style id="cuthub-drawer-and-hub-styles">
+  /* === CUTHUB SOLID OPAQUE COLLAPSIBLE DRAWER (FIXES IPHONE OVERLAP) === */
+  nav.master-tabs,
+  nav.master-tabs.grouped-nav,
+  html.is-iphone-17 nav.master-tabs {
+    position: static !important;
+    top: auto !important;
+    background: #121722 !important;
+    border: 1px solid #2a344c !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    margin-bottom: 8px !important;
+  }
+
+  .cuthub-drawer-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    background: #0b0e14;
+    border: 1px solid #2a344c;
+    border-radius: 12px;
+    padding: 8px 10px;
+    margin-bottom: 12px;
+    padding-top: max(8px, env(safe-area-inset-top));
+    position: relative;
+    z-index: 40;
+  }
+  .cuthub-drawer-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: #161c2a;
+    color: #eef2f9;
+    border: 1px solid #4da3ff;
+    border-radius: 999px;
+    padding: 7px 13px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .cuthub-drawer-toggle[aria-expanded="true"] {
+    background: #1f3354;
+    border-color: #7ebdff;
+  }
+  .cuthub-active-pill {
+    display: inline-flex;
+    align-items: center;
+    background: #161c2a;
+    color: #9dcaff;
+    border: 1px solid #2a344c;
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .cuthub-quick-menu-btn {
+    margin-left: auto;
+    background: #1c2436;
+    color: #eef2f9;
+    border: 1px solid #2a344c;
+    border-radius: 999px;
+    padding: 6px 11px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .cuthub-drawer {
+    background: #0b0e14;
+    border: 1px solid #4da3ff;
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 14px;
+    position: relative;
+    z-index: 60;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75);
+  }
+  .cuthub-drawer[hidden] {
+    display: none !important;
+  }
+  .cuthub-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .cuthub-drawer-title {
+    font-weight: 800;
+    font-size: 0.92rem;
+    color: #eef2f9;
+  }
+  .cuthub-drawer-close {
+    background: #1c2436;
+    color: #eef2f9;
+    border: 1px solid #2a344c;
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .cuthub-drawer-search-wrap {
+    margin-bottom: 10px;
+  }
+  .cuthub-search-input {
+    width: 100%;
+    background: #161c2a;
+    color: #eef2f9;
+    border: 1px solid #2a344c;
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 0.88rem;
+    font-family: inherit;
+    outline: none;
+  }
+  .cuthub-search-input:focus {
+    border-color: #4da3ff;
+  }
+  .cuthub-nav-inside-drawer .nav-group-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .cuthub-nav-inside-drawer .master-tab-btn {
+    white-space: nowrap;
+  }
+  .cuthub-drawer-hint {
+    margin: 6px 0 0;
+    font-size: 0.75rem;
+    color: #9aa7bd;
+  }
+
+  /* === CUTHUB MENU, GUIDES, VOICE, ARCHIVE COMPONENTS === */
+  .cuthub-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .cuthub-section-head h2 { margin: 0; }
+  .cuthub-subhead {
+    margin: 16px 0 8px;
+    font-size: 1rem;
+    color: #cfe3ff;
+  }
+  .cuthub-search-bar {
+    display: flex;
+    gap: 8px;
+    margin: 10px 0 12px;
+    align-items: center;
+  }
+  .cuthub-kpi-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .cuthub-kpi {
+    background: #121722;
+    border: 1px solid #2a344c;
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+  }
+  .cuthub-kpi-num {
+    display: block;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #4da3ff;
+  }
+  .cuthub-kpi-lbl {
+    font-size: 0.74rem;
+    color: #9aa7bd;
+  }
+  .cuthub-launcher-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .cuthub-launch-card {
+    background: #161c2a;
+    border: 1px solid #2a344c;
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .cuthub-launch-card p {
+    margin: 0;
+    font-size: 0.84rem;
+    flex: 1;
+  }
+  .cuthub-lc-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .cuthub-guides-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .cuthub-guide-card p {
+    margin: 6px 0 10px;
+    font-size: 0.85rem;
+  }
+  .cuthub-btn-row, .cuthub-link-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .cuthub-collapsible {
+    background: #121722;
+    border: 1px solid #2a344c;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .cuthub-collapsible summary {
+    padding: 11px 14px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: #eef2f9;
+    cursor: pointer;
+    list-style: none;
+    background: #161c2a;
+  }
+  .cuthub-collapsible[open] summary {
+    border-bottom: 1px solid #2a344c;
+  }
+  .cuthub-collapsible-body {
+    padding: 12px;
+  }
+  .cuthub-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .cuthub-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+  }
+  .cuthub-table th, .cuthub-table td {
+    text-align: left;
+    padding: 7px 8px;
+    border-bottom: 1px solid #2a344c;
+    vertical-align: top;
+  }
+  .cuthub-table th {
+    color: #9dcaff;
+    background: #0f1420;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .cuthub-list {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 0.88rem;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .cuthub-copy-box {
+    background: #0b0e14;
+    border: 1px solid #2a344c;
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+  .cuthub-copy-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #cfe3ff;
+  }
+  .cuthub-copy-box code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.8rem;
+    color: #b7ebd0;
+    word-break: break-word;
+  }
+</style>
+
+<style id="cuthub-universal-drawers-css">
+  /* === CUTHUB UNIVERSAL COLLAPSIBLE DRAWERS (ALL PARTS CLOSED BY DEFAULT) === */
+  .view-mode-bar {
+    background: #0b0e14 !important;
+    border: 1px solid #2a344c !important;
+    opacity: 1 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .cuthub-sec-drawer {
+    background: #121722;
+    border: 1px solid #2a344c;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    opacity: 1;
+  }
+  .cuthub-sec-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+    background: #161c2a;
+    color: #eef2f9;
+    border: 0;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.3;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .cuthub-sec-drawer-head:hover {
+    background: #1c2436;
+  }
+  .cuthub-sec-drawer-head[aria-expanded="true"] {
+    border-bottom: 1px solid #2a344c;
+    background: #1a2438;
+  }
+  .cuthub-sec-drawer-label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cuthub-sec-drawer-state {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #9dcaff;
+    background: #0b0e14;
+    border: 1px solid #2a344c;
+    border-radius: 999px;
+    padding: 2px 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .cuthub-sec-drawer-body {
+    padding: 12px;
+    background: #0f1420;
+  }
+  .cuthub-sec-drawer-body[hidden] {
+    display: none !important;
+  }
+  .cuthub-sec-drawer-body > .card,
+  .cuthub-sec-drawer-body > .cuthub-launch-card,
+  .cuthub-sec-drawer-body > .cuthub-guide-card {
+    margin-bottom: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+  }
+  .cuthub-quick-menu-btn {
+    margin-left: 0 !important;
+  }
+  #cuthubOpenMenuTabBtn {
+    margin-left: auto !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
 </head>
 <body data-theme="dark" style="color-scheme: dark; background-color: #0b0e14; color: #eef2f9;">
 <!-- UNIFIED_LINKS_BAR -->
-<div class="unified-links-wrap"><div class="unified-links-bar" id="unifiedLinksBar"><button type="button" class="unified-links-toggle" id="ulbToggleBtn" aria-expanded="false" aria-controls="ulbDrawer" aria-label="Open Links Menu">&#9776; Links <span class="ulb-chev" aria-hidden="true">&#9662;</span></button><div class="ulb-drawer" id="ulbDrawer" aria-hidden="true"><nav class="unified-links-menu" aria-label="Unified Links"><div class="ulb-quick-grid" id="ulbQuickBox" role="region" aria-label="Gemini Quick Swipe"><a class="ulb-quick-btn" id="ulbQuickLink" href="googlegemini://" rel="noopener noreferrer" title="Gemini App" aria-label="Gemini App">&#10022; App</a><a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" hidden aria-hidden="true" tabindex="-1">Gemini Web</a><div class="ulb-quick-dots" role="tablist" aria-label="Gemini Switch"><button type="button" class="ulb-qdot is-active" data-qidx="0" aria-label="Show Gemini App"></button><button type="button" class="ulb-qdot" data-qidx="1" aria-label="Show Gemini Web"></button></div></div><div class="ulb-actions-row"><button type="button" class="ulb-act-btn" id="ulbCopyBtn" title="Copy Link" aria-label="Copy Link">Copy</button></div><div class="unified-links-sep" aria-hidden="true"></div><div class="ulb-tabs" id="ulbTabsBox" role="region" aria-label="Link Groups Swipe"><button type="button" class="ulb-tab" id="ulbTabBtn" aria-label="Switch Link Group"><span class="ulb-tab-text" id="ulbTabText">Notion</span></button><div class="ulb-tdots" aria-label="Tab Switch"><button type="button" class="ulb-tdot is-active" data-tidx="0" aria-label="Show Notion"></button><button type="button" class="ulb-tdot" data-tidx="1" aria-label="Show GitHub"></button><button type="button" class="ulb-tdot" data-tidx="2" aria-label="Show Drive"></button></div></div><div class="ulb-panels" id="ulbPanels"><div class="ulb-panel is-active" role="tabpanel" id="ulbPanelNotion"><a class="ulb-item" href="https://app.notion.com/p/Drive-HTML-Siri-X-Original-Plan-Hub-442514f00e7881c5b136d82e471dc7c1" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#128210;</span><span class="ulb-label-clip" title="Notion Index Hub"><span class="ulb-label-text">Index Hub</span></span></a><a class="ulb-item" href="https://app.notion.com/p/Siri-X-Setup-Checklist-Live-Two-Way-442514f00e78817f8870c19c40b872b1" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#9989;</span><span class="ulb-label-clip" title="Notion Siri X Checklist"><span class="ulb-label-text">Checklist</span></span></a><a class="ulb-item" href="https://app.notion.com/p/One-Piece-Hub-Live-Notion-Mirror-442514f00e78810db517edb966da3496" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#9875;</span><span class="ulb-label-clip" title="Notion One Piece Mirror"><span class="ulb-label-text">One Piece</span></span></a></div><div class="ulb-panel" role="tabpanel" id="ulbPanelGithub"><a class="ulb-item" href="https://grabeials.github.io/siri-x-hub/" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#127760;</span><span class="ulb-label-clip" title="GitHub Pages (Siri X Live)"><span class="ulb-label-text">Pages (Live)</span></span></a><a class="ulb-item" href="https://github.com/grabeials/siri-x-hub" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#128187;</span><span class="ulb-label-clip" title="GitHub Repo (Siri X)"><span class="ulb-label-text">Siri X Repo</span></span></a><a class="ulb-item" href="https://github.com/grabeials/ifttt-bridge" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#128279;</span><span class="ulb-label-clip" title="GitHub Repo (IFTTT Bridge)"><span class="ulb-label-text">IFTTT Repo</span></span></a><a class="ulb-item" href="https://drive.google.com/file/d/1SEnBfKBJUr1j8jYXwx7TYrdAxngD0W24/view" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#128506;</span><span class="ulb-label-clip" title="DriveMap (Main Drive HTML)"><span class="ulb-label-text">DriveMap</span></span></a></div><div class="ulb-panel" role="tabpanel" id="ulbPanelDrive"><a class="ulb-item" href="https://drive.google.com/file/d/1XQh_6_wyOD3o8mO1jmPF7GInttTj27BN/view" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#128196;</span><span class="ulb-label-clip" title="This File on Drive"><span class="ulb-label-text">This File</span></span></a><a class="ulb-item" href="https://drive.google.com/drive/folders/1_rjS-9f_PGxetpCY_Bwm2dicY-YepCPA" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#128193;</span><span class="ulb-label-clip" title="My Drive HTMLs / HTML Sync Files"><span class="ulb-label-text">HTML Sync</span></span></a><a class="ulb-item" href="https://docs.google.com/document/d/13QlM29BOmhr-H_q7r4vSx8A8mGz9AIcqJhbsqPoM5A0/edit" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#127753;</span><span class="ulb-label-clip" title="Main Work Bridge Part 16"><span class="ulb-label-text">Bridge Pt 16</span></span></a><a class="ulb-item" href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#128188;</span><span class="ulb-label-clip" title="Google Drive Home"><span class="ulb-label-text">Drive Home</span></span></a></div></div><div class="ulb-hint"><span>v14</span><span class="ulb-dots" aria-hidden="true"><span class="ulb-dot is-active" data-ulb-dot="0"></span><span class="ulb-dot" data-ulb-dot="1"></span><span class="ulb-dot" data-ulb-dot="2"></span></span></div></nav></div></div></div>
+<div class="unified-links-wrap"><div class="unified-links-bar" id="unifiedLinksBar"><button type="button" class="unified-links-toggle" id="ulbToggleBtn" aria-expanded="false" aria-controls="ulbDrawer" aria-label="Open Links Menu">&#9776; Links <span class="ulb-chev" aria-hidden="true">&#9662;</span></button><div class="ulb-drawer" id="ulbDrawer" aria-hidden="true"><nav class="unified-links-menu" aria-label="Unified Links"><div class="ulb-quick-grid" id="ulbQuickBox" role="region" aria-label="Gemini Quick Swipe"><a class="ulb-quick-btn" id="ulbQuickLink" href="googlegemini://" rel="noopener noreferrer" title="Gemini App" aria-label="Gemini App">* App</a><a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" hidden aria-hidden="true" tabindex="-1">Gemini Web</a><div class="ulb-quick-dots" role="tablist" aria-label="Gemini Switch"><button type="button" class="ulb-qdot is-active" data-qidx="0" aria-label="Show Gemini App"></button><button type="button" class="ulb-qdot" data-qidx="1" aria-label="Show Gemini Web"></button></div></div><div class="ulb-actions-row"><button type="button" class="ulb-act-btn" id="ulbCopyBtn" title="Copy Link" aria-label="Copy Link">Copy</button></div><div class="unified-links-sep" aria-hidden="true"></div><div class="ulb-tabs" id="ulbTabsBox" role="region" aria-label="Link Groups Swipe"><button type="button" class="ulb-tab" id="ulbTabBtn" aria-label="Switch Link Group"><span class="ulb-tab-text" id="ulbTabText">Notion</span></button><div class="ulb-tdots" aria-label="Tab Switch"><button type="button" class="ulb-tdot is-active" data-tidx="0" aria-label="Show Notion"></button><button type="button" class="ulb-tdot" data-tidx="1" aria-label="Show GitHub"></button><button type="button" class="ulb-tdot" data-tidx="2" aria-label="Show Drive"></button></div></div><div class="ulb-panels" id="ulbPanels"><div class="ulb-panel is-active" role="tabpanel" id="ulbPanelNotion"><a class="ulb-item" href="https://app.notion.com/p/Drive-HTML-Siri-X-Original-Plan-Hub-442514f00e7881c5b136d82e471dc7c1" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#128210;</span><span class="ulb-label-clip" title="Notion Index Hub"><span class="ulb-label-text">Index Hub</span></span></a><a class="ulb-item" href="https://app.notion.com/p/Siri-X-Setup-Checklist-Live-Two-Way-442514f00e78817f8870c19c40b872b1" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#9989;</span><span class="ulb-label-clip" title="Notion Siri X Checklist"><span class="ulb-label-text">Checklist</span></span></a><a class="ulb-item" href="https://app.notion.com/p/One-Piece-Hub-Live-Notion-Mirror-442514f00e78810db517edb966da3496" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#9875;</span><span class="ulb-label-clip" title="Notion One Piece Mirror"><span class="ulb-label-text">One Piece</span></span></a></div><div class="ulb-panel" role="tabpanel" id="ulbPanelGithub"><a class="ulb-item" href="https://grabeials.github.io/siri-x-hub/" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#127760;</span><span class="ulb-label-clip" title="GitHub Pages (Siri X Live)"><span class="ulb-label-text">Pages (Live)</span></span></a><a class="ulb-item" href="https://github.com/grabeials/siri-x-hub" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#128187;</span><span class="ulb-label-clip" title="GitHub Repo (Siri X)"><span class="ulb-label-text">Siri X Repo</span></span></a><a class="ulb-item" href="https://github.com/grabeials/ifttt-bridge" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#128279;</span><span class="ulb-label-clip" title="GitHub Repo (IFTTT Bridge)"><span class="ulb-label-text">IFTTT Repo</span></span></a><a class="ulb-item" href="https://drive.google.com/file/d/1SEnBfKBJUr1j8jYXwx7TYrdAxngD0W24/view" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#128506;</span><span class="ulb-label-clip" title="DriveMap (Main Drive HTML)"><span class="ulb-label-text">DriveMap</span></span></a></div><div class="ulb-panel" role="tabpanel" id="ulbPanelDrive"><a class="ulb-item" href="https://drive.google.com/file/d/1XQh_6_wyOD3o8mO1jmPF7GInttTj27BN/view" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#128196;</span><span class="ulb-label-clip" title="This File on Drive"><span class="ulb-label-text">This File</span></span></a><a class="ulb-item" href="https://drive.google.com/drive/folders/1_rjS-9f_PGxetpCY_Bwm2dicY-YepCPA" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#128193;</span><span class="ulb-label-clip" title="My Drive HTMLs / HTML Sync Files"><span class="ulb-label-text">HTML Sync</span></span></a><a class="ulb-item" href="https://docs.google.com/document/d/13QlM29BOmhr-H_q7r4vSx8A8mGz9AIcqJhbsqPoM5A0/edit" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#127753;</span><span class="ulb-label-clip" title="Main Work Bridge Part 16"><span class="ulb-label-text">Bridge Pt 16</span></span></a><a class="ulb-item" href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#128188;</span><span class="ulb-label-clip" title="Google Drive Home"><span class="ulb-label-text">Drive Home</span></span></a></div></div><div class="ulb-hint"><span>v14</span><span class="ulb-dots" aria-hidden="true"><span class="ulb-dot is-active" data-ulb-dot="0"></span><span class="ulb-dot" data-ulb-dot="1"></span><span class="ulb-dot" data-ulb-dot="2"></span></span></div></nav></div></div></div>
 <button type="button" class="floating-scroll-btn" id="floatingScrollBtn" title="Scroll to bottom" aria-label="Scroll to bottom">&#8595;</button>
 <script id="unified-links-bar-js">
 (function(){
@@ -1255,8 +1646,8 @@ body.vm-full-sim, body.vm-full-tab {
   if(!bar||!btn||!drawer||!panels||!tabBtn||!tabText)return;
 
   var QUICK_ITEMS=[
-    {label:'✦ App',href:'googlegemini://',title:'Gemini App',ext:false},
-    {label:'🌐 Web',href:'https://gemini.google.com/app',title:'Gemini Web',ext:true}
+    {label:'* App',href:'googlegemini://',title:'Gemini App',ext:false},
+    {label:'[Web] Web',href:'https://gemini.google.com/app',title:'Gemini Web',ext:true}
   ];
   var TAB_LABELS=['Notion','GitHub','Drive'];
   var qIdx=0, tabIdx=0;
@@ -1426,7 +1817,7 @@ body.vm-full-sim, body.vm-full-tab {
   }
   if(copyBtn){
     var origCopy=copyBtn.innerHTML;
-    function done(){copyBtn.innerHTML='✅ Copied';setTimeout(function(){copyBtn.innerHTML=origCopy;},1400);}
+    function done(){copyBtn.innerHTML='[OK] Copied';setTimeout(function(){copyBtn.innerHTML=origCopy;},1400);}
     copyBtn.addEventListener('click',function(){
       var url=window.location.href;
       if(navigator.clipboard&&navigator.clipboard.writeText){
@@ -1452,14 +1843,14 @@ body.vm-full-sim, body.vm-full-tab {
 <div class="hub-wrap">
   <header class="hub-header">
     <div class="hub-title-row">
-      <h1>Siri X Master Hub</h1>
-      <span class="mc-splash-wrap"><button type="button" id="mcSplashText" class="mc-splash" title="Tap for another splash text!" style="background:transparent;border:0;">Also try Shortcuts!</button></span>
-      <span class="pill green">All 4 Guides Merged</span>
+      <h1>CutHub</h1>
+      <span class="mc-splash-wrap"><button type="button" id="mcSplashText" class="mc-splash" title="Tap for another splash text!" style="background:transparent;border:0;">All Shortcuts in 1 Hub!</button></span>
+      <span class="pill green">Unified Siri X Hub</span>
     </div>
-    <p class="hub-sub">Self-contained dark-mode master reference for iPhone Shortcuts, Apple Freeform (Muse hatch:// flow, NO Claude gate), Visual Kit, Blueprint, Troubleshooting, Prompts, and Agent Plans.</p>
+    <p class="hub-sub">Siri X &amp; iPhone Shortcuts Master Hub. All 7 active shortcut build guides, Gemini + Siri voice add-ons, Unified Multi-AI Voice blueprint, Pilot Beta sync sheet, prompts, plans, and archive combined in one dark-mode hub.</p>
     <div class="badge-row">
-      <span class="pill blue">Default Tab #1: Steps 1-2</span>
-      <span class="pill green">Zero External CDNs</span>
+      <span class="pill blue">All Parts: Drawers (Closed Default)</span>
+      <span class="pill green">12+ Siri Items Unified</span>
       <span class="pill amber">iPhone-Safe Copy UX</span>
       <span class="pill" id="deviceProfileBadge">Standard Responsive</span>
     </div>
@@ -1473,36 +1864,426 @@ body.vm-full-sim, body.vm-full-tab {
       <button type="button" class="vm-btn" data-view-mode="full-tab">Full Tab + Mini Sim</button>
     </div>
   </div>
-  <nav class="master-tabs grouped-nav" role="tablist" aria-label="Siri X Master Hub Navigation">
-    <div class="nav-group nav-group-active">
-      <span class="nav-group-label">Build Now</span>
-      <div class="nav-group-pills">
-        <button type="button" class="master-tab-btn active" role="tab" aria-selected="true" data-master-tab="steps12">1. Steps 1-2</button>
-        <button type="button" class="master-tab-btn" role="tab" aria-selected="false" data-master-tab="iftttsim">2. Simulator</button>
-        <button type="button" class="master-tab-btn" role="tab" aria-selected="false" data-master-tab="steps37">3. Steps 3-7</button>
-      </div>
+  <!-- CUTHUB_DRAWER_BAR -->
+  <div class="cuthub-drawer-bar" id="cuthubDrawerBar">
+    <button type="button" class="cuthub-drawer-toggle" id="cuthubDrawerToggle" aria-expanded="false" aria-controls="cuthubDrawer" aria-label="Toggle Tabs and Menu Drawer">
+      <span class="cuthub-burger" aria-hidden="true">&#9776;</span>
+      <span>Tabs / Menu</span>
+      <span class="cuthub-chev" id="cuthubDrawerChev" aria-hidden="true">&#9662;</span>
+    </button>
+    <span class="cuthub-active-pill" id="cuthubActivePill">1. Steps 1-2</span>
+    <button type="button" class="cuthub-quick-menu-btn" id="cuthubExpandAllBtn" aria-label="Expand all sections in current tab">Expand All</button>
+    <button type="button" class="cuthub-quick-menu-btn" id="cuthubCollapseAllBtn" aria-label="Collapse all sections">Collapse All</button>
+    <button type="button" class="cuthub-quick-menu-btn" id="cuthubOpenMenuTabBtn" data-jump-master="menu" aria-label="Open Main Menu Launcher">Menu Home</button>
+  </div>
+
+  <!-- CUTHUB_COLLAPSIBLE_DRAWER (CLOSED BY DEFAULT, SOLID OPAQUE, AUTO-CLOSES WHEN SHOWING STEPS) -->
+  <div class="cuthub-drawer" id="cuthubDrawer" hidden aria-hidden="true">
+    <div class="cuthub-drawer-head">
+      <span class="cuthub-drawer-title">CutHub Navigation</span>
+      <button type="button" class="cuthub-drawer-close" id="cuthubDrawerClose" aria-label="Close Navigation Drawer">Close</button>
     </div>
-    <div class="nav-group nav-group-ref">
-      <span class="nav-group-label">Reference</span>
-      <div class="nav-group-pills">
-        <button type="button" class="master-tab-btn" role="tab" aria-selected="false" data-master-tab="overview">4. Overview</button>
-        <button type="button" class="master-tab-btn" role="tab" aria-selected="false" data-master-tab="visualkit">5. Visual Kit</button>
-        <button type="button" class="master-tab-btn" role="tab" aria-selected="false" data-master-tab="blueprint">6. Blueprint</button>
-        <button type="button" class="master-tab-btn" role="tab" aria-selected="false" data-master-tab="troubleshooting">7. Fixes</button>
-        <button type="button" class="master-tab-btn" role="tab" aria-selected="false" data-master-tab="prompts">8. Prompts</button>
-        <button type="button" class="master-tab-btn" role="tab" aria-selected="false" data-master-tab="agentplans">9. Plans</button>
-      </div>
+    <div class="cuthub-drawer-search-wrap">
+      <input type="search" id="cuthubDrawerSearch" class="cuthub-search-input" placeholder="Search tabs, guides, shortcuts, prompts..." aria-label="Search CutHub navigation">
     </div>
-    <div class="nav-group nav-group-done">
-      <span class="nav-group-label">Done</span>
-      <div class="nav-group-pills">
-        <button type="button" class="master-tab-btn tab-done" role="tab" aria-selected="false" data-master-tab="freeform">10. Freeform (Done)</button>
+    <nav class="master-tabs grouped-nav cuthub-nav-inside-drawer" role="tablist" aria-label="CutHub Navigation">
+      <div class="nav-group nav-group-menu">
+        <span class="nav-group-label">Launcher</span>
+        <div class="nav-group-pills">
+          <button type="button" class="master-tab-btn" role="tab" aria-selected="false" data-master-tab="menu">0. Main Menu</button>
+        </div>
       </div>
-    </div>
-  </nav>
+      <div class="nav-group nav-group-active">
+        <span class="nav-group-label">Build Now</span>
+        <div class="nav-group-pills">
+          <button type="button" class="master-tab-btn active" role="tab" aria-selected="true" data-master-tab="steps12">1. Steps 1-2</button>
+          <button type="button" class="master-tab-btn" role="tab" aria-selected="false" data-master-tab="iftttsim">2. Simulator</button>
+          <button type="button" class="master-tab-btn" role="tab" aria-selected="false" data-master-tab="steps37">3. Steps 3-7</button>
+        </div>
+      </div>
+      <div class="nav-group nav-group-addons">
+        <span class="nav-group-label">All Siri Items</span>
+        <div class="nav-group-pills">
+          <button type="button" class="master-tab-btn" role="tab" aria-selected="false" data-master-tab="guides">11. All Guides (7+3)</button>
+          <button type="button" class="master-tab-btn" role="tab" aria-selected="false" data-master-tab="voice">12. Gemini &amp; Voice</button>
+          <button type="button" class="master-tab-btn" role="tab" aria-selected="false" data-master-tab="archive">13. Archive &amp; Log</button>
+        </div>
+      </div>
+      <div class="nav-group nav-group-ref">
+        <span class="nav-group-label">Reference</span>
+        <div class="nav-group-pills">
+          <button type="button" class="master-tab-btn" role="tab" aria-selected="false" data-master-tab="overview">4. Overview</button>
+          <button type="button" class="master-tab-btn" role="tab" aria-selected="false" data-master-tab="visualkit">5. Visual Kit</button>
+          <button type="button" class="master-tab-btn" role="tab" aria-selected="false" data-master-tab="blueprint">6. Blueprint</button>
+          <button type="button" class="master-tab-btn" role="tab" aria-selected="false" data-master-tab="troubleshooting">7. Fixes</button>
+          <button type="button" class="master-tab-btn" role="tab" aria-selected="false" data-master-tab="prompts">8. Prompts</button>
+          <button type="button" class="master-tab-btn" role="tab" aria-selected="false" data-master-tab="agentplans">9. Plans</button>
+        </div>
+      </div>
+      <div class="nav-group nav-group-done">
+        <span class="nav-group-label">Done</span>
+        <div class="nav-group-pills">
+          <button type="button" class="master-tab-btn tab-done" role="tab" aria-selected="false" data-master-tab="freeform">10. Freeform (Done)</button>
+        </div>
+      </div>
+    </nav>
+    <p class="cuthub-drawer-hint">Tip: Tapping any tab switches views and auto-closes this drawer. Scrolling step cards also hides it automatically.</p>
+  </div>
 
   <!-- ==================== TAB 1: FREEFORM COPY GUIDE (DEFAULT MAIN) ==================== -->
-  <section class="master-panel" id="panel-freeform" role="tabpanel">
+  
+  <!-- CUTHUB PANEL 0: MAIN MENU LAUNCHER -->
+  <section class="master-panel" id="panel-menu" role="tabpanel" aria-label="CutHub Main Menu">
+    <div class="card cuthub-hero-card">
+      <div class="cuthub-section-head">
+        <h2>CutHub Main Menu</h2>
+        <span class="pill green">Active Unified Hub</span>
+      </div>
+      <p class="muted">Single command center for Siri X, all 7 active iPhone Shortcut build guides, Gemini + Siri voice add-ons, Unified Multi-AI Voice blueprint, Pilot Beta sync sheet, prompts, plans, and retired archive.</p>
+      <div class="cuthub-search-bar">
+        <input type="search" id="cuthubMenuSearch" class="cuthub-search-input" placeholder="Filter shortcuts, guides, prompts, voice add-ons, IDs..." aria-label="Filter CutHub items">
+        <button type="button" class="btn sm" id="cuthubMenuSearchClear">Clear</button>
+      </div>
+      <div class="cuthub-kpi-row">
+        <div class="cuthub-kpi"><span class="cuthub-kpi-num">7</span><span class="cuthub-kpi-lbl">Active Guides</span></div>
+        <div class="cuthub-kpi"><span class="cuthub-kpi-num">3</span><span class="cuthub-kpi-lbl">Voice / AI Add-Ons</span></div>
+        <div class="cuthub-kpi"><span class="cuthub-kpi-num">1</span><span class="cuthub-kpi-lbl">Live Sync Sheet</span></div>
+        <div class="cuthub-kpi"><span class="cuthub-kpi-num">5</span><span class="cuthub-kpi-lbl">Archived Records</span></div>
+      </div>
+    </div>
+
+    <div class="cuthub-launcher-grid" id="cuthubLauncherGrid">
+      <div class="cuthub-launch-card" data-search="steps 1 2 text staging find notes wait to return build now box 1 box 2">
+        <div class="cuthub-lc-top"><strong>1. Steps 1-2 Builder</strong><span class="pill blue">Build Now</span></div>
+        <p class="muted">Input, Find Ai Council Note, Text Staging Box, and Wait to Return Relay with tap-by-tap checklists.</p>
+        <button type="button" class="btn primary sm" data-jump-master="steps12">Open Steps 1-2</button>
+      </div>
+      <div class="cuthub-launch-card" data-search="simulator ios 26 ifttt miniplayer pip interactive test">
+        <div class="cuthub-lc-top"><strong>2. iOS 26 Simulator</strong><span class="pill blue">Interactive</span></div>
+        <p class="muted">Test the Siri X relay flow, PiP miniplayer, and view modes without leaving CutHub.</p>
+        <button type="button" class="btn primary sm" data-jump-master="iftttsim">Open Simulator</button>
+      </div>
+      <div class="cuthub-launch-card" data-search="steps 3 7 council reply muse deep link claude gate choose list share sheet">
+        <div class="cuthub-lc-top"><strong>3. Steps 3-7 Guide</strong><span class="pill blue">Build Now</span></div>
+        <p class="muted">Council Reply Helper, Muse Direct Thread, Claude 2:40 PM PT time gate, Multi-Select list, Share Sheet.</p>
+        <button type="button" class="btn primary sm" data-jump-master="steps37">Open Steps 3-7</button>
+      </div>
+      <div class="cuthub-launch-card" data-search="all guides 7 active shortcut visual kit blueprint fix ios 26.6.2 sync sheet">
+        <div class="cuthub-lc-top"><strong>11. All Guides (7+3+1)</strong><span class="pill green">Unified</span></div>
+        <p class="muted">Direct Drive links, verified IDs, sizes, and embedded Pilot Beta 9-AI routing and 6-check sync table.</p>
+        <button type="button" class="btn primary sm" data-jump-master="guides">Open All Guides</button>
+      </div>
+      <div class="cuthub-launch-card" data-search="gemini siri voice add-ons ask gemini speak gemini fish audio elevenlabs blueprint 2026 api">
+        <div class="cuthub-lc-top"><strong>12. Gemini &amp; Voice</strong><span class="pill green">Voice AI</span></div>
+        <p class="muted">Ask Gemini API shortcut, Speak Gemini, Fish Audio s3-pro / ElevenLabs, and 2026 model migration rules.</p>
+        <button type="button" class="btn primary sm" data-jump-master="voice">Open Gemini &amp; Voice</button>
+      </div>
+      <div class="cuthub-launch-card" data-search="visual kit top 10 methods color checklist comment cards text arrow map">
+        <div class="cuthub-lc-top"><strong>5. Visual Kit</strong><span class="pill">Reference</span></div>
+        <p class="muted">Top 10 ways to visualize iPhone Shortcuts, copy-ready comment cards, and color-coded maps.</p>
+        <button type="button" class="btn sm" data-jump-master="visualkit">Open Visual Kit</button>
+      </div>
+      <div class="cuthub-launch-card" data-search="fixes troubleshooting ios 26.6.2 append ai council paste tip">
+        <div class="cuthub-lc-top"><strong>7. Fixes &amp; Gotchas</strong><span class="pill amber">Fix Guide</span></div>
+        <p class="muted">iOS 26.6.2 broken vs fixed action order, Append to Ai Council deep dive, and 1-tap copy chips.</p>
+        <button type="button" class="btn sm" data-jump-master="troubleshooting">Open Fixes</button>
+      </div>
+      <div class="cuthub-launch-card" data-search="prompts plans copy safe shortcuts agent verification spec">
+        <div class="cuthub-lc-top"><strong>8-9. Prompts &amp; Plans</strong><span class="pill">Copy-Safe</span></div>
+        <p class="muted">Ready-to-paste shortcut prompts, agent plans, and verification specs for Siri X builds.</p>
+        <div class="cuthub-btn-row">
+          <button type="button" class="btn sm" data-jump-master="prompts">Prompts</button>
+          <button type="button" class="btn sm" data-jump-master="agentplans">Plans</button>
+        </div>
+      </div>
+      <div class="cuthub-launch-card" data-search="overview freeform done hatch muse archive retired changelog">
+        <div class="cuthub-lc-top"><strong>10. Freeform &amp; 13. Archive</strong><span class="pill green">Done / Log</span></div>
+        <p class="muted">Completed Apple Freeform copy guide, retired duplicate IDs, and CutHub changelog.</p>
+        <div class="cuthub-btn-row">
+          <button type="button" class="btn sm" data-jump-master="freeform">Freeform (Done)</button>
+          <button type="button" class="btn sm" data-jump-master="archive">Archive &amp; Log</button>
+        </div>
+      </div>
+    </div>
+
+    <details class="cuthub-collapsible" style="margin-top:14px;">
+      <summary>Quick Links: Direct Drive &amp; GitHub Sources (Closed by Default)</summary>
+      <div class="cuthub-collapsible-body">
+        <div class="cuthub-link-chips">
+          <a class="btn sm" href="https://github.com/grabeials/siri-x-hub" target="_blank" rel="noopener noreferrer">GitHub: grabeials/siri-x-hub</a>
+          <a class="btn sm" href="https://grabeials.github.io/siri-x-hub/" target="_blank" rel="noopener noreferrer">Pages: siri-x-hub</a>
+          <a class="btn sm" href="https://drive.google.com/drive/folders/1_rjS-9f_PGxetpCY_Bwm2dicY-YepCPA" target="_blank" rel="noopener noreferrer">Folder: HTML Sync Files</a>
+          <a class="btn sm" href="https://docs.google.com/spreadsheets/d/1lImkS3TuqyN9yN5Ikq8TNpL2NhfX3FKBpfrFxvy-tnw/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer">Sheet: Pilot Beta &amp; Siri X</a>
+          <a class="btn sm" href="https://drive.google.com/file/d/1SEnBfKBJUr1j8jYXwx7TYrdAxngD0W24/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Main Drive: DriveMap.html</a>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- CUTHUB PANEL 11: ALL GUIDES (7 ACTIVE + 3 ADD-ONS + LIVE SYNC SHEET) -->
+  <section class="master-panel" id="panel-guides" role="tabpanel" aria-label="All Siri X Guides and Add-Ons">
+    <div class="card">
+      <div class="cuthub-section-head">
+        <h2>All Siri-Related Guides &amp; Add-Ons</h2>
+        <span class="pill green">Verified Drive IDs</span>
+      </div>
+      <p class="muted">Complete directory of the 7 active iPhone Shortcut build guides, 3 active Gemini/Voice items, and the shared Pilot Beta &amp; Siri X live sync sheet. All original files remain untouched in Drive.</p>
+      <div class="cuthub-search-bar">
+        <input type="search" id="cuthubGuidesFilter" class="cuthub-search-input" placeholder="Filter guides by name, ID, or keyword..." aria-label="Filter Siri guides">
+      </div>
+    </div>
+
+    <h3 class="cuthub-subhead">7 Active iPhone Shortcut Build Guides</h3>
+    <div class="cuthub-guides-list" id="cuthubGuidesList">
+      <div class="card cuthub-guide-card" data-search="visual kit all in one 1kxrTY2zndbOHLDkc-TN8isQEjfE6SJQb top 10 checklist comment cards text arrow map">
+        <div class="cuthub-lc-top"><strong>1. siri-x-visual-kit-all-in-one.html</strong><span class="pill green">ACTIVE &bull; 66.0 KB</span></div>
+        <p class="muted">Top 10 Visualization Methods: Grounded Core Constants, #2 Color-Coded Checklist, #3 Shortcut Comment Cards (Copy-Ready), and #5 Text-Arrow Map.</p>
+        <div class="cuthub-btn-row">
+          <a class="btn primary sm" href="https://drive.google.com/file/d/1kxrTY2zndbOHLDkc-TN8isQEjfE6SJQb/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Open in Drive</a>
+          <button type="button" class="btn sm cuthub-copy-id" data-copy-val="1kxrTY2zndbOHLDkc-TN8isQEjfE6SJQb">Copy ID</button>
+          <button type="button" class="btn sm" data-jump-master="visualkit">Jump to Visual Kit Tab</button>
+        </div>
+      </div>
+
+      <div class="card cuthub-guide-card" data-search="steps 1 2 guide 1r-fvnyHVcnv-KbWdjMYz0KJv0J_6qi2K text staging find notes wait to return gotchas">
+        <div class="cuthub-lc-top"><strong>2. siri-x-steps-1-2-guide.html</strong><span class="pill green">ACTIVE &bull; 84.1 KB</span></div>
+        <p class="muted">Combined setup guide for #1 Text Staging &amp; Find Notes and #2 Wait to Return Relay, iPhone-safe quick copy values, and gotchas.</p>
+        <div class="cuthub-btn-row">
+          <a class="btn primary sm" href="https://drive.google.com/file/d/1r-fvnyHVcnv-KbWdjMYz0KJv0J_6qi2K/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Open in Drive</a>
+          <button type="button" class="btn sm cuthub-copy-id" data-copy-val="1r-fvnyHVcnv-KbWdjMYz0KJv0J_6qi2K">Copy ID</button>
+          <button type="button" class="btn sm" data-jump-master="steps12">Jump to Steps 1-2 Tab</button>
+        </div>
+      </div>
+
+      <div class="card cuthub-guide-card" data-search="steps 3 to 7 guide 1yQjdOKRbzdh8RgmzQnH7qUZ8HoWKKxxM council reply muse deep link claude 2:40 multi-select share sheet">
+        <div class="cuthub-lc-top"><strong>3. siri-x-steps-3-to-7-guide.html</strong><span class="pill green">ACTIVE &bull; 53.2 KB</span></div>
+        <p class="muted">Covers #3 Stage Council Reply Helper (3-block mini-shortcut), #4 Muse Direct Thread Deep Link, #5 Time-Gated If Skip for Claude (2:40 PM PT), #6 Choose from List (Multi-Select ON), and #7 Share Sheet + Fallback Ask.</p>
+        <div class="cuthub-btn-row">
+          <a class="btn primary sm" href="https://drive.google.com/file/d/1yQjdOKRbzdh8RgmzQnH7qUZ8HoWKKxxM/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Open in Drive</a>
+          <button type="button" class="btn sm cuthub-copy-id" data-copy-val="1yQjdOKRbzdh8RgmzQnH7qUZ8HoWKKxxM">Copy ID</button>
+          <button type="button" class="btn sm" data-jump-master="steps37">Jump to Steps 3-7 Tab</button>
+        </div>
+      </div>
+
+      <div class="card cuthub-guide-card" data-search="step 2 wait to return 1djsHtgGZphId0s3QEf39yMHPudxZSCvf labels troubleshooting prompts agent plans">
+        <div class="cuthub-lc-top"><strong>4. siri-x-step2-wait-to-return-guide.html</strong><span class="pill green">ACTIVE &bull; 42.0 KB</span></div>
+        <p class="muted">Focused build guide for Siri X #2 Wait to Return Relay with quick copy labels, tap-by-tap checklist, troubleshooting, copy-paste prompts, and agent spec.</p>
+        <div class="cuthub-btn-row">
+          <a class="btn primary sm" href="https://drive.google.com/file/d/1djsHtgGZphId0s3QEf39yMHPudxZSCvf/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Open in Drive</a>
+          <button type="button" class="btn sm cuthub-copy-id" data-copy-val="1djsHtgGZphId0s3QEf39yMHPudxZSCvf">Copy ID</button>
+          <button type="button" class="btn sm" data-jump-master="steps12">Jump to Steps 1-2 Tab</button>
+        </div>
+      </div>
+
+      <div class="card cuthub-guide-card" data-search="step 1 text staging 1BmfBk3FrlwAWS6HvpbaQU5ItYMtvSB4A find notes checklist prompts agent plans">
+        <div class="cuthub-lc-top"><strong>5. siri-x-step1-text-staging-guide.html</strong><span class="pill green">ACTIVE &bull; 37.1 KB</span></div>
+        <p class="muted">Focused build guide for Siri X #1 Text Staging Box + Find Notes with quick copy values, tap-by-tap checklist, troubleshooting, prompts, and verification spec.</p>
+        <div class="cuthub-btn-row">
+          <a class="btn primary sm" href="https://drive.google.com/file/d/1BmfBk3FrlwAWS6HvpbaQU5ItYMtvSB4A/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Open in Drive</a>
+          <button type="button" class="btn sm cuthub-copy-id" data-copy-val="1BmfBk3FrlwAWS6HvpbaQU5ItYMtvSB4A">Copy ID</button>
+          <button type="button" class="btn sm" data-jump-master="steps12">Jump to Steps 1-2 Tab</button>
+        </div>
+      </div>
+
+      <div class="card cuthub-guide-card" data-search="upgraded blueprint 1QOW0U9iNpbMgp327PzzYk_ZqijM8OGZk flowchart 14-step audit non-api workarounds url encode">
+        <div class="cuthub-lc-top"><strong>6. siri-x-upgraded-blueprint.html</strong><span class="pill green">ACTIVE &bull; 50.6 KB</span></div>
+        <p class="muted">Interactive Relay Map Flowchart (#6), #2 Color-Coded Numbered Checklist (1 to 14), 14-Step Audit, All 6 Non-API Workarounds, and URL Encode Test Slots.</p>
+        <div class="cuthub-btn-row">
+          <a class="btn primary sm" href="https://drive.google.com/file/d/1QOW0U9iNpbMgp327PzzYk_ZqijM8OGZk/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Open in Drive</a>
+          <button type="button" class="btn sm cuthub-copy-id" data-copy-val="1QOW0U9iNpbMgp327PzzYk_ZqijM8OGZk">Copy ID</button>
+          <button type="button" class="btn sm" data-jump-master="blueprint">Jump to Blueprint Tab</button>
+        </div>
+      </div>
+
+      <div class="card cuthub-guide-card" data-search="fix guide ios 26.6.2 1Ww03hN74rszuWYb_KBkVw7W9J8lXojaa primary broken fixed order append ai council">
+        <div class="cuthub-lc-top"><strong>7. siri_x_fix_guide_ios_26_6_2.html (Primary)</strong><span class="pill green">ACTIVE &bull; 58.1 KB</span></div>
+        <p class="muted">Top-to-bottom Action Order (Broken vs Fixed), Why Those 3 Fixes Work, Deep Dive: Append to Ai Council, 1-Tap Copy Chips, and iOS 26.6.2 Paste Tip.</p>
+        <div class="cuthub-btn-row">
+          <a class="btn primary sm" href="https://drive.google.com/file/d/1Ww03hN74rszuWYb_KBkVw7W9J8lXojaa/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Open in Drive</a>
+          <button type="button" class="btn sm cuthub-copy-id" data-copy-val="1Ww03hN74rszuWYb_KBkVw7W9J8lXojaa">Copy ID</button>
+          <button type="button" class="btn sm" data-jump-master="troubleshooting">Jump to Fixes Tab</button>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="cuthub-subhead">Active Gemini + Siri &amp; Voice Add-Ons</h3>
+    <div class="cuthub-guides-list">
+      <div class="card cuthub-guide-card" data-search="gemini siri standalone 1uicPmVfJbHo-g3KNlBt1Z0W-a8AZL5Zg ask gemini api shortcut">
+        <div class="cuthub-lc-top"><strong>gemini-siri-standalone.html</strong><span class="pill green">ACTIVE &bull; 82.5 KB</span></div>
+        <p class="muted">Ask Gemini / Real Gemini API via Siri shortcut standalone guide with quick test prompts.</p>
+        <div class="cuthub-btn-row">
+          <a class="btn primary sm" href="https://drive.google.com/file/d/1uicPmVfJbHo-g3KNlBt1Z0W-a8AZL5Zg/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Open in Drive</a>
+          <button type="button" class="btn sm cuthub-copy-id" data-copy-val="1uicPmVfJbHo-g3KNlBt1Z0W-a8AZL5Zg">Copy ID</button>
+          <button type="button" class="btn sm" data-jump-master="voice">Jump to Gemini &amp; Voice</button>
+        </div>
+      </div>
+
+      <div class="card cuthub-guide-card" data-search="gemini siri voice addons 17IduvNJvcu_o75YOxv7ClJwmjWxhDBRQ speak gemini fish audio elevenlabs">
+        <div class="cuthub-lc-top"><strong>gemini-siri-voice-addons.html</strong><span class="pill green">ACTIVE &bull; 74.0 KB</span></div>
+        <p class="muted">Speak Gemini + Fish Audio / ElevenLabs voice add-ons standalone guide with sample spoken prompts.</p>
+        <div class="cuthub-btn-row">
+          <a class="btn primary sm" href="https://drive.google.com/file/d/17IduvNJvcu_o75YOxv7ClJwmjWxhDBRQ/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Open in Drive</a>
+          <button type="button" class="btn sm cuthub-copy-id" data-copy-val="17IduvNJvcu_o75YOxv7ClJwmjWxhDBRQ">Copy ID</button>
+          <button type="button" class="btn sm" data-jump-master="voice">Jump to Gemini &amp; Voice</button>
+        </div>
+      </div>
+
+      <div class="card cuthub-guide-card" data-search="unified multi ai voice ecosystem blueprint 1qRb_GZT9HRJje3zfhPhiSwd3bfbTkz4x siri gemini chatgpt fish audio">
+        <div class="cuthub-lc-top"><strong>Unified Multi-AI Voice Ecosystem - Master Blueprint.html</strong><span class="pill green">ACTIVE &bull; 24.0 KB</span></div>
+        <p class="muted">Action Button + Gemini + ChatGPT + Fish Audio s3-pro architecture with 2026 API updates and iOS Shortcuts 1-indexed array fix.</p>
+        <div class="cuthub-btn-row">
+          <a class="btn primary sm" href="https://drive.google.com/file/d/1qRb_GZT9HRJje3zfhPhiSwd3bfbTkz4x/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Open in Drive</a>
+          <button type="button" class="btn sm cuthub-copy-id" data-copy-val="1qRb_GZT9HRJje3zfhPhiSwd3bfbTkz4x">Copy ID</button>
+          <button type="button" class="btn sm" data-jump-master="voice">Jump to Gemini &amp; Voice</button>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="cuthub-subhead">Pilot Beta &amp; Siri X Live Sync Sheet</h3>
+    <div class="card">
+      <div class="cuthub-lc-top"><strong>Live Sync Hub - Pilot Beta &amp; Siri X (Starter)</strong><span class="pill blue">SYNC SHEET</span></div>
+      <p class="muted">Pinned #1: Grandpa Project (PB-001). Shared live Google Sheet tracking 9-AI routing status and the 6 Siri X checks (SX-01 to SX-06).</p>
+      <div class="cuthub-btn-row" style="margin-bottom:10px;">
+        <a class="btn primary sm" href="https://docs.google.com/spreadsheets/d/1lImkS3TuqyN9yN5Ikq8TNpL2NhfX3FKBpfrFxvy-tnw/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer">Open Google Sheet</a>
+        <button type="button" class="btn sm cuthub-copy-id" data-copy-val="1lImkS3TuqyN9yN5Ikq8TNpL2NhfX3FKBpfrFxvy-tnw">Copy Sheet ID</button>
+      </div>
+      <details class="cuthub-collapsible">
+        <summary>View Embedded 9-AI Routing Table &amp; SX-01..SX-06 Checklist (Closed by Default)</summary>
+        <div class="cuthub-collapsible-body">
+          <div class="cuthub-table-wrap">
+            <table class="cuthub-table">
+              <thead><tr><th>App</th><th>Access Type</th><th>Siri X Routing</th><th>Notes</th></tr></thead>
+              <tbody>
+                <tr><td>Gemini</td><td>Real API (Free Tier)</td><td>API Ready</td><td>Wired via GEMINI_API_KEY (gemini-3.5-flash-lite).</td></tr>
+                <tr><td>ChatGPT</td><td>Free Tier</td><td>Shortcut / Paste Relay</td><td>ChatGPT Free Drive unavailable / Notion connected.</td></tr>
+                <tr><td>Claude</td><td>Free Tier (Rate Limited)</td><td>Shortcut / Paste Relay</td><td>Claude limit resets 2:40 PM PT.</td></tr>
+                <tr><td>Grok Bot</td><td>App / Bot Access</td><td>Shortcut / Paste Relay</td><td>Part of the 9 Ai Bot folder.</td></tr>
+                <tr><td>Perplexity</td><td>Basic AI Assistant</td><td>Shortcut / Paste Relay</td><td>Downgraded to Basic AI assistant.</td></tr>
+                <tr><td>DeepSeek</td><td>App + Web Search</td><td>Manual / Shortcut Relay</td><td>Web search via Commy instant account; chat needs paid API.</td></tr>
+                <tr><td>Copilot</td><td>Manual App Open</td><td>Manual Open Fallback</td><td>Manual open fallback from Siri X.</td></tr>
+                <tr><td>Muse</td><td>MCP Connected</td><td>Manual Open Fallback</td><td>Muse Notion MCP connected; manual open fallback.</td></tr>
+                <tr><td>ClickUp</td><td>Commy Connected</td><td>Manual Open Fallback</td><td>Real ClickUp active via Commy; manual open fallback.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="cuthub-table-wrap" style="margin-top:10px;">
+            <table class="cuthub-table">
+              <thead><tr><th>Check ID</th><th>Fix Item</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>SX-01</td><td>Confirm Claude usage reset at 2:40 PM PT</td><td>Pending</td></tr>
+                <tr><td>SX-02</td><td>Verify Perplexity Basic AI assistant routing</td><td>Pending</td></tr>
+                <tr><td>SX-03</td><td>Use Notion bridge for ChatGPT Free</td><td>Pending</td></tr>
+                <tr><td>SX-04</td><td>Verify Muse Notion MCP connection</td><td>Pending</td></tr>
+                <tr><td>SX-05</td><td>Keep manual open fallback for Copilot, ClickUp, and Muse</td><td>Pending</td></tr>
+                <tr><td>SX-06</td><td>Re-test Siri X Ask 9 AIs voice front door on iPhone</td><td>Pending</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- CUTHUB PANEL 12: GEMINI + SIRI + VOICE ADD-ONS -->
+  <section class="master-panel" id="panel-voice" role="tabpanel" aria-label="Gemini and Voice Add-Ons">
+    <div class="card">
+      <div class="cuthub-section-head">
+        <h2>Gemini + Siri &amp; Voice Ecosystem</h2>
+        <span class="pill green">2026 API Ready</span>
+      </div>
+      <p class="muted">Unified reference combining <strong>gemini-siri-standalone.html</strong> (Ask Gemini), <strong>gemini-siri-voice-addons.html</strong> (Speak Gemini + Fish Audio / ElevenLabs), and the <strong>Unified Multi-AI Voice Ecosystem</strong> blueprint.</p>
+    </div>
+
+    <div class="card">
+      <h3>Critical 2026 API &amp; iOS Shortcuts Rules</h3>
+      <ul class="cuthub-list">
+        <li><strong>Gemini Model Migration:</strong> gemini-2.5-flash and gemini-2.5-pro retired Dec 1, 2026. Use <code>gemini-3.5-flash-lite</code> (fastest voice routing), <code>gemini-4-hydrogen</code> (general), or <code>gemini-4-carbon</code> / <code>gemini-4-neon</code> (flagship).</li>
+        <li><strong>Thinking Config Guard:</strong> Do NOT send <code>thinkingBudget</code> to Gemini 4 models (returns 400 INVALID_ARGUMENT). Use <code>thinkingLevel</code> (LOW, MEDIUM, HIGH).</li>
+        <li><strong>API Key Security:</strong> Restrict your Auth API key specifically to the Gemini API in Google AI Studio.</li>
+        <li><strong>OpenAI Migration:</strong> gpt-5 and o3 shut down Dec 11, 2026; gpt-4o / gpt-4.1 shut down Jan 14, 2027. Use <code>gpt-6-luna</code>, <code>gpt-6.1-terra</code>, or <code>gpt-6.1-sol</code> / <code>gpt-6.2</code>.</li>
+        <li><strong>Fish Audio TTS:</strong> <code>POST https://api.fish.audio/v1/tts</code> with header <code>model: s3-pro</code> (or <code>s3-pro-free</code>), format <code>mp3</code>, and <code>"latency": "balanced"</code> (or <code>"low"</code> on paid tiers).</li>
+        <li><strong>iOS Shortcuts 1-Indexed Fix:</strong> Use <code>candidates.1.content.parts.1.text</code> (NOT <code>0</code>) or unpack step-by-step via Get Item from List -&gt; First Item.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Copy-Safe Voice Endpoints &amp; Shortcut Prompts</h3>
+      <div class="cuthub-copy-box">
+        <div class="cuthub-copy-head"><span>Fish Audio TTS Endpoint</span><button type="button" class="btn sm cuthub-copy-id" data-copy-val="https://api.fish.audio/v1/tts">Copy URL</button></div>
+        <code>POST https://api.fish.audio/v1/tts | Header: model: s3-pro | Authorization: Bearer [fish_key]</code>
+      </div>
+      <div class="cuthub-copy-box">
+        <div class="cuthub-copy-head"><span>iOS Shortcuts Gemini JSON Path (1-Indexed)</span><button type="button" class="btn sm cuthub-copy-id" data-copy-val="candidates.1.content.parts.1.text">Copy Path</button></div>
+        <code>candidates.1.content.parts.1.text</code>
+      </div>
+      <div class="cuthub-copy-box">
+        <div class="cuthub-copy-head"><span>Action Button Voice Prompt Starter</span><button type="button" class="btn sm cuthub-copy-id" data-copy-val="Hey Siri, Ask AI Hub. Listen on tap, sanitize quotes and line breaks, route to gemini-3.5-flash-lite for fast answers, and play the reply through Fish Audio s3-pro MP3.">Copy Prompt</button></div>
+        <code>Hey Siri, Ask AI Hub. Listen on tap, sanitize quotes and line breaks, route to gemini-3.5-flash-lite for fast answers, and play the reply through Fish Audio s3-pro MP3.</code>
+      </div>
+      <div class="cuthub-copy-box">
+        <div class="cuthub-copy-head"><span>Multi-Model Synthesis Chain Prompt</span><button type="button" class="btn sm cuthub-copy-id" data-copy-val="Step 1: Draft a concise answer using Gemini (gemini-3.5-flash-lite). Step 2: Optionally critique and refine using ChatGPT (gpt-6-luna). Step 3: Output spoken text under 80 words for Fish Audio TTS playback.">Copy Prompt</button></div>
+        <code>Step 1: Draft a concise answer using Gemini (gemini-3.5-flash-lite). Step 2: Optionally critique and refine using ChatGPT (gpt-6-luna). Step 3: Output spoken text under 80 words for Fish Audio TTS playback.</code>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Source Add-On Files</h3>
+      <div class="cuthub-link-chips">
+        <a class="btn sm" href="https://drive.google.com/file/d/1uicPmVfJbHo-g3KNlBt1Z0W-a8AZL5Zg/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">gemini-siri-standalone.html</a>
+        <a class="btn sm" href="https://drive.google.com/file/d/17IduvNJvcu_o75YOxv7ClJwmjWxhDBRQ/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">gemini-siri-voice-addons.html</a>
+        <a class="btn sm" href="https://drive.google.com/file/d/1qRb_GZT9HRJje3zfhPhiSwd3bfbTkz4x/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Unified Multi-AI Voice Blueprint</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CUTHUB PANEL 13: ARCHIVE & CHANGELOG (DRAWERS CLOSED BY DEFAULT) -->
+  <section class="master-panel" id="panel-archive" role="tabpanel" aria-label="Archive and Changelog">
+    <div class="card">
+      <div class="cuthub-section-head">
+        <h2>Retired Archive &amp; Built-In Changelog</h2>
+        <span class="pill amber">Read-Only Records</span>
+      </div>
+      <p class="muted">Zero original files were deleted, trashed, or overwritten. Expand either drawer below to inspect archived duplicate IDs or the CutHub changelog.</p>
+    </div>
+
+    <details class="cuthub-collapsible">
+      <summary>Retired / Archive Drawer (5 Records - Closed by Default)</summary>
+      <div class="cuthub-collapsible-body">
+        <div class="cuthub-table-wrap">
+          <table class="cuthub-table">
+            <thead><tr><th>File</th><th>Drive ID</th><th>Size</th><th>Status / Note</th></tr></thead>
+            <tbody>
+              <tr><td>[RETIRED] siri_x_fix_guide_ios_26_6_2.html</td><td><code>1bMajA5Sg1LqcIbo0i8qXDT8xeWBjEfKX</code></td><td>59,471 B</td><td>Retired older duplicate copy (use primary 1Ww03hN74rszuWYb_KBkVw7W9J8lXojaa).</td></tr>
+              <tr><td>[RETIRED] gemini-siri-standalone.html</td><td><code>1TK6FobZJ9LnleED4TGP19VU55Ikdyy_m</code></td><td>84,488 B</td><td>Retired older duplicate copy (use active 1uicPmVfJbHo-g3KNlBt1Z0W-a8AZL5Zg).</td></tr>
+              <tr><td>[RETIRED] gemini-siri-voice-addons.html</td><td><code>16oqROy-TEMv3USYh9GpjMuob_fTGQWyD</code></td><td>75,754 B</td><td>Retired older duplicate copy (use active 17IduvNJvcu_o75YOxv7ClJwmjWxhDBRQ).</td></tr>
+              <tr><td>README - Siri X [RETIRED]</td><td><code>175xy7nZHtOfw-hIgp9J-ERHvuRc75cP3m98Df3oOT5Y</code></td><td>3,347 B</td><td>Google Doc documenting retirement of hub while keeping all 7 shortcut guides active.</td></tr>
+              <tr><td>[RETIRED] siri-x-master-hub.html</td><td><code>1XQh_6_wyOD3o8mO1jmPFGInttTj27BN</code></td><td>275,900 B</td><td>Direct Drive GET returned 404 on this 32-char ID. CutHub.html was rebuilt from the live grabeials/siri-x-hub/main/index.html copy (275,886 B, MD5 039b765bd4edabbadeb621befbafa593).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <details class="cuthub-collapsible" style="margin-top:12px;">
+      <summary>Built-In Changelog (Closed by Default)</summary>
+      <div class="cuthub-collapsible-body">
+        <div class="cuthub-table-wrap">
+          <table class="cuthub-table">
+            <thead><tr><th>Transition</th><th>Timestamp (PT)</th><th>Summary</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>siri-x-master-hub.html -&gt; CutHub.html</strong></td>
+                <td>2026-12-27 05:17 AM PT</td>
+                <td>Rebranded to CutHub (Siri X &amp; iPhone Shortcuts Master Hub). Converted sticky semi-transparent grouped tab bar into a solid opaque CLOSED-by-default collapsible drawer that auto-closes on tab tap, step-card interaction, scroll, or Escape (fixes iPhone screenshot overlap over Box 1/Box 2). Added 0. Main Menu launcher with search, 11. All Guides (7 active + 3 add-ons + live sync sheet), 12. Gemini &amp; Voice (2026 API updates + copy-safe prompts), and 13. Archive &amp; Log. Isolated localStorage to cuthub_* keys. Stripped emojis and verified zero duplicate IDs, zero @gmail.com, zero em/en-dashes, and clean node --check syntax.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+  </section>
+
+<section class="master-panel" id="panel-freeform" role="tabpanel">
     <div class="card">
       <h2>Apple Freeform Copy Guide (Muse hatch:// Flow, NO Claude Gate) <span class="pill green">DONE</span></h2>
       <p class="muted">Tap the text tool <code>[A]</code> in Apple Freeform, drop 6 sticky cards left-to-right, and paste each box below. This streamlined flow goes straight to Muse via <code>hatch://</code> or silent email fallback from your verified Muse mailbox - with zero Claude gate blocking you.</p>
@@ -4048,7 +4829,7 @@ Tap the Play button inside the iPhone dock (or "Run Mock Flow") to animate all 1
   });
 
   /* 7. Steps 1-2 Checkbox Persistence (safe localStorage) */
-  var S12_KEY = "siri_x_master_hub_s12_v1";
+  var S12_KEY = "cuthub_s12_v1";
   function loadS12() {
     try { return JSON.parse(localStorage.getItem(S12_KEY) || "{}"); } catch (e) { return {}; }
   }
@@ -4707,7 +5488,7 @@ Tap the Play button inside the iPhone dock (or "Run Mock Flow") to animate all 1
   "use strict";
   var el = document.getElementById("mcSplashText");
   if (!el) return;
-  var SPLASHES = ["Also try Shortcuts!", "14 actions deep!", "Zero IFTTT credits burned!", "Grand Line automation!", "Gear 5 workflow energy!", "Shipped on iPhone Safari!", "PiP mode activated!", "Now with 100% more vibes!", "Built with pure HTML!", "No CDNs needed!", "Wait to return!", "Append Ok to Ai Council!", "Hey Siri, roll out!", "One Piece of clean code!", "King of the Shortcuts!", "Vibe coding certified!", "Ask DeepSeek Ok!", "Dark mode by default!", "Light mode exact match!", "Liquid glass aesthetic!", "Zero webhooks harmed!", "Locally simulated!", "Tap me for another!", "Ctrl+C, Ctrl+V hero!", "No em-dashes allowed!", "EOF_MARKER intact!", "Powered by pure curiosity!", "Built between snacks!", "Shortcut wizardry!", "Titanium bezel approved!", "Dynamic Island ready!", "Copy button never wraps!", "Safe-area respected!", "Portrait and landscape!", "Drag that miniplayer!", "YouTube PiP vibes!", "100% single file!", "GitHub Pages live!", "Built status verified!", "Drive raw HTML safe!", "Not a Google Doc!", "All aboard the Going Merry!", "Thousand Sunny UI!", "Devil Fruit: Code-Code!", "Observation Haki for bugs!", "Conqueror's Haki deploys!", "Find the One Prompt!", "New World workflows!", "Prompt engineering lvl 99!", "Token budget friendly!", "Zero hallucinations zone!", "Clean commits only!", "Push to main with confidence!", "Shipped before midnight!", "Rubber band architecture!", "Stretch goals achieved!", "Tab #1 stays winning!", "Build Now > Reference > Done!", "Clipboard locked and loaded!", "Quick Look approved!", "Grok Bot on standby!", "Claude checked the vibe!", "ChatGPT on speed dial!", "Gemini runs the helm!", "Perplexity brings receipts!", "Copilot opened cleanly!", "ClickUp standing by!", "Ask for Text with Prompt!", "Never skips a semicolon!", "Pixel-peeped screenshots!", "Zero clutter energy!", "Minimalist max power!", "Touch-friendly buttons!", "Fast on cellular too!", "Offline-ready HTML!", "Instant page load!", "No frameworks required!", "Vanilla JS forever!", "CSS variables rule!", "Smooth 60fps pulse!", "Minecraft splash energy!", "Crafted in dark mode!", "Redstone but on iOS!", "Command block: Siri X!", "Zero lag, max swag!", "Keep calm and ship it!", "Bug free since just now!", "More splash texts inside!", "Secret #89 unlocked!", "Stay curious, builder!", "Weekend plan assembled!", "Level up your shortcut!", "Automation hits different!", "Clean UX wins every time!", "From sketch to live site!", "Ready for the next quest!", "Always test the edge case!", "High signal, zero noise!", "Made to actually use!", "You found splash #100!"];
+  var SPLASHES = ["All Shortcuts in 1 Hub!", "14 actions deep!", "Zero IFTTT credits burned!", "Grand Line automation!", "Gear 5 workflow energy!", "Shipped on iPhone Safari!", "PiP mode activated!", "Now with 100% more vibes!", "Built with pure HTML!", "No CDNs needed!", "Wait to return!", "Append Ok to Ai Council!", "Hey Siri, roll out!", "One Piece of clean code!", "King of the Shortcuts!", "Vibe coding certified!", "Ask DeepSeek Ok!", "Dark mode by default!", "Light mode exact match!", "Liquid glass aesthetic!", "Zero webhooks harmed!", "Locally simulated!", "Tap me for another!", "Ctrl+C, Ctrl+V hero!", "No em-dashes allowed!", "EOF_MARKER intact!", "Powered by pure curiosity!", "Built between snacks!", "Shortcut wizardry!", "Titanium bezel approved!", "Dynamic Island ready!", "Copy button never wraps!", "Safe-area respected!", "Portrait and landscape!", "Drag that miniplayer!", "YouTube PiP vibes!", "100% single file!", "GitHub Pages live!", "Built status verified!", "Drive raw HTML safe!", "Not a Google Doc!", "All aboard the Going Merry!", "Thousand Sunny UI!", "Devil Fruit: Code-Code!", "Observation Haki for bugs!", "Conqueror's Haki deploys!", "Find the One Prompt!", "New World workflows!", "Prompt engineering lvl 99!", "Token budget friendly!", "Zero hallucinations zone!", "Clean commits only!", "Push to main with confidence!", "Shipped before midnight!", "Rubber band architecture!", "Stretch goals achieved!", "Tab #1 stays winning!", "Build Now > Reference > Done!", "Clipboard locked and loaded!", "Quick Look approved!", "Grok Bot on standby!", "Claude checked the vibe!", "ChatGPT on speed dial!", "Gemini runs the helm!", "Perplexity brings receipts!", "Copilot opened cleanly!", "ClickUp standing by!", "Ask for Text with Prompt!", "Never skips a semicolon!", "Pixel-peeped screenshots!", "Zero clutter energy!", "Minimalist max power!", "Touch-friendly buttons!", "Fast on cellular too!", "Offline-ready HTML!", "Instant page load!", "No frameworks required!", "Vanilla JS forever!", "CSS variables rule!", "Smooth 60fps pulse!", "Minecraft splash energy!", "Crafted in dark mode!", "Redstone but on iOS!", "Command block: Siri X!", "Zero lag, max swag!", "Keep calm and ship it!", "Bug free since just now!", "More splash texts inside!", "Secret #89 unlocked!", "Stay curious, builder!", "Weekend plan assembled!", "Level up your shortcut!", "Automation hits different!", "Clean UX wins every time!", "From sketch to live site!", "Ready for the next quest!", "Always test the edge case!", "High signal, zero noise!", "Made to actually use!", "You found splash #100!"];
   var lastIdx = -1;
   function pick(animate) {
     var idx = Math.floor(Math.random() * SPLASHES.length);
@@ -4722,6 +5503,301 @@ Tap the Play button inside the iPhone dock (or "Run Mock Flow") to animate all 1
   }
   el.addEventListener("click", function() { pick(true); });
   pick(false);
+})();
+</script>
+
+
+<script id="cuthub-controller-js">
+(function() {
+  var CUTHUB_TAB_KEY = "cuthub_active_tab_v1";
+  var drawer = document.getElementById("cuthubDrawer");
+  var toggleBtn = document.getElementById("cuthubDrawerToggle");
+  var closeBtn = document.getElementById("cuthubDrawerClose");
+  var chev = document.getElementById("cuthubDrawerChev");
+  var activePill = document.getElementById("cuthubActivePill");
+  var drawerSearch = document.getElementById("cuthubDrawerSearch");
+  var menuSearch = document.getElementById("cuthubMenuSearch");
+  var menuSearchClear = document.getElementById("cuthubMenuSearchClear");
+  var guidesFilter = document.getElementById("cuthubGuidesFilter");
+
+  function setDrawerOpen(open) {
+    if (!drawer || !toggleBtn) return;
+    drawer.hidden = !open;
+    drawer.setAttribute("aria-hidden", open ? "false" : "true");
+    toggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (chev) chev.innerHTML = open ? "&#9652;" : "&#9662;";
+  }
+
+  function updateActivePill(tabKey) {
+    if (!activePill) return;
+    var btn = document.querySelector('.master-tab-btn[data-master-tab="' + tabKey + '"]');
+    if (btn) activePill.textContent = btn.textContent.trim();
+  }
+
+  // Ensure CLOSED by default on every load
+  setDrawerOpen(false);
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", function(e) {
+      e.stopPropagation();
+      setDrawerOpen(drawer.hidden);
+    });
+  }
+  if (closeBtn) {
+    closeBtn.addEventListener("click", function() {
+      setDrawerOpen(false);
+    });
+  }
+
+  // Auto-close whenever ANY tab button or jump button is clicked
+  document.addEventListener("click", function(e) {
+    var tabBtn = e.target.closest(".master-tab-btn");
+    if (tabBtn) {
+      var tk = tabBtn.getAttribute("data-master-tab");
+      if (tk) {
+        updateActivePill(tk);
+        try { localStorage.setItem(CUTHUB_TAB_KEY, tk); } catch (err) {}
+      }
+      setDrawerOpen(false);
+      return;
+    }
+    var jumpBtn = e.target.closest("[data-jump-master]");
+    if (jumpBtn) {
+      var jk = jumpBtn.getAttribute("data-jump-master");
+      if (jk) {
+        updateActivePill(jk);
+        try { localStorage.setItem(CUTHUB_TAB_KEY, jk); } catch (err) {}
+      }
+      setDrawerOpen(false);
+      return;
+    }
+    // Auto-close drawer when tapping inside step boxes / panels
+    if (!drawer.hidden && e.target.closest(".master-panel")) {
+      setDrawerOpen(false);
+    }
+  });
+
+  // Auto-close drawer when scrolling down to read step boxes
+  window.addEventListener("scroll", function() {
+    if (drawer && !drawer.hidden && window.scrollY > 40) {
+      setDrawerOpen(false);
+    }
+  }, { passive: true });
+
+  // Close on Escape
+  document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape" && drawer && !drawer.hidden) {
+      setDrawerOpen(false);
+    }
+  });
+
+  // Filter tabs inside drawer
+  if (drawerSearch) {
+    drawerSearch.addEventListener("input", function() {
+      var q = this.value.trim().toLowerCase();
+      var btns = document.querySelectorAll(".cuthub-nav-inside-drawer .master-tab-btn");
+      for (var i = 0; i < btns.length; i++) {
+        var txt = btns[i].textContent.toLowerCase();
+        btns[i].style.display = (!q || txt.indexOf(q) !== -1) ? "" : "none";
+      }
+    });
+  }
+
+  // Filter Main Menu launcher cards
+  if (menuSearch) {
+    function runMenuFilter() {
+      var q = menuSearch.value.trim().toLowerCase();
+      var cards = document.querySelectorAll("#cuthubLauncherGrid .cuthub-launch-card");
+      for (var i = 0; i < cards.length; i++) {
+        var hay = (cards[i].getAttribute("data-search") || "") + " " + cards[i].textContent.toLowerCase();
+        cards[i].style.display = (!q || hay.indexOf(q) !== -1) ? "" : "none";
+      }
+    }
+    menuSearch.addEventListener("input", runMenuFilter);
+    if (menuSearchClear) {
+      menuSearchClear.addEventListener("click", function() {
+        menuSearch.value = "";
+        runMenuFilter();
+        menuSearch.focus();
+      });
+    }
+  }
+
+  // Filter All Guides list
+  if (guidesFilter) {
+    guidesFilter.addEventListener("input", function() {
+      var q = this.value.trim().toLowerCase();
+      var cards = document.querySelectorAll("#panel-guides .cuthub-guide-card");
+      for (var i = 0; i < cards.length; i++) {
+        var hay = (cards[i].getAttribute("data-search") || "") + " " + cards[i].textContent.toLowerCase();
+        cards[i].style.display = (!q || hay.indexOf(q) !== -1) ? "" : "none";
+      }
+    });
+  }
+
+  // Copy-safe buttons for Drive IDs / URLs / Voice Prompts
+  document.addEventListener("click", function(e) {
+    var btn = e.target.closest(".cuthub-copy-id");
+    if (!btn) return;
+    var val = btn.getAttribute("data-copy-val") || "";
+    if (!val) return;
+    var orig = btn.textContent;
+    function done() {
+      btn.textContent = "Copied";
+      setTimeout(function() { btn.textContent = orig; }, 1200);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(val).then(done).catch(function() {
+        fallbackCopy(val);
+        done();
+      });
+    } else {
+      fallbackCopy(val);
+      done();
+    }
+  });
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+})();
+</script>
+
+
+<script id="cuthub-universal-drawers-js">
+(function() {
+  function extractTitle(el, fallbackIdx) {
+    var h = el.querySelector("h1, h2, h3, h4, .card-title, .cuthub-lc-top strong, strong");
+    if (h) {
+      var t = h.textContent.replace(/\s+/g, " ").trim();
+      if (t.length > 0) return t.length > 88 ? t.slice(0, 85) + "..." : t;
+    }
+    var raw = (el.textContent || "").replace(/\s+/g, " ").trim();
+    if (raw.length > 0) return raw.length > 64 ? raw.slice(0, 61) + "..." : raw;
+    return "Section " + (fallbackIdx + 1);
+  }
+
+  function setSectionOpen(wrapper, open) {
+    var btn = wrapper.querySelector(":scope > .cuthub-sec-drawer-head");
+    var body = wrapper.querySelector(":scope > .cuthub-sec-drawer-body");
+    var state = btn ? btn.querySelector(".cuthub-sec-drawer-state") : null;
+    if (!btn || !body) return;
+    body.hidden = !open;
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (state) state.textContent = open ? "Hide" : "Open";
+  }
+
+  function wrapCardAsDrawer(card, idx) {
+    if (!card || card.getAttribute("data-cuthub-wrapped") === "1") return;
+    if (card.closest(".cuthub-sec-drawer") || card.closest("details")) return;
+    // Do not wrap sub-tab bars, navs, or tiny button rows
+    if (card.classList.contains("sub-tabs") || card.classList.contains("view-mode-bar")) return;
+    var parent = card.parentNode;
+    if (!parent) return;
+
+    var wrapper = document.createElement("div");
+    wrapper.className = "cuthub-sec-drawer";
+    wrapper.setAttribute("data-cuthub-sec", "1");
+
+    var titleText = extractTitle(card, idx);
+    var head = document.createElement("button");
+    head.type = "button";
+    head.className = "cuthub-sec-drawer-head";
+    head.setAttribute("aria-expanded", "false");
+
+    var lbl = document.createElement("span");
+    lbl.className = "cuthub-sec-drawer-label";
+    lbl.textContent = titleText;
+
+    var badge = document.createElement("span");
+    badge.className = "cuthub-sec-drawer-state";
+    badge.textContent = "Open";
+
+    head.appendChild(lbl);
+    head.appendChild(badge);
+
+    var body = document.createElement("div");
+    body.className = "cuthub-sec-drawer-body";
+    body.hidden = true;
+
+    card.setAttribute("data-cuthub-wrapped", "1");
+    parent.insertBefore(wrapper, card);
+    body.appendChild(card);
+    wrapper.appendChild(head);
+    wrapper.appendChild(body);
+
+    head.addEventListener("click", function() {
+      var isOpen = head.getAttribute("aria-expanded") === "true";
+      setSectionOpen(wrapper, !isOpen);
+    });
+  }
+
+  function initAllDrawers() {
+    // 1. Force every <details> element closed by default
+    var allDetails = document.querySelectorAll("details");
+    for (var d = 0; d < allDetails.length; d++) {
+      allDetails[d].removeAttribute("open");
+    }
+
+    // 2. Wrap every top-level card/section/guide/launch item inside every .master-panel
+    var panels = document.querySelectorAll(".master-panel");
+    var counter = 0;
+    for (var p = 0; p < panels.length; p++) {
+      var candidates = panels[p].querySelectorAll(
+        ":scope > .card, :scope > .sub-panel > .card, :scope > .cuthub-guides-list > .cuthub-guide-card, :scope > .cuthub-launcher-grid > .cuthub-launch-card, :scope > .grid > .card, :scope > .two-col > .card, :scope > .step-box"
+      );
+      for (var c = 0; c < candidates.length; c++) {
+        wrapCardAsDrawer(candidates[c], counter++);
+      }
+    }
+
+    // 3. Wire Expand All / Collapse All buttons
+    var expandBtn = document.getElementById("cuthubExpandAllBtn");
+    var collapseBtn = document.getElementById("cuthubCollapseAllBtn");
+
+    if (expandBtn) {
+      expandBtn.addEventListener("click", function() {
+        var activePanel = document.querySelector(".master-panel.active");
+        if (!activePanel) return;
+        var secs = activePanel.querySelectorAll(".cuthub-sec-drawer");
+        for (var i = 0; i < secs.length; i++) setSectionOpen(secs[i], true);
+        var dets = activePanel.querySelectorAll("details");
+        for (var j = 0; j < dets.length; j++) dets[j].setAttribute("open", "");
+      });
+    }
+
+    if (collapseBtn) {
+      collapseBtn.addEventListener("click", function() {
+        var secs = document.querySelectorAll(".cuthub-sec-drawer");
+        for (var i = 0; i < secs.length; i++) setSectionOpen(secs[i], false);
+        var dets = document.querySelectorAll("details");
+        for (var j = 0; j < dets.length; j++) dets[j].removeAttribute("open");
+        var navDrawer = document.getElementById("cuthubDrawer");
+        var navToggle = document.getElementById("cuthubDrawerToggle");
+        var navChev = document.getElementById("cuthubDrawerChev");
+        if (navDrawer && navToggle) {
+          navDrawer.hidden = true;
+          navDrawer.setAttribute("aria-hidden", "true");
+          navToggle.setAttribute("aria-expanded", "false");
+          if (navChev) navChev.innerHTML = "&#9662;";
+        }
+      });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initAllDrawers);
+  } else {
+    initAllDrawers();
+  }
 })();
 </script>
 
