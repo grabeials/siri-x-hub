@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#000000">
-  <title>ReeseBrain v0.2.30 - TEMPORARY SANITIZED PREVIEW (Tappable FRAME &amp; DATA Pills)</title>
+  <title>ReeseBrain v0.2.34 - TEMPORARY SANITIZED PREVIEW (Splash Text Fix)</title>
   <style>
     :root {
       color-scheme: dark;
@@ -2819,27 +2819,31 @@
     }
     .mc-splash-anchor {
       position: relative;
-      display: inline-block;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       max-width: 92vw;
+      margin: 0 auto 4px;
     }
     #mc-splash-text {
-      position: absolute;
-      right: -12px;
-      top: -10px;
-      max-width: min(210px, 56vw);
-      padding: 2px 6px;
+      position: relative;
+      order: -1;
+      align-self: flex-end;
+      margin: 0 0 22px 0;
+      max-width: min(230px, 72vw);
+      padding: 4px 8px;
       background: transparent;
       border: 0;
       color: #FFE853;
       font-family: var(--mono, ui-monospace, monospace);
-      font-size: clamp(11px, 3vw, 13.5px);
+      font-size: clamp(11.5px, 3.1vw, 13.5px);
       font-weight: 800;
-      line-height: 1.15;
+      line-height: 1.18;
       letter-spacing: 0.01em;
       text-align: center;
       text-shadow: 2px 2px 0 #3f3200, -1px -1px 0 #2b2200, 0 0 12px rgba(255, 215, 0, 0.34);
       transform-origin: center center;
-      transform: rotate(-16deg) scale(1);
+      transform: rotate(-8deg) scale(1);
       animation: mcSplashPulse 1.15s ease-in-out infinite;
       cursor: pointer;
       user-select: none;
@@ -2854,8 +2858,8 @@
       border-radius: 6px;
     }
     @keyframes mcSplashPulse {
-      0%, 100% { transform: rotate(-16deg) scale(0.95); }
-      50% { transform: rotate(-16deg) scale(1.07); }
+      0%, 100% { transform: rotate(-8deg) scale(0.95); }
+      50% { transform: rotate(-8deg) scale(1.05); }
     }
     @media (prefers-reduced-motion: reduce) {
       #mc-splash-text {
@@ -6057,7 +6061,7 @@
         <g id="neural-nodes-group"></g>
       </svg>
     </div>
-    <div class="mc-splash-anchor"><h1 class="splash-title">ReeseBrain</h1><button type="button" id="mc-splash-text" title="Tap for another joke" aria-label="Minecraft-style splash joke. Tap for another joke" data-live-ignore="true">Now with 100% fewer mystery pills!</button></div>
+    <div class="mc-splash-anchor"><h1 class="splash-title">ReeseBrain</h1><button type="button" id="mc-splash-text" title="Tap to open All Items Map" aria-label="Splash shortcut: tap to open All Items Map" data-live-ignore="true">Now with 100% fewer mystery pills!</button></div>
     <p class="splash-subtitle">Agent Reeses Neural Vault</p>
     <button id="btn-enter" type="button">ENTER</button>
   </div>
@@ -7414,6 +7418,14 @@
           </p>
 
           <div class="log-entry">
+              <div class="log-head">
+                <span class="log-title">ReeseBrain.html v0.2.34 - Splash Text Overlap &amp; Dismiss Fix</span>
+                <span class="status-badge status-Live">Live</span>
+              </div>
+              <div class="log-meta">2026-12-27 PT | FIX + MOBILE QA | APPEND-ONLY PERMANENT HISTORY</div>
+              <p class="log-body">Fixed three bugs in the Minecraft-style splash text (<code>#mc-splash-text</code>) on the entry screen: (1) repositioned the yellow tilted pulsing splash text into its own top-right flex slot above <code>ReeseBrain</code> so it never overlaps the title on iPhone viewports (<code>390x844</code> and <code>375x812</code>); (2) removed the stale duplicate <code>v0.2.29</code> click listener that pointed to <code>5 Ways</code> and updated the <code>aria-label</code> to <code>All Items Map</code>; (3) fixed the splash dismiss fallback to use <code>#splash-gate.unlocked</code> (matching the gate CSS) instead of the unused <code>.is-hidden</code> class, ensuring tapping any splash joke cleanly enters the vault and opens <strong>All Items Map</strong>. Kept all 102 unique jokes (including <code>ENTER</code> and <code>102</code>) intact.</p>
+            </div>
+            <div class="log-entry">
               <div class="log-head">
                 <span class="log-title">ReeseBrain.html v0.2.33 - Tightened Plain-English Swap UI &amp; Mobile Fit</span>
                 <span class="status-badge status-Live">Live</span>
@@ -13635,34 +13647,8 @@
         return next;
       }
       pickRandomJoke();
-      el.setAttribute("title", "Tap to open 5 Ways to Change Layout & Split Map");
-      el.setAttribute("aria-label", "Splash shortcut: tap to open 5 Ways to Change Layout and Split Map");
-      el.addEventListener("click", function (ev) {
-        ev.preventDefault();
-        ev.stopPropagation();
-        var enterBtn = document.getElementById("btn-enter");
-        if (enterBtn) {
-          enterBtn.click();
-        } else {
-          var sg = document.getElementById("splash-gate");
-          if (sg) { sg.classList.add("is-hidden"); sg.setAttribute("aria-hidden", "true"); sg.style.display = "none"; }
-        }
-        setTimeout(function () {
-          var target = document.getElementById("rb-five-ways-hub");
-          if (typeof window.rbJumpToAndHighlight === "function" && target) {
-            window.rbJumpToAndHighlight(target, {
-              openHub: true,
-              hubTab: "controls",
-              expandEl: true,
-              toast: "Opened 5 Ways to Change Layout & Split Map",
-              toastKind: "jump"
-            });
-          } else {
-            var openBtn = document.getElementById("btn-open-settings-hub");
-            if (openBtn) openBtn.click();
-          }
-        }, 120);
-      });
+      el.setAttribute("title", "Tap to open All Items Map");
+      el.setAttribute("aria-label", "Splash shortcut: tap to open All Items Map");
     })();
   </script>
 
@@ -14598,22 +14584,25 @@
         }
       });
 
-      // Rewire #mc-splash-text to open Master Map (Backdoor) directly
+      // Wire #mc-splash-text to dismiss splash gate and open All Items Map directly
       var splashEl = document.getElementById("mc-splash-text");
       if (splashEl) {
         splashEl.setAttribute("title", "Tap to open All Items Map");
-        splashEl.setAttribute("aria-label", "Splash shortcut: tap to open Master Map backdoor list");
+        splashEl.setAttribute("aria-label", "Splash shortcut: tap to open All Items Map");
         splashEl.addEventListener("click", function (ev) {
           ev.preventDefault();
           ev.stopPropagation();
           if (typeof ev.stopImmediatePropagation === "function") ev.stopImmediatePropagation();
+          var sg = document.getElementById("splash-gate");
           var enterBtn = document.getElementById("btn-enter");
           if (enterBtn) {
             enterBtn.click();
-          } else {
-            var sg = document.getElementById("splash-gate");
-            if (sg) { sg.classList.add("is-hidden"); sg.setAttribute("aria-hidden", "true"); sg.style.display = "none"; }
           }
+          if (sg) {
+            sg.classList.add("unlocked");
+            sg.setAttribute("aria-hidden", "true");
+          }
+          document.body.classList.remove("gate-locked");
           setTimeout(openMasterMap, 120);
         }, true);
       }
@@ -14764,7 +14753,7 @@
 
       function buildPlainEnglish(snap) {
         var lines = [
-          "ReeseBrain v0.2.33 Change Receipt",
+          "ReeseBrain v0.2.34 Change Receipt",
           "Split Map Overlay: " + (snap.splitOn ? "ON" : "OFF"),
           "FRAME Color: " + snap.frameHex + " (FX " + snap.fxF + "%)",
           "DATA Color: " + snap.dataHex + " (FX " + snap.fxD + "%)",
@@ -14797,7 +14786,7 @@
         var snap = collectSnapshot();
         var varsText = buildCompactVars(snap);
         var now = new Date();
-        var stamp = "v0.2.33 | " + now.toTimeString().slice(0, 8);
+        var stamp = "v0.2.34 | " + now.toTimeString().slice(0, 8);
 
         document.querySelectorAll("[data-rb-receipt-widget]").forEach(function (box) {
           box.querySelectorAll(".rb-rcp-mode-btn").forEach(function (btn) {
