@@ -5976,6 +5976,47 @@
       display: none !important;
     }
 
+  
+    /* === v0.2.33 Tightened Plain-English Swap UI & Mobile Fit Polish === */
+    .rb-fd-swap-btn,
+    .rb-fd-mini-btn,
+    .rb-mm-chip,
+    .rb-mm-link-btn,
+    .rb-rcp-mode-btn {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .rb-fd-swap-btn {
+      font-size: 10.5px;
+      padding: 8px 6px;
+    }
+    .rb-mm-filters {
+      gap: 4px;
+    }
+    .rb-mm-chip {
+      padding: 4px 8px;
+      font-size: 10px;
+    }
+    .rb-mm-meta-actions {
+      gap: 4px;
+      flex-wrap: nowrap;
+    }
+    .rb-mm-link-btn {
+      padding: 4px 7px;
+      font-size: 9.5px;
+    }
+    .rb-rcp-mode-btn {
+      padding: 5px 10px;
+      font-size: 10px;
+    }
+    .rb-rcp-line-k {
+      font-size: 10.5px;
+    }
+    .rb-rcp-line-v {
+      font-size: 10px;
+    }
+
   </style>
 </head>
 <body class="gate-locked split-preview-on">
@@ -6272,9 +6313,9 @@
           <div class="sh-section">
             <div class="sh-sec-lbl">Layout Preset &amp; Button Density</div>
             <div class="hc-seg-row" data-hc-group="layout">
-              <button type="button" class="hc-seg-btn" data-hc-layout="grid2x2" aria-pressed="true">2x2 Grid</button>
+              <button type="button" class="hc-seg-btn" data-hc-layout="grid2x2" aria-pressed="true">Grid</button>
               <button type="button" class="hc-seg-btn" data-hc-layout="stacked" aria-pressed="false">Stacked</button>
-              <button type="button" class="hc-seg-btn" data-hc-layout="row" aria-pressed="false">Single Row</button>
+              <button type="button" class="hc-seg-btn" data-hc-layout="row" aria-pressed="false">One Row</button>
             </div>
             <div class="hc-seg-row" data-hc-group="density">
               <button type="button" class="hc-seg-btn" data-hc-density="compact" aria-pressed="false">Compact</button>
@@ -6350,10 +6391,10 @@
           <div class="sh-section">
       <div class="rb-rcp-box" data-rb-receipt-widget="hub-info">
         <div class="rb-rcp-head">
-          <span class="rb-rcp-title">Live Change Receipt (v0.2.32)</span>
+          <span class="rb-rcp-title">Change Receipt</span>
           <div class="rb-rcp-seg" role="group" aria-label="Change receipt format mode">
-            <button type="button" class="rb-rcp-mode-btn" data-rcp-mode="vars">Compact Vars</button>
-            <button type="button" class="rb-rcp-mode-btn" data-rcp-mode="card">Screenshot Card</button>
+            <button type="button" class="rb-rcp-mode-btn" data-rcp-mode="vars">Vars</button>
+            <button type="button" class="rb-rcp-mode-btn" data-rcp-mode="card">Card</button>
             <button type="button" class="rb-rcp-mode-btn" data-rcp-mode="both">Both</button>
           </div>
         </div>
@@ -6431,9 +6472,9 @@
       </div>
       <div style="font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:0.04em;">Layout Preset</div>
       <div class="hc-seg-row" data-hc-group="layout">
-        <button type="button" class="hc-seg-btn" data-hc-layout="grid2x2" aria-pressed="true">2x2 Grid</button>
+        <button type="button" class="hc-seg-btn" data-hc-layout="grid2x2" aria-pressed="true">Grid</button>
         <button type="button" class="hc-seg-btn" data-hc-layout="stacked" aria-pressed="false">Stacked</button>
-        <button type="button" class="hc-seg-btn" data-hc-layout="row" aria-pressed="false">Single Row</button>
+        <button type="button" class="hc-seg-btn" data-hc-layout="row" aria-pressed="false">One Row</button>
       </div>
       <div style="font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:0.04em;">Button Density</div>
       <div class="hc-seg-row" data-hc-group="density">
@@ -7372,6 +7413,13 @@
             Verified state updates across Agent Reeses memories, Google Drive ReeseBrain folders, private GitHub sync, and Bridge Part 18 parity (Parts 1-17 sealed).
           </p>
 
+          <div class="log-entry">
+              <div class="log-head">
+                <span class="log-title">ReeseBrain.html v0.2.33 - Tightened Plain-English Swap UI &amp; Mobile Fit</span>
+                <span class="status-badge status-Live">Live</span>
+              </div>
+              <p class="log-body">Tightened and rewrote labels across the quick-swap <strong>FRAME / DATA</strong> popup, <strong>All Items Map</strong>, and <strong>Change Receipt</strong> in plain everyday English (<code>Layout (FRAME)</code>, <code>Your Data (DATA)</code>, <code>Color Borders</code>, <code>Tab Layout</code>, <code>Reset Swaps</code>, <code>Changed</code>, <code>Vars | Card | Both</code>). Consolidated item groups from 6 down to 3 (<code>Nav</code>, <code>Cards</code>, <code>Setup</code>) and added single-line mobile fit styling so buttons, filter chips, and labels stay crisp at <code>390x844</code> and <code>375x812</code> with zero clipping or overflow. Preserved all <code>v0.2.32</code> features.</p>
+            </div>
           <div class="log-entry">
               <div class="log-head">
                 <span class="log-title">ReeseBrain.html v0.2.32 - 3-Mode Change Receipt (Compact Vars / Screenshot Card / Both)</span>
@@ -8512,10 +8560,10 @@
                 <div class="sm-card">
       <div class="rb-rcp-box" data-rb-receipt-widget="guides-splitmap">
         <div class="rb-rcp-head">
-          <span class="rb-rcp-title">Live Change Receipt (v0.2.32)</span>
+          <span class="rb-rcp-title">Change Receipt</span>
           <div class="rb-rcp-seg" role="group" aria-label="Change receipt format mode">
-            <button type="button" class="rb-rcp-mode-btn" data-rcp-mode="vars">Compact Vars</button>
-            <button type="button" class="rb-rcp-mode-btn" data-rcp-mode="card">Screenshot Card</button>
+            <button type="button" class="rb-rcp-mode-btn" data-rcp-mode="vars">Vars</button>
+            <button type="button" class="rb-rcp-mode-btn" data-rcp-mode="card">Card</button>
             <button type="button" class="rb-rcp-mode-btn" data-rcp-mode="both">Both</button>
           </div>
         </div>
@@ -8663,9 +8711,9 @@
             <p class="setting-desc" style="margin:0 0 8px 0;">Multiple ways to change it: use these controls, tap the small <strong>FRAME</strong> pill above the 2x2 bar for the floating quick-switcher, or jump to <strong>Guides (3) &gt; Split Map</strong> for live colors. Saved in <code>reesebrain_hero_controls_v1</code>.</p>
             <div style="font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:0.04em;">Layout Preset</div>
             <div class="hc-seg-row" data-hc-group="layout">
-              <button type="button" class="hc-seg-btn" data-hc-layout="grid2x2" aria-pressed="true">2x2 Grid</button>
+              <button type="button" class="hc-seg-btn" data-hc-layout="grid2x2" aria-pressed="true">Grid</button>
               <button type="button" class="hc-seg-btn" data-hc-layout="stacked" aria-pressed="false">Stacked</button>
-              <button type="button" class="hc-seg-btn" data-hc-layout="row" aria-pressed="false">Single Row</button>
+              <button type="button" class="hc-seg-btn" data-hc-layout="row" aria-pressed="false">One Row</button>
             </div>
             <div style="font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:0.04em;">Button Sizing / Density</div>
             <div class="hc-seg-row" data-hc-group="density">
@@ -13623,8 +13671,8 @@
     <div class="rb-fd-dialog" id="rb-fd-dialog" data-fd-mode="frame">
       <div class="rb-fd-head">
         <div>
-          <div class="rb-fd-title" id="rb-fd-modal-title">FRAME = Shared UI Shell</div>
-          <p class="rb-fd-sub" id="rb-fd-modal-sub">Same layout/design reusable across Brains</p>
+          <div class="rb-fd-title" id="rb-fd-modal-title">Layout (FRAME)</div>
+          <p class="rb-fd-sub" id="rb-fd-modal-sub">Design and buttons shared across Brains</p>
         </div>
         <button type="button" class="hc-close-btn" id="rb-fd-close">Done</button>
       </div>
@@ -13634,22 +13682,22 @@
           <div class="rb-fd-target-name" id="rb-fd-target-name">Selected Item</div>
           <span class="rb-fd-status-chip" id="rb-fd-override-status">DEFAULT</span>
         </div>
-        <div class="rb-fd-label" style="margin-bottom:5px;"><span>Switch Layer: FRAME &lt;-&gt; DATA</span></div>
+        <div class="rb-fd-label" style="margin-bottom:5px;"><span>Change Type</span></div>
         <div class="rb-fd-swap-seg">
-          <button type="button" class="rb-fd-swap-btn" id="rb-fd-btn-set-frame" data-fd-set-layer="frame">FRAME (Shared UI)</button>
-          <button type="button" class="rb-fd-swap-btn" id="rb-fd-btn-set-data" data-fd-set-layer="data">DATA (Isolated)</button>
+          <button type="button" class="rb-fd-swap-btn" id="rb-fd-btn-set-frame" data-fd-set-layer="frame">Layout (FRAME)</button>
+          <button type="button" class="rb-fd-swap-btn" id="rb-fd-btn-set-data" data-fd-set-layer="data">Data (DATA)</button>
         </div>
         <div class="rb-fd-reset-row">
-          <button type="button" class="rb-fd-mini-btn" id="rb-fd-reset-one">Reset This Item</button>
-          <button type="button" class="rb-fd-mini-btn" id="rb-fd-reset-all">Reset All Overrides</button>
+          <button type="button" class="rb-fd-mini-btn" id="rb-fd-reset-one">Reset Item</button>
+          <button type="button" class="rb-fd-mini-btn" id="rb-fd-reset-all">Reset All</button>
         </div>
       </div>
 
       <div class="rb-fd-group">
         <div class="rb-switch-card" style="padding:0;background:transparent;border:0;">
           <div class="rb-switch-copy">
-            <div class="rb-switch-title" style="font-size:12px;">Split Map Overlay</div>
-            <div class="rb-switch-sub" style="font-size:10.5px;">Show or hide FRAME/DATA borders across the app</div>
+            <div class="rb-switch-title" style="font-size:12px;">Color Borders</div>
+            <div class="rb-switch-sub" style="font-size:10.5px;">Show or hide FRAME/DATA outlines</div>
           </div>
           <button type="button" class="rb-ios-switch" id="rb-sw-fd-popup" role="switch" aria-checked="true" aria-label="Toggle Split Map overlay ON or OFF" data-rb-split-switch="true" data-live-ignore="true">
             <span class="rb-ios-badge" aria-hidden="true">ON</span>
@@ -13660,19 +13708,19 @@
 
       <div id="rb-fd-frame-section">
         <div class="rb-fd-group">
-          <div class="rb-fd-label"><span>Layout / Shared UI Preset</span></div>
+          <div class="rb-fd-label"><span>Tab Layout</span></div>
           <div class="hc-seg-row" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;">
-            <button type="button" class="hc-seg-btn" data-fd-layout="grid2x2">2x2 Grid</button>
+            <button type="button" class="hc-seg-btn" data-fd-layout="grid2x2">Grid</button>
             <button type="button" class="hc-seg-btn" data-fd-layout="stacked">Stacked</button>
-            <button type="button" class="hc-seg-btn" data-fd-layout="row">Single Row</button>
+            <button type="button" class="hc-seg-btn" data-fd-layout="row">One Row</button>
           </div>
         </div>
         <div class="rb-fd-group">
-          <div class="rb-fd-label"><span>FRAME Glow / Effects</span><span id="rb-fd-frame-pct">100%</span></div>
+          <div class="rb-fd-label"><span>Layout Glow</span><span id="rb-fd-frame-pct">100%</span></div>
           <input type="range" min="0" max="100" step="5" value="100" class="rb-fd-slider" id="rb-fd-frame-slider" aria-label="FRAME glow effects intensity">
         </div>
         <div class="rb-fd-group">
-          <div class="rb-fd-label"><span>FRAME Color Quick Swatches</span></div>
+          <div class="rb-fd-label"><span>Layout Color</span></div>
           <div class="rb-fd-swatches">
             <button type="button" class="rb-fd-swatch" style="background:#818cf8;" data-fd-color-kind="frame" data-fd-hex="#818cf8" data-fd-rgb="129, 140, 248" aria-label="Indigo"></button>
             <button type="button" class="rb-fd-swatch" style="background:#22d3ee;" data-fd-color-kind="frame" data-fd-hex="#22d3ee" data-fd-rgb="34, 211, 238" aria-label="Cyan"></button>
@@ -13689,11 +13737,11 @@
 
       <div id="rb-fd-data-section" hidden>
         <div class="rb-fd-group">
-          <div class="rb-fd-label"><span>DATA Glow / Effects</span><span id="rb-fd-data-pct">100%</span></div>
+          <div class="rb-fd-label"><span>Data Glow</span><span id="rb-fd-data-pct">100%</span></div>
           <input type="range" min="0" max="100" step="5" value="100" class="rb-fd-slider" id="rb-fd-data-slider" aria-label="DATA glow effects intensity">
         </div>
         <div class="rb-fd-group">
-          <div class="rb-fd-label"><span>DATA Color Quick Swatches</span></div>
+          <div class="rb-fd-label"><span>Data Color</span></div>
           <div class="rb-fd-swatches">
             <button type="button" class="rb-fd-swatch" style="background:#f472b6;" data-fd-color-kind="data" data-fd-hex="#f472b6" data-fd-rgb="244, 114, 182" aria-label="Hot Magenta"></button>
             <button type="button" class="rb-fd-swatch" style="background:#fb7185;" data-fd-color-kind="data" data-fd-hex="#fb7185" data-fd-rgb="251, 113, 133" aria-label="Rose"></button>
@@ -13703,7 +13751,7 @@
           </div>
         </div>
         <div class="rb-fd-group">
-          <div class="rb-fd-label"><span>Live Brain Counts</span></div>
+          <div class="rb-fd-label"><span>Brain Totals</span></div>
           <div class="rb-fd-counts" id="rb-fd-counts">Checking counts...</div>
         </div>
         <div class="rb-fd-actions">
@@ -13805,8 +13853,8 @@
         if (!backdrop || !dialog) return;
         var isFrame = kind === "frame";
         dialog.setAttribute("data-fd-mode", isFrame ? "frame" : "data");
-        if (titleEl) titleEl.textContent = isFrame ? "FRAME = Shared UI Shell" : "DATA = Isolated Private Items";
-        if (subEl) subEl.textContent = isFrame ? "Same layout/design reusable across Brains" : "Belongs only to this Brain, never mixed into Shared UI";
+        if (titleEl) titleEl.textContent = isFrame ? "Layout (FRAME)" : "Your Data (DATA)";
+        if (subEl) subEl.textContent = isFrame ? "Design and buttons shared across Brains" : "Private items just for this Brain";
         if (frameSec) frameSec.hidden = !isFrame;
         if (dataSec) dataSec.hidden = isFrame;
 
@@ -13971,35 +14019,35 @@
       <div class="rb-mm-head">
         <div class="rb-mm-head-top">
           <div>
-            <h2 class="rb-mm-title" id="rb-mm-title">Master Map (Backdoor)</h2>
-            <p class="rb-mm-sub">Single-tab list of all items with locks, Jump, and live FRAME | DATA switch</p>
+            <h2 class="rb-mm-title" id="rb-mm-title">All Items Map</h2>
+            <p class="rb-mm-sub">Switch FRAME/DATA or jump to any item below</p>
           </div>
           <button type="button" class="hc-close-btn" id="rb-mm-close">Done</button>
         </div>
-        <input type="search" id="rb-mm-search" class="rb-mm-search" placeholder="Search tabs, KPIs, drawers, settings, guides..." aria-label="Search Master Map items">
+        <input type="search" id="rb-mm-search" class="rb-mm-search" placeholder="Search items, cards, settings..." aria-label="Search Master Map items">
         <div class="rb-mm-filters" id="rb-mm-filters">
           <button type="button" class="rb-mm-chip is-active" data-mm-filter="all">All</button>
-          <button type="button" class="rb-mm-chip" data-mm-filter="frame">FRAME</button>
-          <button type="button" class="rb-mm-chip" data-mm-filter="data">DATA</button>
+          <button type="button" class="rb-mm-chip" data-mm-filter="frame">Layout</button>
+          <button type="button" class="rb-mm-chip" data-mm-filter="data">Data</button>
           <button type="button" class="rb-mm-chip" data-mm-filter="locked">Locked</button>
-          <button type="button" class="rb-mm-chip" data-mm-filter="swapped">Swapped</button>
+          <button type="button" class="rb-mm-chip" data-mm-filter="swapped">Changed</button>
         </div>
         <div class="rb-mm-meta-bar">
           <div class="rb-mm-counts" id="rb-mm-counts">0 items</div>
           <div class="rb-mm-meta-actions">
-            <button type="button" class="rb-mm-link-btn" id="rb-mm-reset-all">Reset All Swaps</button>
+            <button type="button" class="rb-mm-link-btn" id="rb-mm-reset-all">Reset Swaps</button>
             <button type="button" class="rb-mm-link-btn" id="rb-mm-toggle-receipt">Receipt</button>
-            <button type="button" class="rb-mm-link-btn" id="rb-mm-open-hub">5 Ways / Settings Hub</button>
+            <button type="button" class="rb-mm-link-btn" id="rb-mm-open-hub">Settings</button>
           </div>
         </div>
       </div>
       <div id="rb-mm-receipt-drawer" class="rb-mm-receipt-drawer" hidden>
       <div class="rb-rcp-box" data-rb-receipt-widget="mm">
         <div class="rb-rcp-head">
-          <span class="rb-rcp-title">Live Change Receipt (v0.2.32)</span>
+          <span class="rb-rcp-title">Change Receipt</span>
           <div class="rb-rcp-seg" role="group" aria-label="Change receipt format mode">
-            <button type="button" class="rb-rcp-mode-btn" data-rcp-mode="vars">Compact Vars</button>
-            <button type="button" class="rb-rcp-mode-btn" data-rcp-mode="card">Screenshot Card</button>
+            <button type="button" class="rb-rcp-mode-btn" data-rcp-mode="vars">Vars</button>
+            <button type="button" class="rb-rcp-mode-btn" data-rcp-mode="card">Card</button>
             <button type="button" class="rb-rcp-mode-btn" data-rcp-mode="both">Both</button>
           </div>
         </div>
@@ -14126,7 +14174,7 @@
           addItem({
             key: key,
             title: cleanLabel(btn, btn.id || "Hero Control " + (idx + 1)),
-            group: "Hero",
+            group: "Nav",
             defaultLayer: "frame",
             locked: detectLocked(btn),
             el: btn,
@@ -14152,7 +14200,7 @@
           addItem({
             key: key,
             title: title,
-            group: "KPI",
+            group: "Cards",
             defaultLayer: "data",
             locked: detectLocked(card),
             el: card,
@@ -14168,7 +14216,7 @@
           var title = cleanLabel(sumLeft, det.id || "Drawer " + (idx + 1));
           var isSettings = !!det.closest("#tab-settings, #settings-hub-backdrop, .settings-hub-panel") || (det.id && det.id.indexOf("set-") !== -1);
           var isInfo = !!det.closest("#sh-panel-info") || /info|shared ui|5 ways|guide/i.test(title);
-          var group = isSettings ? "Settings" : (isInfo ? "Info" : "Drawer");
+          var group = (isSettings || isInfo) ? "Setup" : "Cards";
           var key = det.getAttribute("data-rb-layer-key") || ("drw-" + (det.id || slugify(title) + "-" + idx));
           det.setAttribute("data-rb-layer-key", key);
           det.setAttribute("data-rb-default-layer", "data");
@@ -14266,7 +14314,7 @@
           if (nameEl) nameEl.textContent = "Selected Item";
         }
         if (statusEl) {
-          statusEl.textContent = isSwapped ? "SWAPPED" : "DEFAULT";
+          statusEl.textContent = isSwapped ? "CHANGED" : "DEFAULT";
           statusEl.classList.toggle("is-swapped", isSwapped);
         }
         if (btnF) {
@@ -14285,8 +14333,8 @@
         var dataSec = document.getElementById("rb-fd-data-section");
         var isFrame = eff === "frame";
         if (dialog) dialog.setAttribute("data-fd-mode", isFrame ? "frame" : "data");
-        if (titleEl) titleEl.textContent = isFrame ? "FRAME = Shared UI Shell" : "DATA = Isolated Private Items";
-        if (subEl) subEl.textContent = isFrame ? "Same layout/design reusable across Brains" : "Belongs only to this Brain, never mixed into Shared UI";
+        if (titleEl) titleEl.textContent = isFrame ? "Layout (FRAME)" : "Your Data (DATA)";
+        if (subEl) subEl.textContent = isFrame ? "Design and buttons shared across Brains" : "Private items just for this Brain";
         if (frameSec) frameSec.hidden = !isFrame;
         if (dataSec) dataSec.hidden = isFrame;
       }
@@ -14390,7 +14438,7 @@
         });
 
         if (mmCounts) {
-          mmCounts.textContent = filtered.length + "/" + total + " | FRAME:" + fCount + " DATA:" + dCount + " LOCK:" + lCount + " SWAP:" + sCount;
+          mmCounts.textContent = filtered.length + " items | " + fCount + " Layout | " + dCount + " Data | " + sCount + " Changed";
         }
         mmList.innerHTML = "";
         if (!filtered.length) {
@@ -14429,7 +14477,7 @@
           if (item.isSwapped) {
             var sTag = document.createElement("span");
             sTag.className = "rb-mm-swapped-tag";
-            sTag.textContent = "SWAPPED";
+            sTag.textContent = "CHANGED";
             badges.appendChild(sTag);
           }
 
@@ -14553,7 +14601,7 @@
       // Rewire #mc-splash-text to open Master Map (Backdoor) directly
       var splashEl = document.getElementById("mc-splash-text");
       if (splashEl) {
-        splashEl.setAttribute("title", "Tap to open Master Map (Backdoor)");
+        splashEl.setAttribute("title", "Tap to open All Items Map");
         splashEl.setAttribute("aria-label", "Splash shortcut: tap to open Master Map backdoor list");
         splashEl.addEventListener("click", function (ev) {
           ev.preventDefault();
@@ -14716,7 +14764,7 @@
 
       function buildPlainEnglish(snap) {
         var lines = [
-          "ReeseBrain v0.2.32 Change Receipt",
+          "ReeseBrain v0.2.33 Change Receipt",
           "Split Map Overlay: " + (snap.splitOn ? "ON" : "OFF"),
           "FRAME Color: " + snap.frameHex + " (FX " + snap.fxF + "%)",
           "DATA Color: " + snap.dataHex + " (FX " + snap.fxD + "%)",
@@ -14724,7 +14772,7 @@
           "Density: " + snap.density,
           "Make FRAME/DATA Pills Tappable: " + (snap.fdTap ? "ON" : "OFF"),
           "5 Ways Shortcut Toggle: " + (snap.fiveW ? "ON" : "OFF"),
-          "Swapped Items (" + snap.swaps.length + "):"
+          "Changed Items (" + snap.swaps.length + "):"
         ];
         if (!snap.swaps.length) {
           lines.push("  None (all items at default FRAME/DATA layer)");
@@ -14749,7 +14797,7 @@
         var snap = collectSnapshot();
         var varsText = buildCompactVars(snap);
         var now = new Date();
-        var stamp = "v0.2.32 | " + now.toTimeString().slice(0, 8);
+        var stamp = "v0.2.33 | " + now.toTimeString().slice(0, 8);
 
         document.querySelectorAll("[data-rb-receipt-widget]").forEach(function (box) {
           box.querySelectorAll(".rb-rcp-mode-btn").forEach(function (btn) {
@@ -14768,12 +14816,12 @@
           if (linesEl) {
             linesEl.innerHTML = "";
             var rows = [
-              ["Split Map Overlay", snap.splitOn ? "ON" : "OFF"],
-              ["FRAME Color / FX", snap.frameHex + " (" + snap.fxF + "%)"],
-              ["DATA Color / FX", snap.dataHex + " (" + snap.fxD + "%)"],
-              ["Layout Preset", snap.layout],
-              ["Density", snap.density],
-              ["Pills Tappable", snap.fdTap ? "ON" : "OFF"],
+              ["Color Borders", snap.splitOn ? "ON" : "OFF"],
+              ["Layout Color / Glow", snap.frameHex + " (" + snap.fxF + "%)"],
+              ["Data Color / Glow", snap.dataHex + " (" + snap.fxD + "%)"],
+              ["Tab Layout", snap.layout],
+              ["Spacing", snap.density],
+              ["Tap Pills", snap.fdTap ? "ON" : "OFF"],
               ["5 Ways Shortcut", snap.fiveW ? "ON" : "OFF"]
             ];
             rows.forEach(function (pair) {
@@ -14791,7 +14839,7 @@
             });
             var hdr = document.createElement("div");
             hdr.className = "rb-rcp-swap-hdr";
-            hdr.textContent = "Swapped Items (" + snap.swaps.length + ")";
+            hdr.textContent = "Changed Items (" + snap.swaps.length + ")";
             linesEl.appendChild(hdr);
             if (!snap.swaps.length) {
               var noneRow = document.createElement("div");
