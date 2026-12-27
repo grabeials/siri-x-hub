@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#000000">
-  <title>ReeseBrain v0.2.28 - TEMPORARY SANITIZED PREVIEW (No private data)</title>
+  <title>ReeseBrain v0.2.29 - TEMPORARY SANITIZED PREVIEW (Minecraft Splash)</title>
   <style>
     :root {
       color-scheme: dark;
@@ -2817,33 +2817,50 @@
     .hgs-pill--discreet[hidden] {
       display: none !important;
     }
-    #splash-five-ways-btn.splash-discreet-5ways {
-      margin-top: 14px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.34);
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      color: rgba(148, 163, 184, 0.72);
+    .mc-splash-anchor {
+      position: relative;
+      display: inline-block;
+      max-width: 92vw;
+    }
+    #mc-splash-text {
+      position: absolute;
+      right: -12px;
+      top: -10px;
+      max-width: min(210px, 56vw);
+      padding: 2px 6px;
+      background: transparent;
+      border: 0;
+      color: #FFE853;
       font-family: var(--mono, ui-monospace, monospace);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      font-size: clamp(11px, 3vw, 13.5px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: 0.01em;
+      text-align: center;
+      text-shadow: 2px 2px 0 #3f3200, -1px -1px 0 #2b2200, 0 0 12px rgba(255, 215, 0, 0.34);
+      transform-origin: center center;
+      transform: rotate(-16deg) scale(1);
+      animation: mcSplashPulse 1.15s ease-in-out infinite;
       cursor: pointer;
-      box-shadow: none;
-      opacity: 0.78;
-      transition: opacity 160ms ease, color 160ms ease, border-color 160ms ease, background 160ms ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      z-index: 6;
+      white-space: normal;
+      word-break: break-word;
     }
-    #splash-five-ways-btn.splash-discreet-5ways:hover,
-    #splash-five-ways-btn.splash-discreet-5ways:focus-visible {
-      opacity: 1;
-      color: #e2e8f0;
-      border-color: rgba(148, 163, 184, 0.42);
-      background: rgba(15, 23, 42, 0.78);
-      outline: none;
+    #mc-splash-text:focus-visible {
+      outline: 2px dashed rgba(255, 232, 83, 0.75);
+      outline-offset: 3px;
+      border-radius: 6px;
     }
-    #splash-five-ways-btn.splash-discreet-5ways[hidden] {
-      display: none !important;
+    @keyframes mcSplashPulse {
+      0%, 100% { transform: rotate(-16deg) scale(0.95); }
+      50% { transform: rotate(-16deg) scale(1.07); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #mc-splash-text {
+        animation: none;
+      }
     }
     .hgs-pill--split {
       border-color: rgba(var(--split-data-rgb), calc(0.25 + 0.45 * var(--fx-data)));
@@ -5265,10 +5282,9 @@
         <g id="neural-nodes-group"></g>
       </svg>
     </div>
-    <h1 class="splash-title">ReeseBrain</h1>
+    <div class="mc-splash-anchor"><h1 class="splash-title">ReeseBrain</h1><button type="button" id="mc-splash-text" title="Tap for another joke" aria-label="Minecraft-style splash joke. Tap for another joke" data-live-ignore="true">Now with 100% fewer mystery pills!</button></div>
     <p class="splash-subtitle">Agent Reeses Neural Vault</p>
     <button id="btn-enter" type="button">ENTER</button>
-    <button id="splash-five-ways-btn" class="splash-discreet-5ways" type="button" data-rb-5ways-trigger="true" aria-label="Temporary shortcut: open 5 Ways to Change Layout and Split Map" title="Temporary shortcut to 5 Ways to Change Layout &amp; Split Map" data-live-ignore="true">5 Ways</button>
   </div>
 
   <div class="app">
@@ -6586,6 +6602,13 @@
             Verified state updates across Agent Reeses memories, Google Drive ReeseBrain folders, private GitHub sync, and Bridge Part 18 parity (Parts 1-17 sealed).
           </p>
 
+          <div class="log-entry">
+              <div class="log-head">
+                <span class="log-title">ReeseBrain-Preview.html v0.2.29 - Minecraft Splash Text (102 Jokes)</span>
+                <span class="status-badge status-Live">Live</span>
+              </div>
+              <p class="log-body">Replaced the splash screen <code>5 Ways</code> pill with classic Minecraft-style tilted yellow pulsing splash text (<code>#mc-splash-text</code>) powered by <strong>102 unique, sanitized jokes</strong>. Picks a random joke on every load; tapping any displayed splash text dismisses the splash screen, opens Settings Hub &gt; Controls, auto-expands 5 Ways to Change Layout &amp; Split Map, and spotlights it. Respects <code>prefers-reduced-motion</code>.</p>
+            </div>
           <div class="log-entry">
               <div class="log-head">
                 <span class="log-title">ReeseBrain.html v0.2.28 - Discreet 5 Ways Shortcut Inside Actual Main Menu Overlay</span>
@@ -12723,63 +12746,48 @@
 
   <script>
     (function () {
-      var KEY = "reesebrain_temp_5ways_v1";
-      var splashBtn = document.getElementById("splash-five-ways-btn");
-      var heroPill = document.getElementById("hgs-five-ways-pill");
-
-      function readShow() {
-        try {
-          var v = window.localStorage.getItem(KEY);
-          if (v === null) return true;
-          return v === "1";
-        } catch (e) {
-          return true;
+      var MC_SPLASH_JOKES = ["Now with 100% fewer mystery pills!", "Safari cache is my arch nemesis!", "Hard refresh to unlock the future!", "Not the tabs, the actual main menu!", "Check the splash screen first!", "0 of 163 drawers open. Peace at last.", "Dark mode or bust!", "Pure CSS, zero regrets!", "Single-file HTML supremacy!", "Who needs a CDN anyway?", "3D gear physics: certified bouncy!", "Powered by magneto-detent vibes!", "Still looking for 5 Ways?", "There are literally 5 Ways!", "One more tweak before sleep!", "Midnight CSS surgery survivor!", "Does it clip at 375px? Never!", "Symmetry is a love language!", "2x2 grids solve real problems!", "Ping-pong text goes zoom!", "Wait, is Pages done building?", "Add ?cb=timestamp and pray!", "Cache-control: max-age=too long!", "Etag changed? We are so back!", "Console errors: zero. Vibes: high.", "Works offline, sleeps never!", "Touch targets built for thumbs!", "No em-dashes were harmed here!", "Zero emojis, maximum drama!", "Append-only history, forever!", "Never delete, only supersede!", "Backup first, refactor later!", "SHA-256 verified to the bit!", "Split Map: ON! Eyeballs: happy!", "FRAME is the frame, DATA is the photo!", "Sliding switches feel illegally good!", "Toggle it OFF, toggle it ON again!", "Accordion drawers all the way down!", "Expand Menu stays right on top!", "Button click? Check z-index!", "That splash gate was hiding it!", "Built under 200ms local time!", "Zero build steps, pure audacity!", "Just one HTML file in a trench coat!", "4 AM bug? Fixed by 4:02 AM!", "I put a setting in your settings!", "Dim the neon, save your retinas!", "Full neon 100% for brave souls!", "Minimal 0% for minimalist legends!", "Balanced 65% is the golden ratio!", "Your browser knows too much!", "Refresh Safari info for fun facts!", "LocalStorage holds our deepest secrets!", "Wrapped in try/catch for safety!", "Leak scan says: zero hits!", "Sanitized and squeaky clean!", "Bridge puns? We cross them later!", "Don't burn the bridge, sync it!", "Two-way sync, one-way headaches!", "Pixel-perfect at 390x844!", "Respects prefers-reduced-motion!", "No framework, no cry!", "HTML is a programming language (shh)!", "CSS order: -1 is pure magic!", "Overflow: hidden hides my sins!", "Border-radius: 999px everything!", "Box-sizing: border-box saves lives!", "Flexbox wrapped cleanly on mobile!", "Just tap ENTER already!", "Tap me for another bad joke!", "Now 20% more tilted!", "Yellow text makes it official!", "Definitely not a cube game!", "Punching bugs like oak logs!", "Diamond-tier CSS debugging!", "Enchanted with Efficiency V!", "Crafted with 1 HTML and 0 deps!", "Smelting stale CDN caches!", "Redstone logic, but with flex-wrap!", "Watch out for creeper regressions!", "Respawn at last known commit!", "Keep inventory: ON! Zero prune!", "Iron-clad checksums enabled!", "Beacon glow set to 65%!", "No phantoms in the console!", "Sleep? Never heard of that patch!", "Changelog longer than a CVS receipt!", "Every pixel accounted for!", "Mobile Safari tested with grit!", "Thumb-friendly since v0.2.22!", "Scroll into view, smooth as butter!", "Spotlight ring activated!", "Toast notifications: lightly buttered!", "Settings Hub has settings for settings!", "One file to rule them all!", "Commit message: tiny tweak (lie)!", "Works on airplane mode!", "Built with caffeine and determination!", "Certified zero-bloat dark mode!", "Go ahead, tap ENTER!", "ENTER", "102"];
+      window.MC_SPLASH_JOKES = MC_SPLASH_JOKES;
+      var el = document.getElementById("mc-splash-text");
+      if (!el || !MC_SPLASH_JOKES.length) return;
+      var currentIdx = -1;
+      function pickRandomJoke() {
+        if (MC_SPLASH_JOKES.length === 1) return 0;
+        var next = Math.floor(Math.random() * MC_SPLASH_JOKES.length);
+        if (next === currentIdx) next = (next + 1) % MC_SPLASH_JOKES.length;
+        currentIdx = next;
+        el.textContent = MC_SPLASH_JOKES[next];
+        return next;
+      }
+      pickRandomJoke();
+      el.setAttribute("title", "Tap to open 5 Ways to Change Layout & Split Map");
+      el.setAttribute("aria-label", "Splash shortcut: tap to open 5 Ways to Change Layout and Split Map");
+      el.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        var enterBtn = document.getElementById("btn-enter");
+        if (enterBtn) {
+          enterBtn.click();
+        } else {
+          var sg = document.getElementById("splash-gate");
+          if (sg) { sg.classList.add("is-hidden"); sg.setAttribute("aria-hidden", "true"); sg.style.display = "none"; }
         }
-      }
-
-      function syncAll(on) {
-        if (heroPill) heroPill.hidden = !on;
-        if (splashBtn) splashBtn.hidden = !on;
-      }
-
-      if (splashBtn) {
-        splashBtn.addEventListener("click", function (ev) {
-          ev.preventDefault();
-          ev.stopPropagation();
-          var enterBtn = document.getElementById("btn-enter");
-          if (enterBtn) {
-            enterBtn.click();
+        setTimeout(function () {
+          var target = document.getElementById("rb-five-ways-hub");
+          if (typeof window.rbJumpToAndHighlight === "function" && target) {
+            window.rbJumpToAndHighlight(target, {
+              openHub: true,
+              hubTab: "controls",
+              expandEl: true,
+              toast: "Opened 5 Ways to Change Layout & Split Map",
+              toastKind: "jump"
+            });
           } else {
-            var sg = document.getElementById("splash-gate");
-            if (sg) { sg.classList.add("is-hidden"); sg.setAttribute("aria-hidden", "true"); sg.style.display = "none"; }
+            var openBtn = document.getElementById("btn-open-settings-hub");
+            if (openBtn) openBtn.click();
           }
-          setTimeout(function () {
-            var target = document.getElementById("rb-five-ways-hub");
-            if (typeof window.rbJumpToAndHighlight === "function" && target) {
-              window.rbJumpToAndHighlight(target, {
-                openHub: true,
-                hubTab: "controls",
-                expandEl: true,
-                toast: "Opened 5 Ways to Change Layout & Split Map",
-                toastKind: "jump"
-              });
-            } else {
-              var openBtn = document.getElementById("btn-open-settings-hub");
-              if (openBtn) openBtn.click();
-            }
-          }, 120);
-        });
-      }
-
-      document.querySelectorAll('[data-rb-5ways-switch="true"]').forEach(function (sw) {
-        sw.addEventListener("click", function () {
-          setTimeout(function () {
-            syncAll(readShow());
-          }, 0);
-        });
+        }, 120);
       });
-
-      syncAll(readShow());
     })();
   </script>
 
