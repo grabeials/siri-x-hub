@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#000000">
-  <title>ReeseBrain v0.2.26 - TEMPORARY SANITIZED PREVIEW (No private data)</title>
+  <title>ReeseBrain v0.2.27 - TEMPORARY SANITIZED PREVIEW (No private data)</title>
   <style>
     :root {
       color-scheme: dark;
@@ -2817,6 +2817,36 @@
     .hgs-pill--discreet[hidden] {
       display: none !important;
     }
+    #main-nav-tabs .tab-btn.tab-btn--discreet-5ways {
+      order: 2;
+      min-height: 28px;
+      padding: 5px 10px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      background: rgba(15, 23, 42, 0.38);
+      border: 1px solid rgba(148, 163, 184, 0.20);
+      color: rgba(148, 163, 184, 0.80);
+      box-shadow: none;
+      opacity: 0.84;
+      transition: opacity 150ms ease, color 150ms ease, border-color 150ms ease, background 150ms ease;
+    }
+    #main-nav-tabs .tab-btn.tab-btn--discreet-5ways:hover,
+    #main-nav-tabs .tab-btn.tab-btn--discreet-5ways:focus-visible {
+      opacity: 1;
+      color: #e2e8f0;
+      border-color: rgba(148, 163, 184, 0.42);
+      background: rgba(15, 23, 42, 0.82);
+      outline: none;
+    }
+    #main-nav-tabs.tabs--collapsed .tab-btn.tab-btn--discreet-5ways {
+      grid-column: 1 / -1;
+      justify-self: stretch;
+      text-align: center;
+    }
+    #main-nav-tabs .tab-btn.tab-btn--discreet-5ways[hidden] {
+      display: none !important;
+    }
     .hgs-pill--split {
       border-color: rgba(var(--split-data-rgb), calc(0.25 + 0.45 * var(--fx-data)));
       color: var(--split-data-hi);
@@ -5325,7 +5355,7 @@
         <div class="hero-gear-status" aria-label="Quick status controls">
           <button type="button" class="hgs-pill hgs-pill--split hgs-pill-btn" id="hgs-split-pill" aria-pressed="true" aria-label="Toggle Split Map overlay borders" title="Highlights shared UI template (FRAME) vs saved items (DATA)" data-live-ignore="true">Split: ON</button>
           <button type="button" class="hgs-pill hgs-pill-btn" id="hgs-fx-pill" aria-label="Open Effects and Colors dimmer controls" title="Jump to Effects &amp; Colors dimmer sliders" data-live-ignore="true">FX: 100%</button>
-          <button type="button" class="hgs-pill hgs-pill-btn hgs-pill--discreet" id="hgs-five-ways-pill" aria-label="Temporary shortcut: open 5 Ways to Change Layout and Split Map" title="Temporary shortcut to 5 Ways to Change Layout &amp; Split Map" data-live-ignore="true">5 Ways</button>
+          <button type="button" class="hgs-pill hgs-pill-btn hgs-pill--discreet" id="hgs-five-ways-pill" data-rb-5ways-trigger="true" aria-label="Temporary shortcut: open 5 Ways to Change Layout and Split Map" title="Temporary shortcut to 5 Ways to Change Layout &amp; Split Map" data-live-ignore="true">5 Ways</button>
         </div>
       </div>
       <div id="header-details-wrap" class="header-details-wrap" hidden>
@@ -5656,6 +5686,7 @@
       <button class="tab-btn" role="tab" id="tab-changelog" aria-selected="false" aria-controls="panel-changelog" data-tab="changelog">Change Log</button>
       <button class="tab-btn" role="tab" id="tab-guides" aria-selected="false" aria-controls="panel-guides" data-tab="guides">Guides (3)</button>
       <button class="tab-btn" role="tab" id="tab-settings" aria-selected="false" aria-controls="panel-settings" data-tab="settings">Settings</button>
+      <button class="tab-btn tab-btn--discreet-5ways" type="button" id="nav-five-ways-btn" aria-label="Temporary shortcut: open 5 Ways to Change Layout and Split Map" title="Temporary shortcut to 5 Ways to Change Layout &amp; Split Map" data-rb-5ways-trigger="true" data-live-ignore="true">5 Ways</button>
       <button class="tab-btn tab-collapse-btn" type="button" id="btn-toggle-nav-tabs" aria-expanded="false" aria-controls="main-nav-tabs" data-live-ignore="true"><span class="tab-collapse-chev" aria-hidden="true">^</span><span class="tab-collapse-lbl">Expand Menu</span></button>
     </nav>
 
@@ -6557,6 +6588,13 @@
             Verified state updates across Agent Reeses memories, Google Drive ReeseBrain folders, private GitHub sync, and Bridge Part 18 parity (Parts 1-17 sealed).
           </p>
 
+          <div class="log-entry">
+              <div class="log-head">
+                <span class="log-title">ReeseBrain.html v0.2.27 - Discreet 5 Ways Shortcut in Main Menu</span>
+                <span class="status-badge status-Live">Live</span>
+              </div>
+              <p class="log-body">Added a matching discreet muted <code>5 Ways</code> button (<code>#nav-five-ways-btn</code>) right inside the main menu (<code>#main-nav-tabs</code>), visible in both collapsed and expanded menu states alongside the hero gear dock micro-pill (<code>#hgs-five-ways-pill</code>). Both buttons are synced with the <strong>Show temporary &quot;5 Ways&quot; shortcut</strong> toggle (default ON, <code>reesebrain_temp_5ways_v1</code>) and jump straight to <strong>Settings Hub &gt; Controls &gt; 5 Ways to Change Layout &amp; Split Map</strong>, auto-expanding its drawer and spotlighting it. All <code>v0.2.26</code> features and closed-by-default drawers remain intact.</p>
+            </div>
           <div class="log-entry">
               <div class="log-head">
                 <span class="log-title">ReeseBrain.html v0.2.26 - Discreet Temporary 5 Ways Hero Shortcut</span>
@@ -12620,6 +12658,60 @@
       });
 
       apply5WaysVisibility(readShow());
+    })();
+  </script>
+
+
+  <script>
+    (function () {
+      var KEY = "reesebrain_temp_5ways_v1";
+      var navBtn = document.getElementById("nav-five-ways-btn");
+      var heroPill = document.getElementById("hgs-five-ways-pill");
+
+      function readShow() {
+        try {
+          var v = window.localStorage.getItem(KEY);
+          if (v === null) return true;
+          return v === "1";
+        } catch (e) {
+          return true;
+        }
+      }
+
+      function syncAll(on) {
+        if (heroPill) heroPill.hidden = !on;
+        if (navBtn) navBtn.hidden = !on;
+      }
+
+      if (navBtn) {
+        navBtn.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          var target = document.getElementById("rb-five-ways-hub");
+          if (typeof window.rbJumpToAndHighlight === "function" && target) {
+            window.rbJumpToAndHighlight(target, {
+              openHub: true,
+              hubTab: "controls",
+              expandEl: true,
+              toast: "Opened 5 Ways to Change Layout & Split Map",
+              toastKind: "jump"
+            });
+          } else {
+            var openBtn = document.getElementById("btn-open-settings-hub");
+            if (openBtn) openBtn.click();
+          }
+        });
+      }
+
+      document.querySelectorAll('[data-rb-5ways-switch="true"]').forEach(function (sw) {
+        sw.addEventListener("click", function () {
+          setTimeout(function () {
+            syncAll(readShow());
+          }, 0);
+        });
+      });
+
+      syncAll(readShow());
     })();
   </script>
 
