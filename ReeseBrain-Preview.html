@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#000000">
-  <title>ReeseBrain v0.2.23 - TEMPORARY SANITIZED PREVIEW (No private data)</title>
+  <title>ReeseBrain v0.2.24 - TEMPORARY SANITIZED PREVIEW (No private data)</title>
   <style>
     :root {
       color-scheme: dark;
@@ -4668,6 +4668,112 @@
       }
     }
 
+  
+    /* === v0.2.24 Interactive Dock Pills, Inline Hints, Floating Toast & Jump-To Spotlight === */
+    .hgs-pill-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+      font-family: inherit;
+      line-height: 1.15;
+      transition: transform 0.14s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .hgs-pill-btn:hover {
+      border-color: rgba(129, 140, 248, 0.85);
+      box-shadow: 0 0 12px rgba(129, 140, 248, 0.32);
+    }
+    .hgs-pill-btn:active {
+      transform: scale(0.94);
+    }
+    .hgs-pill--split[aria-pressed="false"] {
+      background: rgba(30, 41, 59, 0.65);
+      border-color: rgba(148, 163, 184, 0.35);
+      color: #cbd5e1;
+      box-shadow: none;
+    }
+    .hgs-pill--split[aria-pressed="true"] {
+      background: rgba(var(--split-data-rgb, 244, 114, 182), 0.18);
+      border-color: rgba(var(--split-data-rgb, 244, 114, 182), 0.72);
+      color: var(--split-data-hi, #f9a8d4);
+    }
+    .sm-inline-hint {
+      margin: 8px 0 0 0;
+      padding: 7px 10px;
+      font-size: 11.5px;
+      line-height: 1.42;
+      color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(129, 140, 248, 0.32);
+      border-radius: 10px;
+    }
+    .sm-inline-hint strong {
+      color: #f8fafc;
+    }
+    @keyframes rbSpotlightPulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.92), 0 0 26px rgba(129, 140, 248, 0.75);
+        outline: 2px solid rgba(34, 211, 238, 0.95);
+        outline-offset: 2px;
+      }
+      45% {
+        box-shadow: 0 0 0 8px rgba(34, 211, 238, 0.28), 0 0 34px rgba(244, 114, 182, 0.45);
+        outline: 2px solid rgba(129, 140, 248, 0.85);
+        outline-offset: 4px;
+      }
+      100% {
+        box-shadow: 0 0 0 16px rgba(34, 211, 238, 0), 0 0 0 rgba(129, 140, 248, 0);
+        outline: 2px solid rgba(34, 211, 238, 0);
+        outline-offset: 6px;
+      }
+    }
+    .rb-spotlight-ring {
+      animation: rbSpotlightPulse 1.42s cubic-bezier(0.22, 1, 0.36, 1) 1;
+      position: relative;
+      z-index: 6;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .rb-spotlight-ring {
+        animation: none;
+        outline: 2px solid rgba(34, 211, 238, 0.85);
+        outline-offset: 3px;
+      }
+    }
+    #rb-toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+      transform: translate(-50%, 16px);
+      max-width: min(92vw, 380px);
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(11, 16, 30, 0.96);
+      border: 1px solid rgba(34, 211, 238, 0.68);
+      color: #f8fafc;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65), 0 0 18px rgba(34, 211, 238, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 2147483000;
+      transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #rb-toast.rb-toast--show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+    #rb-toast.rb-toast--split {
+      border-color: rgba(var(--split-data-rgb, 244, 114, 182), 0.78);
+    }
+    #rb-toast.rb-toast--fx {
+      border-color: rgba(129, 140, 248, 0.85);
+    }
+    #rb-toast.rb-toast--reset {
+      border-color: rgba(251, 191, 36, 0.78);
+    }
+
   </style>
 </head>
 <body class="gate-locked split-preview-on">
@@ -4793,9 +4899,9 @@
             <span class="gear-btn-sub">3D Hub &amp; Controls</span>
           </span>
         </button>
-        <div class="hero-gear-status" aria-live="polite">
-          <span class="hgs-pill hgs-pill--split" id="hgs-split-pill">Split: ON</span>
-          <span class="hgs-pill" id="hgs-fx-pill">FX: 100%</span>
+        <div class="hero-gear-status" aria-label="Quick status controls">
+          <button type="button" class="hgs-pill hgs-pill--split hgs-pill-btn" id="hgs-split-pill" aria-pressed="true" aria-label="Toggle Split Map overlay borders" title="Highlights shared UI template (FRAME) vs saved items (DATA)" data-live-ignore="true">Split: ON</button>
+          <button type="button" class="hgs-pill hgs-pill-btn" id="hgs-fx-pill" aria-label="Open Effects and Colors dimmer controls" title="Jump to Effects &amp; Colors dimmer sliders" data-live-ignore="true">FX: 100%</button>
         </div>
       </div>
       <div id="header-details-wrap" class="header-details-wrap" hidden>
@@ -4818,7 +4924,7 @@
           </summary>
           <div class="rb-drawer-body">
             <div class="agent-note" style="margin:0;">
-              <strong>Separation &amp; Privacy Notice:</strong> This is a <strong>TEMPORARY SANITIZED PREVIEW</strong> (no private data) of the ReeseBrain v0.2.23 UI. Do not mix in, assume, or overwrite Agent Sour-Patch memories here. Agent Sour-Patch keeps its own separate Brain folder and HTML (<strong>PatchBrain</strong> / <code>PatchBrain.html</code> with 3 raw HTML backups in its own <code>DO NOT TOUCH - User Input Only</code> subfolder). Sensitive and personal details in this vault stay strictly private inside Google Drive (<code>ReeseBrain</code> folder + 3 backups in <code>DO NOT TOUCH - User Input Only</code>) and the private GitHub repository <code>private-repo-redacted</code> (never public <code>siri-x-hub</code>).
+              <strong>Separation &amp; Privacy Notice:</strong> This is a <strong>TEMPORARY SANITIZED PREVIEW</strong> (no private data) of the ReeseBrain v0.2.24 UI. Do not mix in, assume, or overwrite Agent Sour-Patch memories here. Agent Sour-Patch keeps its own separate Brain folder and HTML (<strong>PatchBrain</strong> / <code>PatchBrain.html</code> with 3 raw HTML backups in its own <code>DO NOT TOUCH - User Input Only</code> subfolder). Sensitive and personal details in this vault stay strictly private inside Google Drive (<code>ReeseBrain</code> folder + 3 backups in <code>DO NOT TOUCH - User Input Only</code>) and the private GitHub repository <code>private-repo-redacted</code> (never public <code>siri-x-hub</code>).
             </div>
           </div>
         </details>
@@ -4884,6 +4990,7 @@
         </button>
         <button type="button" id="btn-jump-split-map-tab" class="split-map-jump-btn" data-live-ignore="true">Open Split Map</button>
       </div>
+      <p class="sm-inline-hint" id="sh-split-hint"><strong>What Split Map does:</strong> Highlights shared UI template (<strong>FRAME</strong>) vs your saved items (<strong>DATA</strong>) with neon borders. Tap <strong>Open Split Map</strong> to jump straight to the color studio.</p>
 
           </div>
           <div class="sh-section">
@@ -4958,6 +5065,7 @@
             <div class="sf-actions">
               <button type="button" class="sh-chip-btn" data-sf-refresh="true">Refresh Readout</button>
               <button type="button" class="sh-chip-btn" data-sf-copy="true">Copy Safari Info Snapshot</button>
+              <button type="button" class="sh-chip-btn" id="sh-btn-jump-safari-info" data-sh-jump="safari-info">View in Info Tab -&gt;</button>
               <span class="sm-copy-status" data-sf-msg="true" aria-live="polite"></span>
             </div>
           </div>
@@ -5879,6 +5987,13 @@
           </p>
 
           <div class="log-entry">
+              <div class="log-head">
+                <span class="log-title">ReeseBrain.html v0.2.24 - Animated Jump-To Spotlight, Interactive Dock Pills &amp; Split Map Fixes</span>
+                <span class="status-badge status-Live">Live</span>
+              </div>
+              <p class="log-body">Fixed every dead or hidden-behind-modal click discovered in real Chromium testing: converted hero dock pills (<code>Split: ON</code>, <code>FX: 100%</code>) into real interactive buttons, synced <code>Split: ON/OFF</code> across every toggle, closed the Settings Hub modal automatically when jumping to <code>Guides (3) &gt; Split Map</code> or toggling page regions, added a 1-line plain-English Split Map explanation in both the Hub and Studio tab, added the reusable <code>rbJumpToAndHighlight()</code> animated spotlight ring + floating toast system across all quick-jump and setting reference buttons, and added a direct jump to <code>Safari Info</code> in the Info tab.</p>
+            </div>
+            <div class="log-entry">
               <div class="log-head">
                 <span class="log-title">ReeseBrain.html v0.2.23 - 3D Gear Settings Hub, Physics DNA, FX Dimming &amp; Safari Info</span>
                 <span class="status-badge status-Live">Live</span>
@@ -6897,6 +7012,7 @@
                     <button type="button" id="sm-btn-toggle-overlay" class="sm-btn sm-btn--primary" aria-pressed="true">Split Map Overlay: ON</button>
                     <button type="button" id="sm-btn-reset-colors" class="sm-btn sm-btn--danger">Reset Default Colors</button>
                   </div>
+                  <p class="sm-inline-hint" style="margin-top:8px;"><strong>What Split Map does:</strong> Highlights shared UI template (<strong>FRAME</strong>) vs your saved items (<strong>DATA</strong>) with neon borders so you can preview what is safe to reuse or customize.</p>
                 </div>
 
                 <div class="sm-card sm-card--receipt" id="sm-receipt-card">
@@ -7017,7 +7133,8 @@
             <div class="hc-jump-row">
               <button type="button" class="hc-jump-btn" data-hc-jump="splitmap">Split Map Tab</button>
               <button type="button" class="hc-jump-btn" data-hc-jump="info">Info Guide</button>
-              <button type="button" class="hc-jump-btn" id="btn-set-open-frame-modal">Open Quick Pill</button>
+              <button type="button" class="hc-jump-btn" data-hc-jump="safari-info">Safari Info</button>
+              <button type="button" class="hc-jump-btn" id="btn-set-open-frame-modal">Open 3D Gear Hub</button>
             </div>
             <button type="button" class="hc-reset-btn" data-hc-reset="true">Reset Layout &amp; Controls</button>
           </div>
@@ -7270,7 +7387,7 @@
       "use strict";
 
       var STORAGE_KEY = "reeses_brain_vault_triage_v1";
-      var MEMORIES = [{"id": "preview/profile/sample_01", "title": "Sample Memory Item 01 (Profile)", "category": "Profile", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 01 (Profile). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 01 (Profile)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.23.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/topics/sample_02", "title": "Sample Memory Item 02 (Topics)", "category": "Topics", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 02 (Topics). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 02 (Topics)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.23.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/topics/sample_03", "title": "Sample Memory Item 03 (Topics)", "category": "Topics", "updated": "2026-12-26T00:00:00Z", "triage": "Move to Deep Memory", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 03 (Topics). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 03 (Topics)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.23.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/topics/sample_04", "title": "Sample Memory Item 04 (Topics)", "category": "Topics", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 04 (Topics). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 04 (Topics)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.23.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/topics/sample_05", "title": "Sample Memory Item 05 (Topics)", "category": "Topics", "updated": "2026-12-26T00:00:00Z", "triage": "Move to Deep Memory", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 05 (Topics). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 05 (Topics)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.23.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_06", "title": "Sample Memory Item 06 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 06 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 06 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.23.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_07", "title": "Sample Memory Item 07 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 07 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 07 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.23.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_08", "title": "Sample Memory Item 08 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 08 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 08 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.23.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_09", "title": "Sample Memory Item 09 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Move to Deep Memory", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 09 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 09 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.23.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_10", "title": "Sample Memory Item 10 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Move to Deep Memory", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 10 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 10 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.23.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_11", "title": "Sample Memory Item 11 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 11 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 11 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.23.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_12", "title": "Sample Memory Item 12 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 12 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 12 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.23.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_13", "title": "Sample Memory Item 13 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Move to Deep Memory", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 13 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 13 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.23.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_14", "title": "Sample Memory Item 14 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Move to Deep Memory", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 14 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 14 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.23.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_15", "title": "Sample Memory Item 15 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 15 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 15 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.23.\nAll personal notes, names, accounts, device details, and private file references have been removed."}];
+      var MEMORIES = [{"id": "preview/profile/sample_01", "title": "Sample Memory Item 01 (Profile)", "category": "Profile", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 01 (Profile). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 01 (Profile)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.24.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/topics/sample_02", "title": "Sample Memory Item 02 (Topics)", "category": "Topics", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 02 (Topics). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 02 (Topics)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.24.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/topics/sample_03", "title": "Sample Memory Item 03 (Topics)", "category": "Topics", "updated": "2026-12-26T00:00:00Z", "triage": "Move to Deep Memory", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 03 (Topics). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 03 (Topics)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.24.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/topics/sample_04", "title": "Sample Memory Item 04 (Topics)", "category": "Topics", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 04 (Topics). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 04 (Topics)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.24.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/topics/sample_05", "title": "Sample Memory Item 05 (Topics)", "category": "Topics", "updated": "2026-12-26T00:00:00Z", "triage": "Move to Deep Memory", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 05 (Topics). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 05 (Topics)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.24.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_06", "title": "Sample Memory Item 06 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 06 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 06 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.24.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_07", "title": "Sample Memory Item 07 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 07 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 07 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.24.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_08", "title": "Sample Memory Item 08 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 08 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 08 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.24.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_09", "title": "Sample Memory Item 09 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Move to Deep Memory", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 09 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 09 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.24.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_10", "title": "Sample Memory Item 10 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Move to Deep Memory", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 10 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 10 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.24.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_11", "title": "Sample Memory Item 11 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 11 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 11 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.24.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_12", "title": "Sample Memory Item 12 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 12 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 12 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.24.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_13", "title": "Sample Memory Item 13 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Move to Deep Memory", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 13 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 13 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.24.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_14", "title": "Sample Memory Item 14 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Move to Deep Memory", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 14 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 14 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.24.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_15", "title": "Sample Memory Item 15 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 15 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 15 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.24.\nAll personal notes, names, accounts, device details, and private file references have been removed."}];
       var CATEGORY_ORDER = ["Profile", "Topics", "Workflows"];
 
       var state = {
@@ -10396,10 +10513,10 @@
           var jb = ev.target && ev.target.closest ? ev.target.closest("[data-sh-jump]") : null;
           if (jb) {
             var d = jb.getAttribute("data-sh-jump");
-            closeHub();
-            if (d === "splitmap" && typeof window.openReeseGuidesSubtab === "function") {
-              window.openReeseGuidesSubtab("splitmap");
+            if (typeof window.rbJumpByKey === "function") {
+              window.rbJumpByKey(d);
             } else {
+              closeHub();
               var tabEl = document.getElementById("tab-" + d);
               if (tabEl) tabEl.click();
             }
@@ -10413,23 +10530,59 @@
               document.querySelectorAll("details").forEach(function (d) { d.open = false; });
               var master = document.getElementById("btn-toggle-all-drawers");
               if (master) master.setAttribute("aria-pressed", "false");
+              if (typeof window.rbJumpToAndHighlight === "function") {
+                var navT = document.querySelector(".tab-panel.active details, #main-nav-tabs") || document.getElementById("hero-gear-dock");
+                window.rbJumpToAndHighlight(navT, { closeHub: true, toast: "All drawers collapsed", toastKind: "info" });
+              } else {
+                closeHub();
+              }
             } else if (act === "expandAll") {
               document.querySelectorAll("details").forEach(function (d) { d.open = true; });
               var master2 = document.getElementById("btn-toggle-all-drawers");
               if (master2) master2.setAttribute("aria-pressed", "true");
+              if (typeof window.rbJumpToAndHighlight === "function") {
+                var firstD = document.querySelector(".tab-panel.active details") || document.querySelector("details");
+                window.rbJumpToAndHighlight(firstD, { closeHub: true, toast: "All drawers expanded", toastKind: "info" });
+              } else {
+                closeHub();
+              }
             } else if (act === "toggleHeader") {
               var bh = document.getElementById("btn-toggle-header-details");
               if (bh) bh.click();
-              closeHub();
+              var hw = document.getElementById("header-details-wrap");
+              var isOpenNow = hw && !hw.hidden;
+              if (typeof window.rbJumpToAndHighlight === "function") {
+                window.rbJumpToAndHighlight(isOpenNow ? hw : document.getElementById("hero-gear-dock"), {
+                  closeHub: true,
+                  toast: isOpenNow ? "Header Details expanded" : "Header Details collapsed",
+                  toastKind: "info"
+                });
+              } else {
+                closeHub();
+              }
             } else if (act === "toggleSplit") {
               var bs = document.getElementById("btn-toggle-split-preview");
               if (bs) bs.click();
               syncSplitStatusPill();
+              if (typeof window.rbSyncHeroDockPills === "function") window.rbSyncHeroDockPills();
+              var onNow = document.body.classList.contains("split-preview-on");
+              if (typeof window.rbJumpToAndHighlight === "function") {
+                window.rbJumpToAndHighlight(document.getElementById("main-nav-tabs") || document.getElementById("hero-gear-dock"), {
+                  closeHub: true,
+                  toast: onNow ? "Split Map ON: Highlighting FRAME vs DATA borders" : "Split Map OFF: Borders hidden",
+                  toastKind: "split"
+                });
+              } else {
+                closeHub();
+              }
             } else if (act === "copyReceipt") {
               var cp = document.getElementById("sm-btn-copy-report");
               if (cp) cp.click();
+              if (typeof window.rbToast === "function") window.rbToast("Split Map Change Report copied", "split");
             } else if (act === "resetAll") {
               resetAllHubSettings();
+              if (typeof window.rbSyncHeroDockPills === "function") window.rbSyncHeroDockPills();
+              if (typeof window.rbToast === "function") window.rbToast("All Settings reset to defaults (data kept)", "reset");
             }
           }
         });
@@ -10976,7 +11129,7 @@
 
           if (reportTa) {
             var lines = [
-              "ReeseBrain.html v0.2.21 - Split Map Color Change Report",
+              "ReeseBrain.html v0.2.24 - Split Map Color Change Report",
               "Change Code: " + code,
               "Overlay: " + (isOn ? "ON" : "OFF"),
               "FRAME (Shared UI): " + DEFAULT_FRAME.toUpperCase() + " -> " + fUp,
@@ -10992,6 +11145,10 @@
           isOn = !isOn;
           try { window.localStorage.setItem(SP_KEY, isOn ? "1" : "0"); } catch (e) {}
           applyAll();
+          if (typeof window.rbSyncHeroDockPills === "function") window.rbSyncHeroDockPills();
+          if (typeof window.rbToast === "function") {
+            window.rbToast(isOn ? "Split Map ON: Highlighting FRAME vs DATA borders" : "Split Map OFF: Borders hidden", "split");
+          }
         }
 
         buildPresetButtons(fSwWrap, FRAME_PRESETS, "frame");
@@ -11003,7 +11160,9 @@
           jumpBtn.addEventListener("click", function (ev) {
             ev.preventDefault();
             ev.stopPropagation();
-            if (typeof window.openReeseGuidesSubtab === "function") {
+            if (typeof window.rbJumpByKey === "function") {
+              window.rbJumpByKey("splitmap");
+            } else if (typeof window.openReeseGuidesSubtab === "function") {
               window.openReeseGuidesSubtab("splitmap");
             }
           });
@@ -11199,6 +11358,274 @@
 
     })();
   </script>
+
+  <div id="rb-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script>
+    /* === v0.2.24 Unified Jump-To Spotlight, Toast & Interactive Hero Dock Controller === */
+    (function () {
+      var toastTimer = null;
+
+      window.rbToast = function (msg, kind) {
+        var el = document.getElementById("rb-toast");
+        if (!el) return;
+        el.textContent = String(msg || "");
+        el.className = "rb-toast--show" + (kind ? " rb-toast--" + kind : "");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove("rb-toast--show");
+        }, 2500);
+      };
+
+      window.rbSyncHeroDockPills = function () {
+        var splitPill = document.getElementById("hgs-split-pill");
+        var fxPill = document.getElementById("hgs-fx-pill");
+        var on = document.body.classList.contains("split-preview-on");
+        if (splitPill) {
+          splitPill.textContent = on ? "Split: ON" : "Split: OFF";
+          splitPill.setAttribute("aria-pressed", on ? "true" : "false");
+        }
+        if (fxPill) {
+          var sd = document.getElementById("sh-fx-data");
+          var sf = document.getElementById("sh-fx-frame");
+          var pct = 100;
+          if (sd && sf) {
+            pct = Math.round((Number(sd.value) + Number(sf.value)) / 2);
+          } else {
+            var dVar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--fx-data"));
+            var fVar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--fx-frame"));
+            if (!isNaN(dVar) && !isNaN(fVar)) pct = Math.round(((dVar + fVar) / 2) * 100);
+          }
+          fxPill.textContent = "FX: " + pct + "%";
+        }
+      };
+
+      function closeAllHubModals() {
+        var hub = document.getElementById("settings-hub-backdrop");
+        if (hub && !hub.hidden) {
+          var closeBtn = document.getElementById("sh-btn-close");
+          if (closeBtn) closeBtn.click();
+          else hub.hidden = true;
+        }
+        var hc = document.getElementById("hero-controls-backdrop");
+        if (hc && !hc.hidden) hc.hidden = true;
+      }
+
+      window.rbSpotlightElement = function (el) {
+        if (!el || typeof el.classList === "undefined") return;
+        el.classList.remove("rb-spotlight-ring");
+        void el.offsetWidth;
+        el.classList.add("rb-spotlight-ring");
+        setTimeout(function () {
+          el.classList.remove("rb-spotlight-ring");
+        }, 1500);
+      };
+
+      window.rbJumpToAndHighlight = function (target, opts) {
+        opts = opts || {};
+        if (opts.closeHub !== false && !opts.openHub) {
+          closeAllHubModals();
+        }
+        if (opts.openHub) {
+          var hub = document.getElementById("settings-hub-backdrop");
+          if (hub && hub.hidden) {
+            var openBtn = document.getElementById("btn-open-settings-hub");
+            if (openBtn) openBtn.click();
+          }
+          if (opts.hubTab) {
+            var ht = document.getElementById("shtab-" + opts.hubTab);
+            if (ht) ht.click();
+          }
+        }
+        if (opts.guideSubtab && typeof window.openReeseGuidesSubtab === "function") {
+          window.openReeseGuidesSubtab(opts.guideSubtab);
+        } else if (opts.tab) {
+          var tBtn = document.getElementById("tab-" + opts.tab);
+          if (tBtn) tBtn.click();
+        }
+
+        setTimeout(function () {
+          var el = typeof target === "string" ? document.querySelector(target) : target;
+          if (!el && opts.fallbackSelector) el = document.querySelector(opts.fallbackSelector);
+          if (el) {
+            if (opts.expandEl) {
+              if (el.tagName === "DETAILS") el.open = true;
+              if (el.hidden) el.hidden = false;
+            }
+            var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            try {
+              el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: opts.scrollBlock || "center" });
+            } catch (e) {
+              el.scrollIntoView(true);
+            }
+            window.rbSpotlightElement(el);
+          }
+          if (opts.toast) {
+            window.rbToast(opts.toast, opts.toastKind || "jump");
+          }
+        }, opts.delayMs != null ? opts.delayMs : 70);
+      };
+
+      window.rbJumpByKey = function (key) {
+        switch (key) {
+          case "info":
+            window.rbJumpToAndHighlight("#panel-info .guide-card", {
+              tab: "info", closeHub: true, toast: "Jumped to Info tab", fallbackSelector: "#panel-info"
+            });
+            break;
+          case "safari-info":
+            window.rbJumpToAndHighlight("#info-safari-profile", {
+              tab: "info", closeHub: true, expandEl: true, toast: "Jumped to Safari Info in Info tab", fallbackSelector: "#panel-info"
+            });
+            break;
+          case "guides":
+            window.rbJumpToAndHighlight("#panel-guides .guides-subtabs", {
+              tab: "guides", closeHub: true, toast: "Jumped to Guides (3)", fallbackSelector: "#panel-guides"
+            });
+            break;
+          case "splitmap":
+            window.rbJumpToAndHighlight("#gpanel-splitmap", {
+              guideSubtab: "splitmap", closeHub: true, scrollBlock: "start",
+              toast: "Jumped to Split Map Studio", toastKind: "split", fallbackSelector: "#panel-guides"
+            });
+            break;
+          case "settings":
+            window.rbJumpToAndHighlight("#panel-settings .guide-card", {
+              tab: "settings", closeHub: true, toast: "Jumped to Settings tab", fallbackSelector: "#panel-settings"
+            });
+            break;
+          case "ideas":
+            window.rbJumpToAndHighlight("#panel-ideas", {
+              tab: "ideas", closeHub: true, scrollBlock: "start", toast: "Jumped to CORE:FRONTBRAIN"
+            });
+            break;
+          case "updates":
+            window.rbJumpToAndHighlight("#panel-updates", {
+              tab: "updates", closeHub: true, scrollBlock: "start", toast: "Jumped to Update Log"
+            });
+            break;
+          case "effects":
+            window.rbJumpToAndHighlight("#shpane-effects .fx-preset-row", {
+              openHub: true, hubTab: "effects", delayMs: 80,
+              toast: "Effects & Colors: Dim neon glow or adjust gear speed", toastKind: "fx",
+              fallbackSelector: "#shpane-effects"
+            });
+            break;
+          default:
+            window.rbJumpToAndHighlight("#panel-" + key, {
+              tab: key, closeHub: true, scrollBlock: "start", toast: "Jumped to " + key
+            });
+        }
+      };
+
+      // Wire interactive Hero Dock pills (Split: ON/OFF and FX: 100%)
+      var splitPill = document.getElementById("hgs-split-pill");
+      if (splitPill) {
+        splitPill.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          var tgl = document.getElementById("btn-toggle-split-preview");
+          if (tgl) {
+            tgl.click();
+          } else {
+            var nowOn = !document.body.classList.contains("split-preview-on");
+            document.body.classList.toggle("split-preview-on", nowOn);
+            window.rbToast(nowOn ? "Split Map ON: Highlighting FRAME vs DATA borders" : "Split Map OFF: Borders hidden", "split");
+          }
+          window.rbSyncHeroDockPills();
+          var nav = document.getElementById("main-nav-tabs") || document.getElementById("hero-gear-dock");
+          window.rbSpotlightElement(nav);
+        });
+      }
+
+      var fxPill = document.getElementById("hgs-fx-pill");
+      if (fxPill) {
+        fxPill.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          window.rbJumpByKey("effects");
+        });
+      }
+
+      // Wire Settings tab [data-hc-jump] buttons to jump smoothly with spotlight
+      document.addEventListener("click", function (ev) {
+        var hcj = ev.target && ev.target.closest ? ev.target.closest("[data-hc-jump]") : null;
+        if (!hcj) return;
+        ev.preventDefault();
+        ev.stopPropagation();
+        var k = hcj.getAttribute("data-hc-jump");
+        window.rbJumpByKey(k);
+      }, true);
+
+      // Wire #btn-set-open-frame-modal ("Open 3D Gear Hub") cleanly to Settings Hub
+      var openHubFromSet = document.getElementById("btn-set-open-frame-modal");
+      if (openHubFromSet) {
+        openHubFromSet.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          var openBtn = document.getElementById("btn-open-settings-hub");
+          if (openBtn) openBtn.click();
+          window.rbToast("Opened 3D Gear Settings Hub", "fx");
+        }, true);
+      }
+
+      // Sync hero pill on initial load and whenever FX sliders or buttons change
+      document.addEventListener("input", function (ev) {
+        if (ev.target && (ev.target.id === "sh-fx-data" || ev.target.id === "sh-fx-frame" || ev.target.id === "sh-fx-gear")) {
+          setTimeout(window.rbSyncHeroDockPills, 0);
+        }
+      });
+      document.addEventListener("click", function (ev) {
+        if (ev.target && ev.target.closest && ev.target.closest("[data-fx-preset], #sh-btn-reset-all, #btn-toggle-split-preview, #sm-btn-toggle-overlay")) {
+          setTimeout(window.rbSyncHeroDockPills, 15);
+        }
+      });
+
+      // Keep Header Details toggle inside Hub closing Hub and spotlighting Header Details when expanded
+      var hdrBtn = document.getElementById("btn-toggle-header-details");
+      if (hdrBtn) {
+        hdrBtn.addEventListener("click", function () {
+          setTimeout(function () {
+            var hw = document.getElementById("header-details-wrap");
+            var expanded = hw && !hw.hidden;
+            var hub = document.getElementById("settings-hub-backdrop");
+            if (hub && !hub.hidden && expanded) {
+              closeAllHubModals();
+              setTimeout(function () {
+                hw.scrollIntoView({ behavior: "smooth", block: "center" });
+                window.rbSpotlightElement(hw);
+              }, 80);
+            }
+            window.rbToast(expanded ? "Header Details expanded" : "Header Details collapsed", "info");
+          }, 25);
+        });
+      }
+
+      // Keep Expand/Collapse All button inside Hub giving visible feedback behind modal
+      var allBtn = document.getElementById("btn-toggle-all-drawers");
+      if (allBtn) {
+        allBtn.addEventListener("click", function () {
+          setTimeout(function () {
+            var pressed = allBtn.getAttribute("aria-pressed") === "true";
+            var hub = document.getElementById("settings-hub-backdrop");
+            if (hub && !hub.hidden) {
+              closeAllHubModals();
+              setTimeout(function () {
+                var target = document.querySelector(".tab-panel.active details") || document.getElementById("main-nav-tabs");
+                if (target) {
+                  target.scrollIntoView({ behavior: "smooth", block: "center" });
+                  window.rbSpotlightElement(target);
+                }
+              }, 80);
+            }
+            window.rbToast(pressed ? "All drawers expanded" : "All drawers collapsed", "info");
+          }, 30);
+        });
+      }
+
+      setTimeout(window.rbSyncHeroDockPills, 50);
+    })();
+  </script>
+
 </body>
 </html>
 <!-- EOF_MARKER -->
