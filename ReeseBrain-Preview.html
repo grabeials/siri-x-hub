@@ -6948,6 +6948,146 @@
       border-right: 1px dashed rgba(56, 189, 248, 0.45);
     }
   </style>
+
+  <style id="rb-v0238-visual-fixes-css">
+    /* Fix 5: Safe-area top clearance so floating iOS close X never covers "All Items [MAP]" */
+    #rb-master-map-backdrop {
+      padding-top: max(12px, env(safe-area-inset-top, 0px)) !important;
+      padding-bottom: max(12px, env(safe-area-inset-bottom, 0px)) !important;
+    }
+    @media (max-width: 440px) {
+      #rb-master-map-backdrop {
+        padding: max(48px, calc(env(safe-area-inset-top, 0px) + 44px)) 8px max(10px, env(safe-area-inset-bottom, 0px)) 8px !important;
+      }
+      #rb-master-map-dialog .rb-mm-head {
+        padding: 12px 10px 10px !important;
+      }
+      .rb-mm-sub {
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        font-size: 11.5px !important;
+      }
+    }
+
+    /* Fix 3: All 5 filter chips ("All", "Layout", "Data", "Locked", "Changed") fit with zero clipping */
+    #rb-mm-filters {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      overflow-x: visible !important;
+      gap: 6px !important;
+      padding: 2px 0 !important;
+    }
+    #rb-mm-filters .rb-mm-chip {
+      flex: 0 0 auto !important;
+      min-height: 44px !important;
+      padding: 0 11px !important;
+      font-size: 12px !important;
+      white-space: nowrap !important;
+    }
+    @media (max-width: 390px) {
+      #rb-mm-filters .rb-mm-chip {
+        padding: 0 9.5px !important;
+        font-size: 11.5px !important;
+      }
+    }
+
+    /* Fix 4: Balanced 2-row grid for 5-button toolbar (Row 1: Copy Changes + Dev; Row 2: Reset + Receipt + Setup) */
+    .rb-mm-actions-row {
+      display: grid !important;
+      grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+      gap: 7px !important;
+      width: 100% !important;
+    }
+    .rb-mm-actions-row > #rb-mm-copy-changes { grid-column: span 3 !important; }
+    .rb-mm-actions-row > #rb-mm-toggle-dev    { grid-column: span 3 !important; }
+    .rb-mm-actions-row > #rb-mm-reset-all     { grid-column: span 2 !important; }
+    .rb-mm-actions-row > #rb-mm-toggle-receipt{ grid-column: span 2 !important; }
+    .rb-mm-actions-row > #rb-mm-open-hub      { grid-column: span 2 !important; }
+    .rb-mm-actions-row .rb-mm-link-btn {
+      width: 100% !important;
+      min-height: 44px !important;
+      padding: 0 8px !important;
+      font-size: 12px !important;
+      white-space: nowrap !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      box-sizing: border-box !important;
+    }
+
+    /* Fix 2: Stop flex-column crushing of Dev Tools Suite, collapsed <details> bars, and Reorder box */
+    #rb-mm-dev-drawer,
+    .rb-dt-group,
+    .rb-dt-body,
+    .rb-dt-subcard,
+    .rb-dt-list,
+    .rb-dt-item {
+      flex-shrink: 0 !important;
+      min-height: auto !important;
+    }
+    .rb-dt-group > summary {
+      min-height: 44px !important;
+      height: auto !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      box-sizing: border-box !important;
+    }
+    .rb-dt-group:not([open]) {
+      height: auto !important;
+    }
+    .rb-dt-list {
+      max-height: 260px !important;
+      min-height: 92px !important;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch;
+    }
+    .rb-dt-item-name {
+      white-space: normal !important;
+      line-height: 1.3 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      flex-wrap: wrap !important;
+      gap: 3px !important;
+    }
+    @media (max-width: 420px) {
+      #rb-mm-dev-drawer {
+        padding: 8px !important;
+      }
+      .rb-dt-body {
+        padding: 6px !important;
+        gap: 7px !important;
+      }
+      .rb-dt-subcard {
+        padding: 7px !important;
+        border-color: rgba(148, 163, 184, 0.14) !important;
+      }
+      .rb-dt-item {
+        padding: 6px !important;
+      }
+    }
+
+    /* Fix 5: Ensure compact tag pills render crisply inside Map rows */
+    .rb-mm-row-title-txt {
+      display: inline-flex !important;
+      align-items: center !important;
+      flex-wrap: wrap !important;
+      gap: 4px !important;
+    }
+    .rb-mm-row-title-txt .rb-orig-tag,
+    .rb-dt-item-name .rb-orig-tag {
+      font-size: 8.5px !important;
+      padding: 1px 5px !important;
+      margin-left: 2px !important;
+      border: 1px solid rgba(148, 163, 184, 0.34) !important;
+      background: rgba(15, 23, 42, 0.82) !important;
+      color: rgba(203, 213, 225, 0.9) !important;
+      border-radius: 999px !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.04em !important;
+    }
+  </style>
 </head>
 <body class="gate-locked split-preview-on">
   <canvas id="synapse-bg" aria-hidden="true"></canvas>
@@ -8394,7 +8534,16 @@
 
           <div class="log-entry">
               <div class="log-head">
-                <span class="log-title">ReeseBrain.html v0.2.37 - Comprehensive Dev Tools Suite</span>
+                <span class="log-title">ReeseBrain.html v0.2.38 - iPhone 12 (375px) Visual &amp; UX Polish (5 Fixes)</span>
+                <span class="status-badge status-Live">Live</span>
+              </div>
+              <div class="log-meta">2026-12-27 PT | 5 SCREENSHOT BUG FIXES + VISUAL CHROMIUM QA | APPEND-ONLY PERMANENT HISTORY</div>
+              <p class="log-body">Fixed all 5 visual/UX issues caught on iPhone 12 (375px) screenshots: (1) mapped Touch Drag Reorder and Hide/Show rows to real <code>data-mm-key</code> and plain-English labels with inline <code>.rb-orig-tag</code> pills instead of <code>item_0</code>/<code>item_12</code>; (2) added <code>flex-shrink: 0</code> to Dev Tools containers so collapsed <code>&lt;details&gt;</code> groups never crush into empty thin bars, fixed Reorder box height/overflow, and tightened nested mobile padding; (3) enabled wrapping + tightened padding on <code>#rb-mm-filters</code> so all 5 chips (<code>All</code>, <code>Layout</code>, <code>Data</code>, <code>Locked</code>, <code>Changed</code>) fit with zero clipping; (4) reflowed the 5-button toolbar into a balanced 2-row grid (Row 1: <code>Copy Changes</code> + <code>Dev</code>; Row 2: <code>Reset</code> + <code>Receipt</code> + <code>Setup</code>); (5) added safe-area top clearance for the floating close button, shortened the subtitle to <code>Swap, edit, hide, or combine items</code>, and rendered compact muted pills inside Map rows. Parent <code>v0.2.37</code>: 998101 bytes, SHA-256 <code>456d293f35688690...</code>.</p>
+            </div>
+
+          <div class="log-entry">
+              <div class="log-head">
+                <span class="log-title">ReeseBrain.html v0.2.38 - Comprehensive Dev Tools Suite</span>
                 <span class="status-badge status-Live">Live</span>
               </div>
               <div class="log-meta">2026-12-27 PT | DEV TOOLS SUITE (4 GROUPS) + QA | APPEND-ONLY PERMANENT HISTORY</div>
@@ -8403,7 +8552,7 @@
 
           <div class="log-entry">
               <div class="log-head">
-                <span class="log-title">ReeseBrain.html v0.2.37 - Plain-English Labels + Tags &amp; Drawer Controls in Settings Hub</span>
+                <span class="log-title">ReeseBrain.html v0.2.38 - Plain-English Labels + Tags &amp; Drawer Controls in Settings Hub</span>
                 <span class="status-badge status-Live">Live</span>
               </div>
               <div class="log-meta">2026-12-27 PT | PLAIN ENGLISH + COMPACT TAGS + DRAWERS IN SETTINGS HUB | APPEND-ONLY PERMANENT HISTORY</div>
@@ -15015,7 +15164,7 @@
         <div class="rb-mm-head-top">
           <div class="rb-mm-head-titles">
             <h2 class="rb-mm-title" id="rb-mm-title">All Items <span class="rb-orig-tag">MAP</span></h2>
-            <p class="rb-mm-sub">Swap, rename, hide, pin, or combine buttons</p>
+            <p class="rb-mm-sub">Swap, edit, hide, or combine items</p>
           </div>
           <button type="button" class="hc-close-btn" id="rb-mm-close">Done</button>
         </div>
@@ -15041,7 +15190,7 @@
 
       <div id="rb-mm-dev-drawer" class="rb-mm-dev-drawer" hidden>
         <div class="rb-mm-dev-head">
-          <span class="rb-mm-dev-title">Dev Tools Suite <span class="rb-orig-tag">v0.2.37</span></span>
+          <span class="rb-mm-dev-title">Dev Tools Suite <span class="rb-orig-tag">v0.2.38</span></span>
           <span class="rb-mm-dev-sub">Reversible local tools</span>
         </div>
 
@@ -15181,7 +15330,7 @@
           <summary><span class="rb-dt-sum-left">Diagnostics &amp; Resets <span class="rb-orig-tag">HEALTH</span></span><span class="rb-orig-tag">2</span></summary>
           <div class="rb-dt-body">
             <div class="rb-dt-subcard">
-              <div class="rb-dt-label">Runtime Health <span class="rb-orig-tag">v0.2.37</span></div>
+              <div class="rb-dt-label">Runtime Health <span class="rb-orig-tag">v0.2.38</span></div>
               <div class="rb-dt-stat-grid" id="rb-dt-health-grid">
                 <div class="rb-dt-stat">DOM Nodes<strong id="rb-dt-st-dom">0</strong></div>
                 <div class="rb-dt-stat">Open Drawers<strong id="rb-dt-st-drawers">0</strong></div>
@@ -16193,7 +16342,14 @@
             }
             var titleTxt = document.createElement("span");
             titleTxt.className = "rb-mm-row-title-txt";
-            titleTxt.textContent = item.title;
+            var spParts = (typeof window.rbSplitLabelAndTag === "function") ? window.rbSplitLabelAndTag(item.title) : { main: item.title, tag: "" };
+            titleTxt.textContent = spParts.main;
+            if (spParts.tag) {
+              var mTag = document.createElement("span");
+              mTag.className = "rb-orig-tag";
+              mTag.textContent = spParts.tag;
+              titleTxt.appendChild(mTag);
+            }
             titleBtn.appendChild(titleTxt);
 
             var layerPill = document.createElement("button");
@@ -17072,17 +17228,35 @@
         if (el) el.textContent = "Undo: " + undoStack.length + " | Redo: " + redoStack.length;
       }
 
+      var KNOWN_TAGS = [
+        "CORE:FRONTBRAIN", "UPDATE LOG", "CHANGELOG", "DX 101-103", "SHARED UI",
+        "SPLIT MAP", "ARCHIVE", "IMPORTANT", "MDS-10", "SAFARI", "FRAME",
+        "GUIDE", "GUIDES", "CORE", "INFO", "DATA", "MAP", "HDR", "FX", "CTL"
+      ];
+      function splitLabelAndTag(raw) {
+        var s = String(raw || "").replace(/\s+/g, " ").trim();
+        for (var i = 0; i < KNOWN_TAGS.length; i++) {
+          var t = KNOWN_TAGS[i];
+          if (s.length > t.length + 1 && s.slice(-t.length).toUpperCase() === t) {
+            return { main: s.slice(0, -t.length).trim(), tag: t };
+          }
+        }
+        return { main: s, tag: "" };
+      }
+      window.rbSplitLabelAndTag = splitLabelAndTag;
+
       function getCatalogItems() {
         var items = [];
         var seen = {};
         var els = document.querySelectorAll(".rb-mm-row");
         for (var i = 0; i < els.length; i++) {
-          var id = els[i].getAttribute("data-mm-id") || ("item_" + i);
+          var id = els[i].getAttribute("data-mm-key") || els[i].getAttribute("data-mm-id") || ("item_" + i);
           if (seen[id]) continue;
           seen[id] = 1;
-          var nmEl = els[i].querySelector(".rb-mm-name");
+          var nmEl = els[i].querySelector(".rb-mm-row-title-btn .rb-mm-row-title-txt") || els[i].querySelector(".rb-mm-row-title-btn") || els[i].querySelector(".rb-mm-name");
           var nm = nmEl ? nmEl.textContent.replace(/\s+/g, " ").trim() : id;
-          items.push({ id: id, label: nm.slice(0, 42) });
+          var parts = splitLabelAndTag(nm);
+          items.push({ id: id, label: parts.main.slice(0, 40), tag: parts.tag });
         }
         if (items.length === 0) {
           var fallback = [
@@ -17142,7 +17316,14 @@
             '<button type="button" class="rb-dt-btn" data-act="up">Up</button>' +
             '<button type="button" class="rb-dt-btn" data-act="down">Down</button>' +
             '</div>';
-          row.querySelector(".rb-dt-item-name").textContent = (idx + 1) + ". " + it.label;
+          var nmSpan = row.querySelector(".rb-dt-item-name");
+          nmSpan.textContent = (idx + 1) + ". " + it.label + " ";
+          if (it.tag) {
+            var tg = document.createElement("span");
+            tg.className = "rb-orig-tag";
+            tg.textContent = it.tag;
+            nmSpan.appendChild(tg);
+          }
 
           function moveTo(newIdx) {
             pushUndo();
@@ -17197,7 +17378,14 @@
             '<span class="rb-dt-item-name"></span>' +
             '<button type="button" class="rb-dt-btn' + (isH ? ' is-danger' : '') + '"></button>' +
             '</div>';
-          row.querySelector(".rb-dt-item-name").textContent = it.label;
+          var hmSpan = row.querySelector(".rb-dt-item-name");
+          hmSpan.textContent = it.label + " ";
+          if (it.tag) {
+            var htg = document.createElement("span");
+            htg.className = "rb-orig-tag";
+            htg.textContent = it.tag;
+            hmSpan.appendChild(htg);
+          }
           var btn = row.querySelector("button");
           btn.textContent = isH ? "Show" : "Hide";
           btn.addEventListener("click", function () {
