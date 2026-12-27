@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#000000">
-  <title>ReeseBrain v0.2.35 - Agent Reeses Neural Vault (Simple All Items Map)</title>
+  <title>ReeseBrain v0.2.36 - Agent Reeses Neural Vault (Header &amp; Personalize)</title>
   <style>
     :root {
       color-scheme: dark;
@@ -1503,41 +1503,237 @@
       margin-bottom: 0;
       flex: 1 1 auto;
     }
+    /* === v0.2.36 Modern Menu Button, Separated Primary Tabs & Personalization === */
+    :root {
+      --rb-accent: #38bdf8;
+      --rb-accent-rgb: 56, 189, 248;
+      --rb-text-scale: 1;
+    }
+    html[data-rb-text-scale="compact"] {
+      --rb-text-scale: 0.92;
+      font-size: 14.5px;
+    }
+    html[data-rb-text-scale="standard"] {
+      --rb-text-scale: 1;
+      font-size: 16px;
+    }
+    html[data-rb-text-scale="large"] {
+      --rb-text-scale: 1.1;
+      font-size: 17.5px;
+    }
+    html[data-rb-motion="reduced"] *,
+    html[data-rb-motion="reduced"] *::before,
+    html[data-rb-motion="reduced"] *::after {
+      transition-duration: 0.001ms !important;
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+    }
     .btn-menu {
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
+      gap: 10px;
       box-sizing: border-box;
-      min-height: 44px;
+      min-height: 46px;
       min-width: 0;
-      margin: 0 0 12px 0;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: rgba(5, 16, 26, 0.92);
-      border: 1.5px solid #22d3ee;
-      color: #e0f2fe;
+      margin: 0 0 10px 0;
+      padding: 10px 18px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(17, 24, 39, 0.90) 0%, rgba(9, 15, 29, 0.96) 55%, rgba(14, 29, 48, 0.92) 100%);
+      border: 1px solid rgba(var(--rb-accent-rgb, 56, 189, 248), 0.45);
+      color: #f8fafc;
       font-size: 13px;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       cursor: pointer;
       white-space: nowrap;
-      box-shadow: 0 0 12px rgba(34, 211, 238, 0.16);
-      transition: transform 0.14s ease, border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 6px 18px rgba(0, 0, 0, 0.48), 0 0 14px rgba(var(--rb-accent-rgb, 56, 189, 248), 0.14);
+      transition: transform 160ms ease, border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+    }
+    .btn-menu-icon {
+      width: 18px;
+      height: 18px;
+      color: var(--rb-accent, #38bdf8);
+      flex-shrink: 0;
     }
     .btn-menu:hover {
-      border-color: #7dd3fc;
-      background: rgba(12, 34, 52, 0.95);
-      box-shadow: 0 0 18px rgba(34, 211, 238, 0.3);
+      border-color: var(--rb-accent, #7dd3fc);
+      background: linear-gradient(135deg, rgba(22, 34, 54, 0.95) 0%, rgba(12, 24, 42, 0.98) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 8px 22px rgba(0, 0, 0, 0.56), 0 0 20px rgba(var(--rb-accent-rgb, 56, 189, 248), 0.26);
       transform: translateY(-1px);
     }
     .btn-menu:active {
-      transform: scale(0.96);
+      transform: scale(0.97);
     }
     .btn-menu:focus-visible {
       outline: 2px solid #a78bfa;
       outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .btn-menu {
+        transition: none;
+      }
+      .btn-menu:hover,
+      .btn-menu:active {
+        transform: none;
+      }
+    }
+    .rb-greeting-bar {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--rb-accent, #38bdf8);
+      text-align: center;
+      margin: -4px 0 8px 0;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .rb-greeting-bar[hidden] {
+      display: none !important;
+    }
+    .rb-primary-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin: 0 0 10px 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .rb-primary-tabs .tab-btn {
+      min-height: 44px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.86);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      color: #e2e8f0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-sizing: border-box;
+    }
+    .rb-primary-tabs .tab-btn[aria-selected="true"] {
+      background: linear-gradient(135deg, rgba(var(--rb-accent-rgb, 56, 189, 248), 0.22), rgba(99, 102, 241, 0.22));
+      border-color: rgba(var(--rb-accent-rgb, 56, 189, 248), 0.80);
+      color: #f8fafc;
+      box-shadow: 0 0 14px rgba(var(--rb-accent-rgb, 56, 189, 248), 0.18);
+    }
+    #tab-settings[hidden] {
+      display: none !important;
+    }
+    /* Settings Hub Personalize Card */
+    .rb-pz-card {
+      border: 1px solid rgba(var(--rb-accent-rgb, 56, 189, 248), 0.35);
+      border-radius: 14px;
+      background: rgba(11, 18, 32, 0.86);
+      padding: 12px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-sizing: border-box;
+    }
+    .rb-pz-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .rb-pz-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .rb-pz-sub {
+      font-size: 10.5px;
+      color: #94a3b8;
+    }
+    .rb-pz-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .rb-pz-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #cbd5e1;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .rb-pz-input {
+      width: 100%;
+      min-height: 44px;
+      box-sizing: border-box;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.34);
+      background: rgba(2, 6, 17, 0.90);
+      color: #f8fafc;
+      padding: 8px 12px;
+      font-size: 13px;
+      outline: none;
+    }
+    .rb-pz-input:focus {
+      border-color: var(--rb-accent, #38bdf8);
+    }
+    .rb-pz-seg {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .rb-pz-seg-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .rb-pz-themes {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .rb-pz-btn {
+      appearance: none;
+      min-height: 44px;
+      padding: 0 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(15, 23, 42, 0.80);
+      color: #cbd5e1;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-sizing: border-box;
+    }
+    .rb-pz-btn.is-active {
+      background: rgba(var(--rb-accent-rgb, 56, 189, 248), 0.22);
+      border-color: var(--rb-accent, #38bdf8);
+      color: #f8fafc;
+    }
+    .rb-pz-reset {
+      appearance: none;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(251, 191, 36, 0.50);
+      background: rgba(251, 191, 36, 0.14);
+      color: #fde68a;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
     }
 
 
@@ -2706,7 +2902,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-top: 10px;
+      margin: 0 0 12px 0;
       padding: 6px 10px;
       border-radius: 14px;
       background: linear-gradient(135deg, rgba(15, 23, 42, 0.82), rgba(7, 10, 18, 0.90));
@@ -6444,7 +6640,69 @@
   </div>
 
   <div class="app">
-    <button type="button" id="btn-header-menu" class="btn-menu" aria-label="Return to Main Menu Splash Gate">Menu</button>
+    <button type="button" id="btn-header-menu" class="btn-menu" aria-label="Return to Main Menu Splash Gate"><svg class="btn-menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="16" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg><span>Menu</span></button>
+    <div id="rb-greeting-bar" class="rb-greeting-bar" hidden></div>
+    <div class="hero-gear-dock" id="hero-gear-dock" aria-label="Settings hub trigger">
+      <button type="button" id="btn-open-settings-hub" class="hero-gear-btn" aria-haspopup="dialog" aria-controls="settings-hub-backdrop" aria-label="Open Settings Hub with rotating 3D gear" data-live-ignore="true">
+        <span class="gear-3d-stage" aria-hidden="true">
+          <span class="gear-3d-tilt" id="gear-3d-tilt">
+            <svg class="gear-3d-svg" id="gear-3d-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+              <defs>
+                <linearGradient id="g3d-metal" x1="15%" y1="10%" x2="85%" y2="90%">
+                  <stop offset="0%" stop-color="#f8fafc"/>
+                  <stop offset="28%" stop-color="#94a3b8"/>
+                  <stop offset="62%" stop-color="#334155"/>
+                  <stop offset="100%" stop-color="#0f172a"/>
+                </linearGradient>
+                <linearGradient id="g3d-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#c7d2fe"/>
+                  <stop offset="50%" stop-color="#22d3ee"/>
+                  <stop offset="100%" stop-color="#f472b6"/>
+                </linearGradient>
+                <radialGradient id="g3d-well" cx="50%" cy="45%" r="55%">
+                  <stop offset="0%" stop-color="#020617"/>
+                  <stop offset="72%" stop-color="#1e293b"/>
+                  <stop offset="100%" stop-color="#475569"/>
+                </radialGradient>
+                <radialGradient id="g3d-gem" cx="38%" cy="34%" r="60%">
+                  <stop offset="0%" stop-color="#e0f2fe"/>
+                  <stop offset="42%" stop-color="#38bdf8"/>
+                  <stop offset="100%" stop-color="#1e1b4b"/>
+                </radialGradient>
+              </defs>
+              <!-- 3D Extruded Back Depth Layer -->
+              <g id="gear-crown-depth" transform="translate(0, 4.5)" opacity="0.72">
+                <path d="M50 8 L55 8 L57.5 18.2 A32 32 0 0 1 65.5 21.5 L74.6 15.8 L78.1 19.3 L72.4 28.4 A32 32 0 0 1 75.7 36.4 L85.9 38.9 L85.9 43.9 L75.7 46.4 A32 32 0 0 1 72.4 54.4 L78.1 63.5 L74.6 67 L65.5 61.3 A32 32 0 0 1 57.5 64.6 L55 74.8 L50 74.8 L47.5 64.6 A32 32 0 0 1 39.5 61.3 L30.4 67 L26.9 63.5 L32.6 54.4 A32 32 0 0 1 29.3 46.4 L19.1 43.9 L19.1 38.9 L29.3 36.4 A32 32 0 0 1 32.6 28.4 L26.9 19.3 L30.4 15.8 L39.5 21.5 A32 32 0 0 1 47.5 18.2 Z" fill="#090d16" transform="translate(-2.5, 8.5)"/>
+              </g>
+              <!-- Main Precision-Machined Outer Gear Crown (driven by Magneto-Detent Spring physics) -->
+              <g id="gear-crown-main" transform="rotate(0 50 50)">
+                <g transform="translate(-2.5, 8.5)">
+                  <path d="M50 8 L55 8 L57.5 18.2 A32 32 0 0 1 65.5 21.5 L74.6 15.8 L78.1 19.3 L72.4 28.4 A32 32 0 0 1 75.7 36.4 L85.9 38.9 L85.9 43.9 L75.7 46.4 A32 32 0 0 1 72.4 54.4 L78.1 63.5 L74.6 67 L65.5 61.3 A32 32 0 0 1 57.5 64.6 L55 74.8 L50 74.8 L47.5 64.6 A32 32 0 0 1 39.5 61.3 L30.4 67 L26.9 63.5 L32.6 54.4 A32 32 0 0 1 29.3 46.4 L19.1 43.9 L19.1 38.9 L29.3 36.4 A32 32 0 0 1 32.6 28.4 L26.9 19.3 L30.4 15.8 L39.5 21.5 A32 32 0 0 1 47.5 18.2 Z" fill="url(#g3d-metal)" stroke="url(#g3d-rim)" stroke-width="1.8" stroke-linejoin="round"/>
+                </g>
+                <circle cx="50" cy="50" r="24" fill="url(#g3d-well)" stroke="#cbd5e1" stroke-width="1.3"/>
+                <circle cx="50" cy="50" r="19" fill="none" stroke="rgba(148,163,184,0.35)" stroke-width="1.2" stroke-dasharray="4 3.5"/>
+              </g>
+              <!-- Secondary Harmonic-Coupled Inner Bearing Core -->
+              <g id="gear-core-inner" transform="rotate(0 50 50)">
+                <path d="M50 31 L53 43 L68 41 L57 50 L68 59 L53 57 L50 69 L47 57 L32 59 L43 50 L32 41 L47 43 Z" fill="#1e293b" stroke="#94a3b8" stroke-width="0.9" opacity="0.88"/>
+                <circle cx="50" cy="50" r="10.5" fill="#0f172a" stroke="url(#g3d-rim)" stroke-width="1.5"/>
+                <circle cx="50" cy="50" r="5.5" fill="url(#g3d-gem)"/>
+                <circle cx="48.2" cy="48.2" r="1.6" fill="#ffffff" opacity="0.85"/>
+              </g>
+            </svg>
+          </span>
+        </span>
+        <span class="gear-btn-meta">
+          <span>Settings</span>
+          <span class="gear-btn-sub">3D Hub &amp; Controls</span>
+        </span>
+      </button>
+      <div class="hero-gear-status" aria-label="Quick status controls">
+        <button type="button" class="hgs-pill hgs-pill--split hgs-pill-btn" id="hgs-split-pill" aria-pressed="true" aria-label="Toggle Split Map overlay borders" title="Highlights shared UI template (FRAME) vs saved items (DATA)" data-live-ignore="true">Split: ON</button>
+        <button type="button" class="hgs-pill hgs-pill-btn" id="hgs-fx-pill" aria-label="Open Effects and Colors dimmer controls" title="Jump to Effects &amp; Colors dimmer sliders" data-live-ignore="true">FX: 100%</button>
+        <button type="button" class="hgs-pill hgs-pill-btn hgs-pill--discreet" id="hgs-five-ways-pill" data-rb-5ways-trigger="true" aria-label="Temporary shortcut: open 5 Ways to Change Layout and Split Map" title="Temporary shortcut to 5 Ways to Change Layout &amp; Split Map" data-live-ignore="true">5 Ways</button>
+      </div>
+    </div>
     <header class="hero-compact">
       <div class="stats-grid" aria-label="Vault summary stats">
         <button type="button" class="stat stat-btn" id="kpi-btn-snapshot" data-kpi="snapshot" aria-expanded="false" aria-controls="kpi-modal-backdrop">
@@ -6468,72 +6726,11 @@
           <div class="stat-value" id="stat-deep" style="color: #fde68a;">6</div>
         </button>
       </div>
-      <div class="hero-gear-dock" id="hero-gear-dock" aria-label="Settings hub trigger">
-        <button type="button" id="btn-open-settings-hub" class="hero-gear-btn" aria-haspopup="dialog" aria-controls="settings-hub-backdrop" aria-label="Open Settings Hub with rotating 3D gear" data-live-ignore="true">
-          <span class="gear-3d-stage" aria-hidden="true">
-            <span class="gear-3d-tilt" id="gear-3d-tilt">
-              <svg class="gear-3d-svg" id="gear-3d-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
-                <defs>
-                  <linearGradient id="g3d-metal" x1="15%" y1="10%" x2="85%" y2="90%">
-                    <stop offset="0%" stop-color="#f8fafc"/>
-                    <stop offset="28%" stop-color="#94a3b8"/>
-                    <stop offset="62%" stop-color="#334155"/>
-                    <stop offset="100%" stop-color="#0f172a"/>
-                  </linearGradient>
-                  <linearGradient id="g3d-rim" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#c7d2fe"/>
-                    <stop offset="50%" stop-color="#22d3ee"/>
-                    <stop offset="100%" stop-color="#f472b6"/>
-                  </linearGradient>
-                  <radialGradient id="g3d-well" cx="50%" cy="45%" r="55%">
-                    <stop offset="0%" stop-color="#020617"/>
-                    <stop offset="72%" stop-color="#1e293b"/>
-                    <stop offset="100%" stop-color="#475569"/>
-                  </radialGradient>
-                  <radialGradient id="g3d-gem" cx="38%" cy="34%" r="60%">
-                    <stop offset="0%" stop-color="#e0f2fe"/>
-                    <stop offset="42%" stop-color="#38bdf8"/>
-                    <stop offset="100%" stop-color="#1e1b4b"/>
-                  </radialGradient>
-                </defs>
-                <!-- 3D Extruded Back Depth Layer -->
-                <g id="gear-crown-depth" transform="translate(0, 4.5)" opacity="0.72">
-                  <path d="M50 8 L55 8 L57.5 18.2 A32 32 0 0 1 65.5 21.5 L74.6 15.8 L78.1 19.3 L72.4 28.4 A32 32 0 0 1 75.7 36.4 L85.9 38.9 L85.9 43.9 L75.7 46.4 A32 32 0 0 1 72.4 54.4 L78.1 63.5 L74.6 67 L65.5 61.3 A32 32 0 0 1 57.5 64.6 L55 74.8 L50 74.8 L47.5 64.6 A32 32 0 0 1 39.5 61.3 L30.4 67 L26.9 63.5 L32.6 54.4 A32 32 0 0 1 29.3 46.4 L19.1 43.9 L19.1 38.9 L29.3 36.4 A32 32 0 0 1 32.6 28.4 L26.9 19.3 L30.4 15.8 L39.5 21.5 A32 32 0 0 1 47.5 18.2 Z" fill="#090d16" transform="translate(-2.5, 8.5)"/>
-                </g>
-                <!-- Main Precision-Machined Outer Gear Crown (driven by Magneto-Detent Spring physics) -->
-                <g id="gear-crown-main" transform="rotate(0 50 50)">
-                  <g transform="translate(-2.5, 8.5)">
-                    <path d="M50 8 L55 8 L57.5 18.2 A32 32 0 0 1 65.5 21.5 L74.6 15.8 L78.1 19.3 L72.4 28.4 A32 32 0 0 1 75.7 36.4 L85.9 38.9 L85.9 43.9 L75.7 46.4 A32 32 0 0 1 72.4 54.4 L78.1 63.5 L74.6 67 L65.5 61.3 A32 32 0 0 1 57.5 64.6 L55 74.8 L50 74.8 L47.5 64.6 A32 32 0 0 1 39.5 61.3 L30.4 67 L26.9 63.5 L32.6 54.4 A32 32 0 0 1 29.3 46.4 L19.1 43.9 L19.1 38.9 L29.3 36.4 A32 32 0 0 1 32.6 28.4 L26.9 19.3 L30.4 15.8 L39.5 21.5 A32 32 0 0 1 47.5 18.2 Z" fill="url(#g3d-metal)" stroke="url(#g3d-rim)" stroke-width="1.8" stroke-linejoin="round"/>
-                  </g>
-                  <circle cx="50" cy="50" r="24" fill="url(#g3d-well)" stroke="#cbd5e1" stroke-width="1.3"/>
-                  <circle cx="50" cy="50" r="19" fill="none" stroke="rgba(148,163,184,0.35)" stroke-width="1.2" stroke-dasharray="4 3.5"/>
-                </g>
-                <!-- Secondary Harmonic-Coupled Inner Bearing Core -->
-                <g id="gear-core-inner" transform="rotate(0 50 50)">
-                  <path d="M50 31 L53 43 L68 41 L57 50 L68 59 L53 57 L50 69 L47 57 L32 59 L43 50 L32 41 L47 43 Z" fill="#1e293b" stroke="#94a3b8" stroke-width="0.9" opacity="0.88"/>
-                  <circle cx="50" cy="50" r="10.5" fill="#0f172a" stroke="url(#g3d-rim)" stroke-width="1.5"/>
-                  <circle cx="50" cy="50" r="5.5" fill="url(#g3d-gem)"/>
-                  <circle cx="48.2" cy="48.2" r="1.6" fill="#ffffff" opacity="0.85"/>
-                </g>
-              </svg>
-            </span>
-          </span>
-          <span class="gear-btn-meta">
-            <span>Settings</span>
-            <span class="gear-btn-sub">3D Hub &amp; Controls</span>
-          </span>
-        </button>
-        <div class="hero-gear-status" aria-label="Quick status controls">
-          <button type="button" class="hgs-pill hgs-pill--split hgs-pill-btn" id="hgs-split-pill" aria-pressed="true" aria-label="Toggle Split Map overlay borders" title="Highlights shared UI template (FRAME) vs saved items (DATA)" data-live-ignore="true">Split: ON</button>
-          <button type="button" class="hgs-pill hgs-pill-btn" id="hgs-fx-pill" aria-label="Open Effects and Colors dimmer controls" title="Jump to Effects &amp; Colors dimmer sliders" data-live-ignore="true">FX: 100%</button>
-          <button type="button" class="hgs-pill hgs-pill-btn hgs-pill--discreet" id="hgs-five-ways-pill" data-rb-5ways-trigger="true" aria-label="Temporary shortcut: open 5 Ways to Change Layout and Split Map" title="Temporary shortcut to 5 Ways to Change Layout &amp; Split Map" data-live-ignore="true">5 Ways</button>
-        </div>
-      </div>
       <div id="header-details-wrap" class="header-details-wrap" hidden>
         <div class="header-top-row">
           <div class="eyebrow">
             <span class="badge">Agent Reeses Only</span>
-            <span class="badge badge-neutral">v0.2.35 Simple Map</span>
+            <span class="badge badge-neutral">v0.2.36 Header Polish</span>
             <span class="badge badge-neutral">Backup Only - Zero Live Prune</span>
             <span class="badge badge-neutral">Offline Ready</span>
             <button type="button" id="quick-toggle-live" class="quick-live-btn" aria-pressed="true" data-live-ignore="true">Show &quot;Live&quot;: ON</button>
@@ -6575,6 +6772,52 @@
       </div>
       <div class="sh-body">
         <div class="sh-pane active" id="shpane-controls" role="tabpanel" aria-labelledby="shtab-controls">
+          <div class="rb-pz-card" id="rb-personalize-card">
+            <div class="rb-pz-hdr">
+              <div>
+                <div class="rb-pz-title">Personalize Vault</div>
+                <div class="rb-pz-sub">Saved locally on this device, reversible anytime</div>
+              </div>
+            </div>
+            <div class="rb-pz-field">
+              <label class="rb-pz-label" for="rb-pz-greeting">Display Name / Greeting</label>
+              <input type="text" id="rb-pz-greeting" class="rb-pz-input" maxlength="40" placeholder="Optional greeting (e.g. Reese Vault)">
+            </div>
+            <div class="rb-pz-field">
+              <span class="rb-pz-label">Default Starting Tab</span>
+              <div class="rb-pz-seg" role="group" aria-label="Default starting tab">
+                <button type="button" class="rb-pz-btn" data-pz-tab="core">Brain</button>
+                <button type="button" class="rb-pz-btn" data-pz-tab="archive">Memory</button>
+                <button type="button" class="rb-pz-btn" data-pz-tab="last">Last Used</button>
+              </div>
+            </div>
+            <div class="rb-pz-field">
+              <span class="rb-pz-label">Text Size / Density</span>
+              <div class="rb-pz-seg" role="group" aria-label="Text size">
+                <button type="button" class="rb-pz-btn" data-pz-scale="compact">Compact</button>
+                <button type="button" class="rb-pz-btn" data-pz-scale="standard">Standard</button>
+                <button type="button" class="rb-pz-btn" data-pz-scale="large">Large</button>
+              </div>
+            </div>
+            <div class="rb-pz-field">
+              <span class="rb-pz-label">Accent Theme</span>
+              <div class="rb-pz-themes" role="group" aria-label="Accent theme presets">
+                <button type="button" class="rb-pz-btn" data-pz-theme="cyan">OLED Cyan</button>
+                <button type="button" class="rb-pz-btn" data-pz-theme="crimson">Crimson</button>
+                <button type="button" class="rb-pz-btn" data-pz-theme="emerald">Emerald</button>
+                <button type="button" class="rb-pz-btn" data-pz-theme="violet">Violet</button>
+                <button type="button" class="rb-pz-btn" data-pz-theme="slate">Slate</button>
+              </div>
+            </div>
+            <div class="rb-pz-field">
+              <span class="rb-pz-label">Motion</span>
+              <div class="rb-pz-seg-2" role="group" aria-label="Motion preference">
+                <button type="button" class="rb-pz-btn" data-pz-motion="smooth">Smooth</button>
+                <button type="button" class="rb-pz-btn" data-pz-motion="reduced">Reduced</button>
+              </div>
+            </div>
+            <button type="button" class="rb-pz-reset" id="rb-pz-reset">Reset Personalization</button>
+          </div>
           <div class="sh-section">
             <div class="rb-switch-card" data-rb-split-switch-card="true">
               <div class="rb-switch-copy">
@@ -6881,9 +7124,11 @@
   </div>
 
 
-    <nav class="tabs tabs--collapsed" id="main-nav-tabs" role="tablist" aria-label="Memory vault sections">
+    <div class="rb-primary-tabs" id="rb-primary-tabs" role="tablist" aria-label="Primary Brain and Memory tabs">
       <button class="tab-btn" role="tab" id="tab-core" aria-selected="true" aria-controls="panel-core" data-tab="core">Core / Active Brain</button>
       <button class="tab-btn" role="tab" id="tab-archive" aria-selected="false" aria-controls="panel-archive" data-tab="archive">Deep Memory Archive</button>
+    </div>
+    <nav class="tabs tabs--collapsed" id="main-nav-tabs" role="tablist" aria-label="More vault sections">
       <button class="tab-btn" role="tab" id="tab-guide" aria-selected="false" aria-controls="panel-guide" data-tab="guide">How to Pull &amp; Restore</button>
       <button class="tab-btn tab-btn-frontbrain" role="tab" id="tab-ideas" aria-selected="false" aria-controls="panel-ideas" data-tab="ideas">CORE:FRONTBRAIN</button>
       <button class="tab-btn" role="tab" id="tab-important" aria-selected="false" aria-controls="panel-important" data-tab="important">Most Important</button>
@@ -6892,8 +7137,8 @@
       <button class="tab-btn" role="tab" id="tab-updates" aria-selected="false" aria-controls="panel-updates" data-tab="updates">Update Log</button>
       <button class="tab-btn" role="tab" id="tab-changelog" aria-selected="false" aria-controls="panel-changelog" data-tab="changelog">Change Log</button>
       <button class="tab-btn" role="tab" id="tab-guides" aria-selected="false" aria-controls="panel-guides" data-tab="guides">Guides (3)</button>
-      <button class="tab-btn" role="tab" id="tab-settings" aria-selected="false" aria-controls="panel-settings" data-tab="settings">Settings</button>
-      <button class="tab-btn tab-collapse-btn" type="button" id="btn-toggle-nav-tabs" aria-expanded="false" aria-controls="main-nav-tabs" data-live-ignore="true"><span class="tab-collapse-chev" aria-hidden="true">^</span><span class="tab-collapse-lbl">Expand Menu</span></button>
+      <button class="tab-btn" role="tab" id="tab-settings" aria-selected="false" aria-controls="panel-settings" data-tab="settings" hidden aria-hidden="true">Settings</button>
+      <button class="tab-btn tab-collapse-btn" type="button" id="btn-toggle-nav-tabs" aria-expanded="false" aria-controls="main-nav-tabs" data-live-ignore="true"><span class="tab-collapse-chev" aria-hidden="true">^</span><span class="tab-collapse-lbl">More Tabs</span></button>
     </nav>
 
     <main>
@@ -7794,6 +8039,14 @@
             Verified state updates across Agent Reeses memories, Google Drive ReeseBrain folders, private GitHub sync, and Bridge Part 18 parity (Parts 1-17 sealed).
           </p>
 
+          <div class="log-entry">
+              <div class="log-head">
+                <span class="log-title">ReeseBrain.html v0.2.36 - Modern Menu, Settings Below Menu, Separated Tabs &amp; Personalize</span>
+                <span class="status-badge status-Live">Live</span>
+              </div>
+              <div class="log-meta">2026-12-27 PT | HEADER LAYOUT + DEDUPE + PERSONALIZE + QA | APPEND-ONLY PERMANENT HISTORY</div>
+              <p class="log-body">Moved the <strong>Settings</strong> pill dock (<code>#hero-gear-dock</code>) directly below the modernized <strong>Menu</strong> button (<code>#btn-header-menu</code>, dark glass gradient, inline SVG icon, <code>46px</code> height, reduced-motion safe). Separated <strong>Core / Active Brain</strong> (<code>#tab-core</code>) and <strong>Deep Memory Archive</strong> (<code>#tab-archive</code>) out of the collapsible menu into an always-visible strip (<code>#rb-primary-tabs</code>). Deduplicated visible buttons by hiding redundant <code>#tab-settings</code> inside <code>#main-nav-tabs</code> and relabeling the toggle to <code>More Tabs</code> / <code>Hide Tabs</code>. Added reversible <strong>Personalize Vault</strong> inside the MDS-10 Settings Hub (<code>reesebrain_personalize_v1</code>): display name/greeting, default starting tab (<code>Brain</code>, <code>Memory</code>, <code>Last Used</code>), text size (<code>Compact</code>, <code>Standard</code>, <code>Large</code>), 5 accent themes (<code>OLED Cyan</code>, <code>Crimson</code>, <code>Emerald</code>, <code>Violet</code>, <code>Slate</code>), motion toggle (<code>Smooth</code>/<code>Reduced</code>), <code>Reset Personalization</code>, and <code>Copy Changes</code> export. Preserved all <code>v0.2.35</code> features. Parent <code>v0.2.35</code>: 927427 bytes, SHA-256 <code>2108dc6047e6968d...</code>.</p>
+            </div>
           <div class="log-entry">
               <div class="log-head">
                 <span class="log-title">ReeseBrain.html v0.2.35 - Simple All Items Map, Inline Edit, Dev Controls &amp; Copy Changes</span>
@@ -13290,7 +13543,7 @@
           toggleBtn.setAttribute("aria-expanded", collapsed ? "false" : "true");
           toggleBtn.setAttribute("aria-label", collapsed ? "Expand navigation tabs menu" : "Collapse navigation tabs menu");
           var lbl = toggleBtn.querySelector(".tab-collapse-lbl");
-          if (lbl) lbl.textContent = collapsed ? "Expand Menu" : "Collapse Menu";
+          if (lbl) lbl.textContent = collapsed ? "More Tabs" : "Hide Tabs";
         }
 
         toggleBtn.addEventListener("click", function (ev) {
@@ -14181,7 +14434,7 @@
       function injectRealFdPills() {
         document.body.classList.add("rb-fd-real");
         // Nav tab FRAME pills
-        document.querySelectorAll("#main-nav-tabs .tab-btn").forEach(function (btn) {
+        document.querySelectorAll("#rb-primary-tabs .tab-btn, #main-nav-tabs .tab-btn").forEach(function (btn) {
           if (btn.id === "btn-toggle-nav-tabs") return;
           if (!btn.querySelector(".rb-live-fd-pill")) {
             btn.appendChild(makePill("frame"));
@@ -14686,7 +14939,7 @@
         });
 
         var lines = [
-          "ReeseBrain v0.2.35 Changes",
+          "ReeseBrain v0.2.36 Changes",
           "Colors: Layout " + frameHex + " (" + fxF + "%) | Data " + dataHex + " (" + fxD + "%) | Borders: " + (splitOn ? "ON" : "OFF"),
           "Text Edits (" + textLines.length + "):"
         ];
@@ -14713,6 +14966,9 @@
           if (orderState.order.length) {
             lines.push("- Order: " + orderState.order.join(" > "));
           }
+        }
+        if (typeof window.rbGetPersonalizeSummary === "function") {
+          lines.push("Personalize: " + window.rbGetPersonalizeSummary());
         }
         return lines.join("\n");
       }
@@ -14757,8 +15013,8 @@
         }
 
         // 1. Nav tabs (skip synthetic combined buttons)
-        document.querySelectorAll("#main-nav-tabs .tab-btn").forEach(function (btn, idx) {
-          if (btn.id === "btn-toggle-nav-tabs" || btn.classList.contains("rb-combined-btn")) return;
+        document.querySelectorAll("#rb-primary-tabs .tab-btn, #main-nav-tabs .tab-btn").forEach(function (btn, idx) {
+          if (btn.id === "btn-toggle-nav-tabs" || btn.id === "tab-settings" || btn.classList.contains("rb-combined-btn")) return;
           var key = btn.getAttribute("data-rb-layer-key") || ("nav-" + (btn.id || btn.getAttribute("data-tab") || slugify(cleanLabel(btn, "tab-" + idx)) + "-" + idx));
           btn.setAttribute("data-rb-layer-key", key);
           btn.setAttribute("data-rb-default-layer", "frame");
@@ -15531,7 +15787,7 @@
                   opts.openHub = true;
                   opts.hubTab = "controls";
                 } else if (item.tabId) {
-                  var tabBtn = document.querySelector("#main-nav-tabs .tab-btn[data-tab='" + item.tabId + "']");
+                  var tabBtn = document.querySelector("#rb-primary-tabs .tab-btn[data-tab='" + item.tabId + "'], #main-nav-tabs .tab-btn[data-tab='" + item.tabId + "']");
                   if (tabBtn) tabBtn.click();
                 }
                 setTimeout(function () {
@@ -15847,7 +16103,7 @@
 
       function buildPlainEnglish(snap) {
         var lines = [
-          "ReeseBrain v0.2.35 Change Receipt",
+          "ReeseBrain v0.2.36 Change Receipt",
           "Split Map Overlay: " + (snap.splitOn ? "ON" : "OFF"),
           "FRAME Color: " + snap.frameHex + " (FX " + snap.fxF + "%)",
           "DATA Color: " + snap.dataHex + " (FX " + snap.fxD + "%)",
@@ -15880,7 +16136,7 @@
         var snap = collectSnapshot();
         var varsText = buildCompactVars(snap);
         var now = new Date();
-        var stamp = "v0.2.35 | " + now.toTimeString().slice(0, 8);
+        var stamp = "v0.2.36 | " + now.toTimeString().slice(0, 8);
 
         document.querySelectorAll("[data-rb-receipt-widget]").forEach(function (box) {
           box.querySelectorAll(".rb-rcp-mode-btn").forEach(function (btn) {
@@ -16029,6 +16285,172 @@
       } else {
         setTimeout(renderAllReceipts, 80);
       }
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var KEY_PZ = "reesebrain_personalize_v1";
+      var KEY_LAST_TAB = "reesebrain_last_tab_v1";
+      var THEMES = {
+        cyan:    { hex: "#38bdf8", rgb: "56, 189, 248",  label: "OLED Cyan" },
+        crimson: { hex: "#fb7185", rgb: "251, 113, 133", label: "Crimson" },
+        emerald: { hex: "#34d399", rgb: "52, 211, 153",  label: "Emerald" },
+        violet:  { hex: "#a78bfa", rgb: "167, 139, 250", label: "Violet" },
+        slate:   { hex: "#94a3b8", rgb: "148, 163, 184", label: "Slate" }
+      };
+      var DEFAULTS = {
+        greeting: "",
+        startTab: "core",
+        scale: "standard",
+        theme: "cyan",
+        motion: "smooth"
+      };
+
+      function loadPz() {
+        try {
+          var raw = window.localStorage.getItem(KEY_PZ);
+          if (!raw) return Object.assign({}, DEFAULTS);
+          var p = JSON.parse(raw);
+          return {
+            greeting: typeof p.greeting === "string" ? p.greeting.slice(0, 40) : "",
+            startTab: (p.startTab === "core" || p.startTab === "archive" || p.startTab === "last") ? p.startTab : "core",
+            scale: (p.scale === "compact" || p.scale === "standard" || p.scale === "large") ? p.scale : "standard",
+            theme: THEMES[p.theme] ? p.theme : "cyan",
+            motion: (p.motion === "reduced" || p.motion === "smooth") ? p.motion : "smooth"
+          };
+        } catch (e) { return Object.assign({}, DEFAULTS); }
+      }
+      function savePz(st) {
+        try { window.localStorage.setItem(KEY_PZ, JSON.stringify(st)); } catch (e) {}
+      }
+      function applyPz(st) {
+        var root = document.documentElement;
+        var th = THEMES[st.theme] || THEMES.cyan;
+        root.style.setProperty("--rb-accent", th.hex);
+        root.style.setProperty("--rb-accent-rgb", th.rgb);
+        root.setAttribute("data-rb-text-scale", st.scale);
+        root.setAttribute("data-rb-motion", st.motion);
+        root.setAttribute("data-rb-theme", st.theme);
+
+        var greetBar = document.getElementById("rb-greeting-bar");
+        if (greetBar) {
+          var g = (st.greeting || "").trim();
+          greetBar.textContent = g;
+          greetBar.hidden = !g;
+        }
+        var greetInp = document.getElementById("rb-pz-greeting");
+        if (greetInp && document.activeElement !== greetInp) {
+          greetInp.value = st.greeting || "";
+        }
+        document.querySelectorAll("[data-pz-tab]").forEach(function (b) {
+          b.classList.toggle("is-active", b.getAttribute("data-pz-tab") === st.startTab);
+        });
+        document.querySelectorAll("[data-pz-scale]").forEach(function (b) {
+          b.classList.toggle("is-active", b.getAttribute("data-pz-scale") === st.scale);
+        });
+        document.querySelectorAll("[data-pz-theme]").forEach(function (b) {
+          b.classList.toggle("is-active", b.getAttribute("data-pz-theme") === st.theme);
+        });
+        document.querySelectorAll("[data-pz-motion]").forEach(function (b) {
+          b.classList.toggle("is-active", b.getAttribute("data-pz-motion") === st.motion);
+        });
+      }
+
+      function summaryPz() {
+        var st = loadPz();
+        var th = THEMES[st.theme] || THEMES.cyan;
+        var parts = [];
+        if (st.greeting) parts.push('Greeting="' + st.greeting + '"');
+        parts.push("StartTab=" + st.startTab);
+        parts.push("TextSize=" + st.scale);
+        parts.push("Theme=" + th.label);
+        parts.push("Motion=" + st.motion);
+        return parts.join(" | ");
+      }
+
+      // Track last used tab when clicking primary/secondary tabs
+      document.addEventListener("click", function (ev) {
+        var tb = ev.target && ev.target.closest ? ev.target.closest(".tab-btn[data-tab]") : null;
+        if (!tb) return;
+        var tid = tb.getAttribute("data-tab");
+        if (tid) {
+          try { window.localStorage.setItem(KEY_LAST_TAB, tid); } catch (e) {}
+        }
+      });
+
+      // Wire Personalize inputs & buttons
+      var gInp = document.getElementById("rb-pz-greeting");
+      if (gInp) {
+        gInp.addEventListener("input", function () {
+          var st = loadPz();
+          st.greeting = (gInp.value || "").slice(0, 40);
+          savePz(st);
+          applyPz(st);
+        });
+      }
+      document.querySelectorAll("[data-pz-tab]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var st = loadPz();
+          st.startTab = b.getAttribute("data-pz-tab");
+          savePz(st);
+          applyPz(st);
+        });
+      });
+      document.querySelectorAll("[data-pz-scale]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var st = loadPz();
+          st.scale = b.getAttribute("data-pz-scale");
+          savePz(st);
+          applyPz(st);
+        });
+      });
+      document.querySelectorAll("[data-pz-theme]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var st = loadPz();
+          st.theme = b.getAttribute("data-pz-theme");
+          savePz(st);
+          applyPz(st);
+        });
+      });
+      document.querySelectorAll("[data-pz-motion]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var st = loadPz();
+          st.motion = b.getAttribute("data-pz-motion");
+          savePz(st);
+          applyPz(st);
+        });
+      });
+      var resetBtn = document.getElementById("rb-pz-reset");
+      if (resetBtn) {
+        resetBtn.addEventListener("click", function () {
+          try { window.localStorage.removeItem(KEY_PZ); } catch (e) {}
+          var def = Object.assign({}, DEFAULTS);
+          applyPz(def);
+          if (typeof window.rbShowToast === "function") window.rbShowToast("Personalization reset", "info");
+        });
+      }
+
+      // Apply on boot + select starting tab
+      var initSt = loadPz();
+      applyPz(initSt);
+      setTimeout(function () {
+        var target = initSt.startTab;
+        if (target === "last") {
+          try { target = window.localStorage.getItem(KEY_LAST_TAB) || "core"; } catch (e) { target = "core"; }
+        }
+        if (target && target !== "core") {
+          var btn = document.querySelector('.tab-btn[data-tab="' + target + '"]');
+          if (btn && btn.click) btn.click();
+        }
+      }, 60);
+
+      window.rbGetPersonalize = loadPz;
+      window.rbResetPersonalize = function () {
+        try { window.localStorage.removeItem(KEY_PZ); } catch (e) {}
+        applyPz(Object.assign({}, DEFAULTS));
+      };
+      window.rbGetPersonalizeSummary = summaryPz;
     })();
   </script>
 
