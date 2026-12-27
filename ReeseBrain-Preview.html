@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#000000">
-  <title>ReeseBrain v0.2.39 - Simple All Items</title>
+  <title>ReeseBrain v0.2.40 - Scroll Fix</title>
   <style>
     :root {
       color-scheme: dark;
@@ -7299,31 +7299,27 @@
       border-radius: 8px !important;
       overflow: hidden !important;
     }
-    #mc-splash-text::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      height: 3px;
-      width: 0%;
-      background: linear-gradient(90deg, rgba(255, 232, 83, 0.95), rgba(56, 189, 248, 0.95));
-      border-radius: 3px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.15s ease;
+    /* 100% stealth backdoor: zero bar, glow, color, pulse change, outline, tooltip, or pointer cue */
+    #mc-splash-text {
+      cursor: default !important;
+      outline: none !important;
+      -webkit-tap-highlight-color: transparent !important;
     }
-    #mc-splash-text.is-holding::after {
-      width: 100%;
-      opacity: 1;
-      transition: width 5s linear, opacity 0.12s ease;
-    }
+    #mc-splash-text:focus,
+    #mc-splash-text:focus-visible,
+    #mc-splash-text:active,
     #mc-splash-text.is-holding {
-      box-shadow: 0 0 0 1px rgba(255, 232, 83, 0.45), 0 0 14px rgba(56, 189, 248, 0.28);
+      outline: none !important;
+      box-shadow: none !important;
+      background: transparent !important;
+      color: #FFE853 !important;
+      filter: none !important;
+      opacity: 1 !important;
     }
-    @media (prefers-reduced-motion: reduce) {
-      #mc-splash-text.is-holding::after {
-        transition: opacity 0.12s ease;
-      }
+    #mc-splash-text::after,
+    #mc-splash-text.is-holding::after {
+      content: none !important;
+      display: none !important;
     }
 
   
@@ -7441,6 +7437,96 @@
       border-radius: 10px !important;
     }
 
+  
+    /* === v0.2.40 iPhone Safari Dev Tools Scroll Fix (Unified Smooth Scroll) === */
+    #rb-master-map-backdrop {
+      position: fixed !important;
+      inset: 0 !important;
+      height: 100dvh !important;
+      overflow: hidden !important;
+      overscroll-behavior: contain !important;
+    }
+    #rb-master-map-dialog {
+      display: flex !important;
+      flex-direction: column !important;
+      max-height: 92dvh !important;
+      height: auto !important;
+      min-height: 0 !important;
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+      -webkit-overflow-scrolling: touch !important;
+      overscroll-behavior: contain !important;
+      touch-action: pan-y !important;
+    }
+    #rb-master-map-dialog > .rb-mm-head {
+      flex: 0 0 auto !important;
+    }
+    /* Remove competing nested scroll traps inside Dev Tools Suite */
+    #rb-mm-dev-drawer {
+      flex: 0 0 auto !important;
+      max-height: none !important;
+      height: auto !important;
+      overflow: visible !important;
+      -webkit-overflow-scrolling: touch !important;
+      touch-action: pan-y !important;
+    }
+    .rb-dt-group,
+    .rb-dt-body,
+    .rb-dt-subcard,
+    .rb-dt-list,
+    .rb-dt-item {
+      flex: 0 0 auto !important;
+      max-height: none !important;
+      overflow-y: visible !important;
+      overflow-x: visible !important;
+      touch-action: pan-y !important;
+    }
+    .rb-dt-item-top,
+    .rb-dt-item-name,
+    .rb-dt-grid2,
+    .rb-dt-grid3,
+    .rb-dt-btn {
+      touch-action: pan-y !important;
+    }
+    /* Keep drag lock STRICTLY on the :: handle only */
+    .rb-dt-drag-handle {
+      touch-action: none !important;
+    }
+    /* Keep horizontal pill strips swipeable horizontally AND vertically without trapping vertical scroll */
+    .rb-mm-dev-picks,
+    .rb-dt-row,
+    .rb-pz-themes,
+    .rb-pz-seg,
+    .rb-pz-seg-2,
+    .filter-row,
+    .btn-row,
+    .tabs,
+    .tag-pills-wrap,
+    .item-tags-row,
+    .idea-badges-row,
+    .dx-btn-row,
+    .dx-lock-row,
+    .dx-filter-row,
+    .cl-link-strip,
+    .cl-filter-row,
+    .cl-export-row,
+    .sm-picker-row,
+    .sm-controls-bar,
+    .kpi-jump-row,
+    .kpi-mem-row,
+    .fg-meta-pills,
+    .hide-live-row {
+      touch-action: pan-x pan-y !important;
+      overscroll-behavior-x: contain !important;
+    }
+    #rb-mm-list {
+      flex: 0 0 auto !important;
+      overflow-y: visible !important;
+      overflow-x: hidden !important;
+      min-height: 0 !important;
+      padding-bottom: max(20px, env(safe-area-inset-bottom, 20px)) !important;
+    }
+
   </style>
 </head>
 <body class="gate-locked split-preview-on">
@@ -7481,7 +7567,7 @@
         <g id="neural-nodes-group"></g>
       </svg>
     </div>
-    <div class="mc-splash-anchor"><h1 class="splash-title">ReeseBrain</h1><button type="button" id="mc-splash-text" title="Press and hold for 5 seconds to open All Items Map" aria-label="Splash shortcut: press and hold for 5 seconds to open All Items Map" data-live-ignore="true">Now with 100% fewer mystery pills!</button></div>
+    <div class="mc-splash-anchor"><h1 class="splash-title">ReeseBrain</h1><button type="button" id="mc-splash-text" aria-label="Splash message" data-live-ignore="true">Now with 100% fewer mystery pills!</button></div>
     <p class="splash-subtitle">Agent Reeses Neural Vault</p>
     <button id="btn-enter" type="button">ENTER</button>
   </div>
@@ -8903,6 +8989,16 @@
               <div class="log-meta">2026-12-27 PT | LAYOUT SIMPLIFICATION + COUNT MATH FIX + CHROMIUM QA | APPEND-ONLY PERMANENT HISTORY</div>
               <p class="log-body">Simplified All Items [MAP] visual layout without removing any buttons: (1) converted the 5 filter chips (All, Layout, Data, Locked, Changed) into one sleek single-row segmented pill bar fitting cleanly on 375px with zero wrap or clipping; (2) tightened header height, compact Done button, slimmer 44px Search bar, and flatter 2-row toolbar; (3) fixed filtered count readout to clearly show filtered vs total (Showing X of Y); (4) flattened nested box-inside-box borders inside Dev Tools Suite to clean hairline dividers like native iOS dark mode while keeping all buttons at 44px+; (5) stripped stray leading &gt; disclosure arrows from reorder item labels; updated title to ReeseBrain v0.2.39 - Simple All Items; changed #mc-splash-text activation from quick tap to 5-second (5000ms) press-and-hold with iOS-safe touch-callout/user-select guards, subtle 5s linear hold-fill progress bar, and clean early-release cancel while keeping splash joke overlapArea: 0 and 102 unique jokes. Converted #rb-mm-combine-picks black pills and all multi-pill/button strips across Map, Dev Controls, Settings presets, nav tabs, filters, and tag rows into single-row horizontal swipe-left touch scroll strips (hidden scrollbars, 44px tap targets, zero page-level overflow).</p>
           </div>
+
+          <div class="log-entry">
+              <div class="log-head">
+                <span class="log-title">ReeseBrain.html v0.2.40 - iPhone Safari Dev Tools Scroll Fix</span>
+                <span class="status-badge status-Live">Live</span>
+              </div>
+              <div class="log-meta">2026-12-27 PT | UNIFIED SCROLL CONTAINER + TOUCH-ACTION FIX + CHROMIUM QA | APPEND-ONLY PERMANENT HISTORY</div>
+              <p class="log-body">Fixed iPhone Safari scroll lock inside All Items [MAP] and Dev Tools Suite: (1) eliminated competing nested scroll traps by making #rb-master-map-dialog the single smooth vertical scroll container (max-height: 92dvh, overflow-y: auto, -webkit-overflow-scrolling: touch, overscroll-behavior: contain) and freeing #rb-mm-dev-drawer and .rb-dt-list from rigid max-height caps (46vh / 280px) so all 4 groups (LAYOUT, DEBUG, STATE, HEALTH) scroll cleanly top to bottom; (2) added touch-action: pan-x pan-y on all horizontal swipe-left pill strips so vertical swipes starting on a pill pass straight through to scroll the dialog; (3) kept touch-action: none strictly on the dedicated :: drag handle only; (4) replaced overflow-x: clip conflict on #rb-master-map-dialog with overflow-x: hidden + overflow-y: auto. Removed the visible loading/progress bar and hold glow from #mc-splash-text so the 5-second (5000ms) press-and-hold is stealth with zero visual giveaway while keeping iOS copy-menu suppression intact. Preserved all other v0.2.39 features (1-row 5-chip filter bar, horizontal pill strips, zero buttons removed).</p>
+          </div>
+
 
 
           <div class="log-entry">
@@ -15169,8 +15265,8 @@
         return next;
       }
       pickRandomJoke();
-      el.setAttribute("title", "Press and hold for 5 seconds to open All Items Map");
-      el.setAttribute("aria-label", "Splash shortcut: press and hold for 5 seconds to open All Items Map");
+      el.removeAttribute("title");
+      el.setAttribute("aria-label", "Splash message");
     })();
   </script>
 
@@ -15554,7 +15650,7 @@
 
       <div id="rb-mm-dev-drawer" class="rb-mm-dev-drawer" hidden>
         <div class="rb-mm-dev-head">
-          <span class="rb-mm-dev-title">Dev Tools Suite <span class="rb-orig-tag">v0.2.39</span></span>
+          <span class="rb-mm-dev-title">Dev Tools Suite <span class="rb-orig-tag">v0.2.40</span></span>
           <span class="rb-mm-dev-sub">Reversible local tools</span>
         </div>
 
@@ -15694,7 +15790,7 @@
           <summary><span class="rb-dt-sum-left">Diagnostics &amp; Resets <span class="rb-orig-tag">HEALTH</span></span><span class="rb-orig-tag">2</span></summary>
           <div class="rb-dt-body">
             <div class="rb-dt-subcard">
-              <div class="rb-dt-label">Runtime Health <span class="rb-orig-tag">v0.2.39</span></div>
+              <div class="rb-dt-label">Runtime Health <span class="rb-orig-tag">v0.2.40</span></div>
               <div class="rb-dt-stat-grid" id="rb-dt-health-grid">
                 <div class="rb-dt-stat">DOM Nodes<strong id="rb-dt-st-dom">0</strong></div>
                 <div class="rb-dt-stat">Open Drawers<strong id="rb-dt-st-drawers">0</strong></div>
@@ -16953,8 +17049,8 @@
       // Wire #mc-splash-text to dismiss splash gate and open All Items Map directly
       var splashEl = document.getElementById("mc-splash-text");
       if (splashEl) {
-        splashEl.setAttribute("title", "Press and hold for 5 seconds to open All Items Map");
-        splashEl.setAttribute("aria-label", "Splash shortcut: press and hold for 5 seconds to open All Items Map");
+        splashEl.removeAttribute("title");
+        splashEl.setAttribute("aria-label", "Splash message");
         var holdTimer = null;
         var holdActive = false;
         var HOLD_MS = 5000;
@@ -16965,13 +17061,12 @@
             holdTimer = null;
           }
           holdActive = false;
-          splashEl.classList.remove("is-holding");
-          splashEl.setAttribute("data-hold-state", "idle");
+          // pure stealth: no DOM state change
         }
 
         function unlockAndOpenMap() {
           cancelSplashHold();
-          splashEl.setAttribute("data-hold-state", "unlocked");
+          // pure stealth
           var sg = document.getElementById("splash-gate");
           var enterBtn = document.getElementById("btn-enter");
           if (enterBtn) enterBtn.click();
@@ -16987,10 +17082,7 @@
           if (ev && ev.type === "pointerdown" && typeof ev.button === "number" && ev.button !== 0) return;
           if (holdActive) return;
           holdActive = true;
-          splashEl.classList.remove("is-holding");
-          void splashEl.offsetWidth;
-          splashEl.classList.add("is-holding");
-          splashEl.setAttribute("data-hold-state", "holding");
+          // pure stealth: zero visual change while holding
           holdTimer = setTimeout(unlockAndOpenMap, HOLD_MS);
         }
 
