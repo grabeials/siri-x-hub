@@ -7289,6 +7289,158 @@
       background: rgba(30, 41, 59, 0.56) !important;
     }
 
+  
+    /* === v0.2.39 5-Second Press-and-Hold Splash Gate === */
+    #mc-splash-text {
+      -webkit-user-select: none !important;
+      user-select: none !important;
+      -webkit-touch-callout: none !important;
+      touch-action: manipulation !important;
+      border-radius: 8px !important;
+      overflow: hidden !important;
+    }
+    #mc-splash-text::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, rgba(255, 232, 83, 0.95), rgba(56, 189, 248, 0.95));
+      border-radius: 3px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.15s ease;
+    }
+    #mc-splash-text.is-holding::after {
+      width: 100%;
+      opacity: 1;
+      transition: width 5s linear, opacity 0.12s ease;
+    }
+    #mc-splash-text.is-holding {
+      box-shadow: 0 0 0 1px rgba(255, 232, 83, 0.45), 0 0 14px rgba(56, 189, 248, 0.28);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #mc-splash-text.is-holding::after {
+        transition: opacity 0.12s ease;
+      }
+    }
+
+  
+    /* === v0.2.39 Horizontal Swipe-Left Pill Strips (Stop Vertical Clutter) === */
+    html, body, #rb-master-map-dialog {
+      overflow-x: clip !important;
+    }
+    .rb-mm-dev-picks,
+    .rb-dt-row,
+    .rb-pz-themes,
+    .rb-pz-seg,
+    .rb-pz-seg-2,
+    .filter-row,
+    .btn-row,
+    .tabs,
+    .tag-pills-wrap,
+    .item-tags-row,
+    .idea-badges-row,
+    .dx-btn-row,
+    .dx-lock-row,
+    .dx-filter-row,
+    .cl-link-strip,
+    .cl-filter-row,
+    .cl-export-row,
+    .sm-picker-row,
+    .sm-controls-bar,
+    .kpi-jump-row,
+    .kpi-mem-row,
+    .fg-meta-pills,
+    .hide-live-row {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      overflow-x: auto !important;
+      overflow-y: hidden !important;
+      -webkit-overflow-scrolling: touch !important;
+      scrollbar-width: none !important;
+      -ms-overflow-style: none !important;
+      gap: 8px !important;
+      padding: 2px 18px 4px 2px !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+      scroll-snap-type: x proximity;
+    }
+    .rb-mm-dev-picks::-webkit-scrollbar,
+    .rb-dt-row::-webkit-scrollbar,
+    .rb-pz-themes::-webkit-scrollbar,
+    .rb-pz-seg::-webkit-scrollbar,
+    .rb-pz-seg-2::-webkit-scrollbar,
+    .filter-row::-webkit-scrollbar,
+    .btn-row::-webkit-scrollbar,
+    .tabs::-webkit-scrollbar,
+    .tag-pills-wrap::-webkit-scrollbar,
+    .item-tags-row::-webkit-scrollbar,
+    .idea-badges-row::-webkit-scrollbar,
+    .dx-btn-row::-webkit-scrollbar,
+    .dx-lock-row::-webkit-scrollbar,
+    .dx-filter-row::-webkit-scrollbar,
+    .cl-link-strip::-webkit-scrollbar,
+    .cl-filter-row::-webkit-scrollbar,
+    .cl-export-row::-webkit-scrollbar,
+    .sm-picker-row::-webkit-scrollbar,
+    .sm-controls-bar::-webkit-scrollbar,
+    .kpi-jump-row::-webkit-scrollbar,
+    .kpi-mem-row::-webkit-scrollbar,
+    .fg-meta-pills::-webkit-scrollbar,
+    .hide-live-row::-webkit-scrollbar {
+      display: none !important;
+      height: 0 !important;
+      width: 0 !important;
+    }
+    .rb-mm-dev-picks > *,
+    .rb-dt-row > *,
+    .rb-pz-themes > *,
+    .rb-pz-seg > *,
+    .rb-pz-seg-2 > *,
+    .filter-row > *,
+    .btn-row > *,
+    .tabs > *,
+    .tag-pills-wrap > *,
+    .item-tags-row > *,
+    .idea-badges-row > *,
+    .dx-btn-row > *,
+    .dx-lock-row > *,
+    .dx-filter-row > *,
+    .cl-link-strip > *,
+    .cl-filter-row > *,
+    .cl-export-row > *,
+    .sm-picker-row > *,
+    .sm-controls-bar > *,
+    .kpi-jump-row > *,
+    .kpi-mem-row > *,
+    .fg-meta-pills > *,
+    .hide-live-row > * {
+      flex: 0 0 auto !important;
+      white-space: nowrap !important;
+      scroll-snap-align: start;
+    }
+    .rb-mm-dev-picks .rb-mm-pick-chip,
+    .rb-dt-row .rb-dt-btn,
+    .rb-pz-themes .rb-pz-btn,
+    .rb-pz-seg .rb-pz-btn,
+    .rb-pz-seg-2 .rb-pz-btn {
+      min-height: 44px !important;
+      height: 44px !important;
+      padding: 0 13px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 5px !important;
+      width: auto !important;
+    }
+    /* Subtle visual scroll hint on swipeable pill rows */
+    .rb-mm-dev-picks {
+      border-right: 2px solid rgba(56, 189, 248, 0.22) !important;
+      border-radius: 10px !important;
+    }
+
   </style>
 </head>
 <body class="gate-locked split-preview-on">
@@ -7329,7 +7481,7 @@
         <g id="neural-nodes-group"></g>
       </svg>
     </div>
-    <div class="mc-splash-anchor"><h1 class="splash-title">ReeseBrain</h1><button type="button" id="mc-splash-text" title="Tap to open All Items Map" aria-label="Splash shortcut: tap to open All Items Map" data-live-ignore="true">Now with 100% fewer mystery pills!</button></div>
+    <div class="mc-splash-anchor"><h1 class="splash-title">ReeseBrain</h1><button type="button" id="mc-splash-text" title="Press and hold for 5 seconds to open All Items Map" aria-label="Splash shortcut: press and hold for 5 seconds to open All Items Map" data-live-ignore="true">Now with 100% fewer mystery pills!</button></div>
     <p class="splash-subtitle">Agent Reeses Neural Vault</p>
     <button id="btn-enter" type="button">ENTER</button>
   </div>
@@ -8749,7 +8901,7 @@
                 <span class="status-badge status-Live">Live</span>
               </div>
               <div class="log-meta">2026-12-27 PT | LAYOUT SIMPLIFICATION + COUNT MATH FIX + CHROMIUM QA | APPEND-ONLY PERMANENT HISTORY</div>
-              <p class="log-body">Simplified All Items [MAP] visual layout without removing any buttons: (1) converted the 5 filter chips (All, Layout, Data, Locked, Changed) into one sleek single-row segmented pill bar fitting cleanly on 375px with zero wrap or clipping; (2) tightened header height, compact Done button, slimmer 44px Search bar, and flatter 2-row toolbar; (3) fixed filtered count readout to clearly show filtered vs total (Showing X of Y); (4) flattened nested box-inside-box borders inside Dev Tools Suite to clean hairline dividers like native iOS dark mode while keeping all buttons at 44px+; (5) stripped stray leading &gt; disclosure arrows from reorder item labels; updated title to ReeseBrain v0.2.39 - Simple All Items.</p>
+              <p class="log-body">Simplified All Items [MAP] visual layout without removing any buttons: (1) converted the 5 filter chips (All, Layout, Data, Locked, Changed) into one sleek single-row segmented pill bar fitting cleanly on 375px with zero wrap or clipping; (2) tightened header height, compact Done button, slimmer 44px Search bar, and flatter 2-row toolbar; (3) fixed filtered count readout to clearly show filtered vs total (Showing X of Y); (4) flattened nested box-inside-box borders inside Dev Tools Suite to clean hairline dividers like native iOS dark mode while keeping all buttons at 44px+; (5) stripped stray leading &gt; disclosure arrows from reorder item labels; updated title to ReeseBrain v0.2.39 - Simple All Items; changed #mc-splash-text activation from quick tap to 5-second (5000ms) press-and-hold with iOS-safe touch-callout/user-select guards, subtle 5s linear hold-fill progress bar, and clean early-release cancel while keeping splash joke overlapArea: 0 and 102 unique jokes. Converted #rb-mm-combine-picks black pills and all multi-pill/button strips across Map, Dev Controls, Settings presets, nav tabs, filters, and tag rows into single-row horizontal swipe-left touch scroll strips (hidden scrollbars, 44px tap targets, zero page-level overflow).</p>
           </div>
 
 
@@ -15017,8 +15169,8 @@
         return next;
       }
       pickRandomJoke();
-      el.setAttribute("title", "Tap to open All Items Map");
-      el.setAttribute("aria-label", "Splash shortcut: tap to open All Items Map");
+      el.setAttribute("title", "Press and hold for 5 seconds to open All Items Map");
+      el.setAttribute("aria-label", "Splash shortcut: press and hold for 5 seconds to open All Items Map");
     })();
   </script>
 
@@ -16801,12 +16953,25 @@
       // Wire #mc-splash-text to dismiss splash gate and open All Items Map directly
       var splashEl = document.getElementById("mc-splash-text");
       if (splashEl) {
-        splashEl.setAttribute("title", "Tap to open All Items Map");
-        splashEl.setAttribute("aria-label", "Splash shortcut: tap to open All Items Map");
-        splashEl.addEventListener("click", function (ev) {
-          ev.preventDefault();
-          ev.stopPropagation();
-          if (typeof ev.stopImmediatePropagation === "function") ev.stopImmediatePropagation();
+        splashEl.setAttribute("title", "Press and hold for 5 seconds to open All Items Map");
+        splashEl.setAttribute("aria-label", "Splash shortcut: press and hold for 5 seconds to open All Items Map");
+        var holdTimer = null;
+        var holdActive = false;
+        var HOLD_MS = 5000;
+
+        function cancelSplashHold() {
+          if (holdTimer !== null) {
+            clearTimeout(holdTimer);
+            holdTimer = null;
+          }
+          holdActive = false;
+          splashEl.classList.remove("is-holding");
+          splashEl.setAttribute("data-hold-state", "idle");
+        }
+
+        function unlockAndOpenMap() {
+          cancelSplashHold();
+          splashEl.setAttribute("data-hold-state", "unlocked");
           var sg = document.getElementById("splash-gate");
           var enterBtn = document.getElementById("btn-enter");
           if (enterBtn) enterBtn.click();
@@ -16816,7 +16981,40 @@
           }
           document.body.classList.remove("gate-locked");
           setTimeout(openMasterMap, 120);
+        }
+
+        function startSplashHold(ev) {
+          if (ev && ev.type === "pointerdown" && typeof ev.button === "number" && ev.button !== 0) return;
+          if (holdActive) return;
+          holdActive = true;
+          splashEl.classList.remove("is-holding");
+          void splashEl.offsetWidth;
+          splashEl.classList.add("is-holding");
+          splashEl.setAttribute("data-hold-state", "holding");
+          holdTimer = setTimeout(unlockAndOpenMap, HOLD_MS);
+        }
+
+        // Prevent quick tap from unlocking or opening All Items Map
+        splashEl.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          if (typeof ev.stopImmediatePropagation === "function") ev.stopImmediatePropagation();
         }, true);
+
+        // Prevent iOS Safari copy/callout menu on long press
+        splashEl.addEventListener("contextmenu", function (ev) {
+          ev.preventDefault();
+        });
+
+        splashEl.addEventListener("pointerdown", startSplashHold);
+        splashEl.addEventListener("pointerup", cancelSplashHold);
+        splashEl.addEventListener("pointercancel", cancelSplashHold);
+        splashEl.addEventListener("pointerleave", cancelSplashHold);
+
+        // Touch fallbacks for older iOS Safari / WebViews
+        splashEl.addEventListener("touchstart", startSplashHold, { passive: true });
+        splashEl.addEventListener("touchend", cancelSplashHold);
+        splashEl.addEventListener("touchcancel", cancelSplashHold);
       }
 
       function initV31() {
