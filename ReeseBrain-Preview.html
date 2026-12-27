@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#000000">
-  <title>ReeseBrain v0.2.15 - TEMPORARY SANITIZED PREVIEW (No private data)</title>
+  <title>ReeseBrain v0.2.17 - TEMPORARY SANITIZED PREVIEW (No private data)</title>
   <style>
     :root {
       color-scheme: dark;
@@ -2106,6 +2106,259 @@
 
 
 
+    /* v0.2.17 View-Only Split Map Preview Overlay (Indigo = Shared Frame, Magenta = Private Data) */
+    @keyframes spAuraFrame {
+      0%, 100% { box-shadow: 0 0 0 1px rgba(129, 140, 248, 0.35), 0 0 10px rgba(99, 102, 241, 0.18); }
+      50% { box-shadow: 0 0 0 1px rgba(165, 180, 252, 0.65), 0 0 16px rgba(99, 102, 241, 0.32); }
+    }
+    @keyframes spAuraData {
+      0%, 100% { box-shadow: 0 0 0 1px rgba(236, 72, 153, 0.40), 0 0 10px rgba(236, 72, 153, 0.20); }
+      50% { box-shadow: 0 0 0 1px rgba(249, 168, 212, 0.72), 0 0 16px rgba(236, 72, 153, 0.36); }
+    }
+
+    .split-preview-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 34px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(129, 140, 248, 0.55);
+      background: linear-gradient(135deg, rgba(49, 46, 129, 0.45), rgba(131, 24, 67, 0.40));
+      color: #e0e7ff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 140ms ease, box-shadow 140ms ease, opacity 140ms ease;
+    }
+    .split-preview-toggle[aria-pressed="true"] {
+      box-shadow: 0 0 12px rgba(129, 140, 248, 0.30), 0 0 12px rgba(236, 72, 153, 0.18);
+    }
+    .split-preview-toggle[aria-pressed="false"] {
+      border-color: rgba(148, 163, 184, 0.35);
+      background: rgba(15, 23, 42, 0.80);
+      color: #94a3b8;
+      box-shadow: none;
+    }
+    .sp-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #818cf8, #ec4899);
+      flex-shrink: 0;
+    }
+    .split-preview-toggle[aria-pressed="false"] .sp-dot {
+      background: #475569;
+    }
+
+    .split-preview-legend {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      margin-top: 8px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px dashed rgba(148, 163, 184, 0.28);
+      background: rgba(9, 13, 22, 0.86);
+      font-size: 0.70rem;
+      color: #cbd5e1;
+      line-height: 1.3;
+    }
+    body.split-preview-on .split-preview-legend {
+      display: flex;
+    }
+    .sp-leg-title {
+      color: #94a3b8;
+      font-weight: 600;
+    }
+    .sp-leg-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .sp-leg-frame { color: #c7d2fe; }
+    .sp-leg-data { color: #fbcfe8; }
+    .sp-swatch {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+    .sp-swatch-frame {
+      background: #818cf8;
+      box-shadow: 0 0 6px rgba(129, 140, 248, 0.75);
+    }
+    .sp-swatch-data {
+      background: #ec4899;
+      box-shadow: 0 0 6px rgba(236, 72, 153, 0.75);
+    }
+
+    /* SHARED FRAME (Electric Indigo) - ONLY when body.split-preview-on */
+    body.split-preview-on .hero-compact-actions,
+    body.split-preview-on #main-nav-tabs,
+    body.split-preview-on .kpi-modal-dialog,
+    body.split-preview-on #panel-ideas .ideas-subtabs,
+    body.split-preview-on #panel-ideas .toolbar,
+    body.split-preview-on #panel-guides .guides-subtabs,
+    body.split-preview-on #panel-guides .fg-card {
+      position: relative;
+      outline: 1.5px dashed rgba(129, 140, 248, 0.68);
+      outline-offset: 2px;
+      animation: spAuraFrame 3.8s ease-in-out infinite;
+    }
+    body.split-preview-on details.rb-drawer > summary.rb-drawer-summary {
+      position: relative;
+      outline: 1px dashed rgba(129, 140, 248, 0.55);
+      outline-offset: -1px;
+    }
+    body.split-preview-on .hero-compact-actions::before,
+    body.split-preview-on #main-nav-tabs::before,
+    body.split-preview-on .kpi-modal-dialog::before,
+    body.split-preview-on #panel-ideas .ideas-subtabs::before,
+    body.split-preview-on #panel-guides .guides-subtabs::before {
+      content: "FRAME";
+      position: absolute;
+      top: -8px;
+      right: 8px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: #312e81;
+      border: 1px solid #818cf8;
+      color: #e0e7ff;
+      font-family: var(--mono);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      line-height: 1.25;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    /* PRIVATE DATA (Hot Magenta) - ONLY when body.split-preview-on */
+    body.split-preview-on .stats-grid .stat-value,
+    body.split-preview-on .hero-note-drawer .agent-note,
+    body.split-preview-on details.mem-card .mem-body,
+    body.split-preview-on .kpi-modal-dialog .kpi-modal-list,
+    body.split-preview-on #ideas-list,
+    body.split-preview-on #panel-updates .log-entry,
+    body.split-preview-on #panel-changelog .log-entry {
+      position: relative;
+      outline: 1.5px dashed rgba(236, 72, 153, 0.72);
+      outline-offset: 2px;
+      border-radius: 6px;
+      animation: spAuraData 3.4s ease-in-out infinite;
+    }
+    body.split-preview-on .stats-grid .stat-value::after {
+      content: "DATA";
+      display: inline-block;
+      margin-left: 6px;
+      padding: 0 4px;
+      border-radius: 4px;
+      background: #831843;
+      border: 1px solid #ec4899;
+      color: #fbcfe8;
+      font-family: var(--mono);
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      vertical-align: middle;
+      line-height: 1.4;
+    }
+    body.split-preview-on .hero-note-drawer .agent-note::before,
+    body.split-preview-on #ideas-list::before {
+      content: "DATA";
+      position: absolute;
+      top: -8px;
+      left: 8px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: #831843;
+      border: 1px solid #ec4899;
+      color: #fbcfe8;
+      font-family: var(--mono);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      line-height: 1.25;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body.split-preview-on .hero-compact-actions,
+      body.split-preview-on #main-nav-tabs,
+      body.split-preview-on .kpi-modal-dialog,
+      body.split-preview-on #panel-ideas .ideas-subtabs,
+      body.split-preview-on #panel-ideas .toolbar,
+      body.split-preview-on #panel-guides .guides-subtabs,
+      body.split-preview-on #panel-guides .fg-card,
+      body.split-preview-on .stats-grid .stat-value,
+      body.split-preview-on .hero-note-drawer .agent-note,
+      body.split-preview-on details.mem-card .mem-body,
+      body.split-preview-on .kpi-modal-dialog .kpi-modal-list,
+      body.split-preview-on #ideas-list,
+      body.split-preview-on #panel-updates .log-entry,
+      body.split-preview-on #panel-changelog .log-entry {
+        animation: none !important;
+      }
+    }
+
+    /* v0.2.16 Ultra-Compact KPI-Only Hero Card (Header Details Collapsed by Default) */
+    header.hero-compact {
+      padding: 12px 12px 10px 12px;
+    }
+    header.hero-compact .stats-grid {
+      margin-top: 0;
+    }
+    .hero-compact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .hero-details-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 34px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(34, 211, 238, 0.42);
+      background: rgba(15, 23, 42, 0.85);
+      color: #67e8f9;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 140ms ease, background 140ms ease, box-shadow 140ms ease;
+    }
+    .hero-details-pill:hover,
+    .hero-details-pill:focus-visible {
+      border-color: #22d3ee;
+      background: rgba(6, 182, 212, 0.16);
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.25);
+    }
+    .hero-details-chev {
+      display: inline-block;
+      transition: transform 140ms ease;
+      font-family: var(--mono);
+    }
+    .hero-details-pill[aria-expanded="true"] .hero-details-chev {
+      transform: rotate(90deg);
+    }
+    .header-details-wrap {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .header-details-wrap[hidden] {
+      display: none !important;
+    }
+
     /* v0.2.15 Compact Collapsible Hero Privacy Notice Above KPI Cards */
     .rb-drawer.hero-note-drawer {
       margin: 8px 0 12px 0;
@@ -3394,7 +3647,7 @@
 
   </style>
 </head>
-<body class="gate-locked">
+<body class="gate-locked split-preview-on">
   <canvas id="synapse-bg" aria-hidden="true"></canvas>
 
   <div id="splash-gate" role="dialog" aria-modal="true" aria-label="ReeseBrain Main Menu">
@@ -3439,31 +3692,7 @@
 
   <div class="app">
     <button type="button" id="btn-header-menu" class="btn-menu" aria-label="Return to Main Menu Splash Gate">Menu</button>
-    <header>
-      <div class="header-top-row">
-        <div class="eyebrow">
-          <span class="badge">Agent Reeses Only</span>
-          <span class="badge" style="border-color:#f59e0b;color:#fde68a;background:rgba(245,158,11,0.14);">TEMPORARY SANITIZED PREVIEW (No private data)</span>
-          <span class="badge badge-neutral">Backup Only - Zero Live Prune</span>
-          <span class="badge badge-neutral">Offline Ready</span>
-          <button type="button" id="quick-toggle-live" class="quick-live-btn" aria-pressed="true" data-live-ignore="true">Show &quot;Live&quot;: ON</button>
-          <button type="button" id="btn-toggle-all-drawers" class="quick-live-btn rb-master-drawer-btn" aria-pressed="true" data-live-ignore="true">Collapse All Drawers</button>
-        </div>
-      </div>
-      <h1>ReeseBrain v0.2.8 (Agent Reeses Only - Separate from Agent Sour-Patch)</h1>
-      <p class="subtitle">
-        Verbatim backup of all 15 active saved memories for <strong>Agent Reeses</strong> (separate from Agent Sour-Patch). Snapshot: <span style="font-family: var(--mono); color: #f5f5f7;">2026-12-26 PT</span>.
-      </p>
-      <details class="rb-drawer hero-note-drawer" data-drawer-id="hero-privacy-notice">
-        <summary class="rb-drawer-summary">
-          <span class="rb-drawer-sum-left"><span class="rb-drawer-chevron">&gt;</span><span class="rb-drawer-title-text">Vault Details &amp; Privacy Notice</span></span>
-        </summary>
-        <div class="rb-drawer-body">
-          <div class="agent-note" style="margin:0;">
-            <strong>Separation &amp; Privacy Notice:</strong> This is a <strong>TEMPORARY SANITIZED PREVIEW</strong> (no private data) of the ReeseBrain v0.2.15 UI. Do not mix in, assume, or overwrite Agent Sour-Patch memories here. Agent Sour-Patch keeps its own separate Brain folder and HTML (<strong>PatchBrain</strong> / <code>PatchBrain.html</code> with 3 raw HTML backups in its own <code>DO NOT TOUCH - User Input Only</code> subfolder). Sensitive and personal details in this vault stay strictly private inside Google Drive (<code>ReeseBrain</code> folder + 3 backups in <code>DO NOT TOUCH - User Input Only</code>) and the private GitHub repository <code>private-repo-redacted</code> (never public <code>siri-x-hub</code>).
-          </div>
-        </div>
-      </details>
+    <header class="hero-compact">
       <div class="stats-grid" aria-label="Vault summary stats">
         <button type="button" class="stat stat-btn" id="kpi-btn-snapshot" data-kpi="snapshot" aria-expanded="false" aria-controls="kpi-modal-backdrop">
           <span class="stat-tap-cue" aria-hidden="true">v</span>
@@ -3486,7 +3715,47 @@
           <div class="stat-value" id="stat-deep" style="color: #fde68a;">6</div>
         </button>
       </div>
-
+      <div class="hero-compact-actions" aria-label="Header details and drawer controls">
+        <button type="button" id="btn-toggle-header-details" class="hero-details-pill" aria-expanded="false" aria-controls="header-details-wrap" data-live-ignore="true">
+          <span class="hero-details-chev" aria-hidden="true">&gt;</span>
+          <span class="hero-details-lbl">Show Header Details</span>
+        </button>
+        <button type="button" id="btn-toggle-all-drawers" class="quick-live-btn rb-master-drawer-btn" aria-pressed="false" data-live-ignore="true">Expand All Drawers</button>
+        <button type="button" id="btn-toggle-split-preview" class="split-preview-toggle" aria-pressed="true" data-live-ignore="true">
+          <span class="sp-dot" aria-hidden="true"></span>
+          <span class="sp-lbl">Preview Split Map: ON</span>
+        </button>
+      </div>
+      <div id="split-preview-legend" class="split-preview-legend" role="note" aria-label="View-only split map legend">
+        <span class="sp-leg-title">View-Only Preview (changes nothing):</span>
+        <span class="sp-leg-item sp-leg-frame"><span class="sp-swatch sp-swatch-frame" aria-hidden="true"></span>FRAME - Shared UI</span>
+        <span class="sp-leg-item sp-leg-data"><span class="sp-swatch sp-swatch-data" aria-hidden="true"></span>DATA - Private to this Brain</span>
+      </div>
+      <div id="header-details-wrap" class="header-details-wrap" hidden>
+        <div class="header-top-row">
+          <div class="eyebrow">
+            <span class="badge">Agent Reeses Only</span>
+            <span class="badge" style="border-color:#f59e0b;color:#fde68a;background:rgba(245,158,11,0.14);">TEMPORARY SANITIZED PREVIEW (No private data)</span>
+            <span class="badge badge-neutral">Backup Only - Zero Live Prune</span>
+            <span class="badge badge-neutral">Offline Ready</span>
+            <button type="button" id="quick-toggle-live" class="quick-live-btn" aria-pressed="true" data-live-ignore="true">Show &quot;Live&quot;: ON</button>
+          </div>
+        </div>
+        <h1>ReeseBrain v0.2.16 (Agent Reeses Only - Separate from Agent Sour-Patch)</h1>
+        <p class="subtitle">
+          Verbatim backup of all 15 active saved memories for <strong>Agent Reeses</strong> (separate from Agent Sour-Patch). Snapshot: <span style="font-family: var(--mono); color: #f5f5f7;">2026-12-26 PT</span>.
+        </p>
+        <details class="rb-drawer hero-note-drawer" data-drawer-id="hero-privacy-notice">
+          <summary class="rb-drawer-summary">
+            <span class="rb-drawer-sum-left"><span class="rb-drawer-chevron">&gt;</span><span class="rb-drawer-title-text">Vault Details &amp; Privacy Notice</span></span>
+          </summary>
+          <div class="rb-drawer-body">
+            <div class="agent-note" style="margin:0;">
+              <strong>Separation &amp; Privacy Notice:</strong> This is a <strong>TEMPORARY SANITIZED PREVIEW</strong> (no private data) of the ReeseBrain v0.2.17 UI. Do not mix in, assume, or overwrite Agent Sour-Patch memories here. Agent Sour-Patch keeps its own separate Brain folder and HTML (<strong>PatchBrain</strong> / <code>PatchBrain.html</code> with 3 raw HTML backups in its own <code>DO NOT TOUCH - User Input Only</code> subfolder). Sensitive and personal details in this vault stay strictly private inside Google Drive (<code>ReeseBrain</code> folder + 3 backups in <code>DO NOT TOUCH - User Input Only</code>) and the private GitHub repository <code>private-repo-redacted</code> (never public <code>siri-x-hub</code>).
+            </div>
+          </div>
+        </details>
+      </div>
     </header>
   <div class="kpi-modal-backdrop" id="kpi-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="kpi-modal-title">
     <div class="kpi-modal-dialog" id="kpi-modal-dialog"></div>
@@ -4330,6 +4599,20 @@
           </p>
 
           <div class="log-entry">
+              <div class="log-head">
+                <span class="log-title">ReeseBrain.html v0.2.17 - View-Only Split Map Preview Overlay</span>
+                <span class="status-badge status-Live">Live</span>
+              </div>
+              <p class="log-body">Added a strictly view-only <strong>Preview Split Map: ON / OFF</strong> toggle pill (default <strong>ON</strong>, persisted in <code>reesebrain_split_preview_v1</code>) with a compact 2-color legend: electric indigo (<strong>FRAME - Shared UI</strong>) marks template chrome across all 4 Brains, while hot magenta (<strong>DATA - Private to this Brain</strong>) marks isolated private data. Tapping <strong>OFF</strong> instantly restores the clean v0.2.16 view with zero data changes.</p>
+            </div>
+            <div class="log-entry">
+              <div class="log-head">
+                <span class="log-title">ReeseBrain.html v0.2.16 - Compact KPI-Only Top Hero Pill</span>
+                <span class="status-badge status-Live">Live</span>
+              </div>
+              <p class="log-body">Collapsed everything else inside the top hero card (eyebrow badges, Live toggle, title, subtitle, and <strong>Vault Details &amp; Privacy Notice</strong> drawer) behind a sleek <strong>Show Header Details / Hide Header Details</strong> toggle pill directly below the 4 glowing KPI cards (persisted in <code>reesebrain_drawers_v2</code> under <code>header-details-panel</code>, defaulted collapsed). Kept the master <strong>Expand All / Collapse All Drawers</strong> button right beside it for one-tap access.</p>
+            </div>
+            <div class="log-entry">
               <div class="log-head">
                 <span class="log-title">ReeseBrain.html v0.2.15 - Main Nav &amp; All Menus Collapsed by Default</span>
                 <span class="status-badge status-Live">Live</span>
@@ -5476,7 +5759,7 @@
       "use strict";
 
       var STORAGE_KEY = "reeses_brain_vault_triage_v1";
-      var MEMORIES = [{"id": "preview/profile/sample_01", "title": "Sample Memory Item 01 (Profile)", "category": "Profile", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 01 (Profile). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 01 (Profile)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.15.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/topics/sample_02", "title": "Sample Memory Item 02 (Topics)", "category": "Topics", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 02 (Topics). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 02 (Topics)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.15.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/topics/sample_03", "title": "Sample Memory Item 03 (Topics)", "category": "Topics", "updated": "2026-12-26T00:00:00Z", "triage": "Move to Deep Memory", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 03 (Topics). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 03 (Topics)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.15.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/topics/sample_04", "title": "Sample Memory Item 04 (Topics)", "category": "Topics", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 04 (Topics). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 04 (Topics)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.15.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/topics/sample_05", "title": "Sample Memory Item 05 (Topics)", "category": "Topics", "updated": "2026-12-26T00:00:00Z", "triage": "Move to Deep Memory", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 05 (Topics). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 05 (Topics)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.15.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_06", "title": "Sample Memory Item 06 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 06 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 06 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.15.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_07", "title": "Sample Memory Item 07 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 07 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 07 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.15.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_08", "title": "Sample Memory Item 08 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 08 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 08 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.15.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_09", "title": "Sample Memory Item 09 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Move to Deep Memory", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 09 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 09 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.15.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_10", "title": "Sample Memory Item 10 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Move to Deep Memory", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 10 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 10 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.15.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_11", "title": "Sample Memory Item 11 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 11 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 11 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.15.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_12", "title": "Sample Memory Item 12 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 12 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 12 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.15.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_13", "title": "Sample Memory Item 13 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Move to Deep Memory", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 13 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 13 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.15.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_14", "title": "Sample Memory Item 14 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Move to Deep Memory", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 14 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 14 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.15.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_15", "title": "Sample Memory Item 15 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 15 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 15 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.15.\nAll personal notes, names, accounts, device details, and private file references have been removed."}];
+      var MEMORIES = [{"id": "preview/profile/sample_01", "title": "Sample Memory Item 01 (Profile)", "category": "Profile", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 01 (Profile). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 01 (Profile)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.17.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/topics/sample_02", "title": "Sample Memory Item 02 (Topics)", "category": "Topics", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 02 (Topics). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 02 (Topics)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.17.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/topics/sample_03", "title": "Sample Memory Item 03 (Topics)", "category": "Topics", "updated": "2026-12-26T00:00:00Z", "triage": "Move to Deep Memory", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 03 (Topics). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 03 (Topics)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.17.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/topics/sample_04", "title": "Sample Memory Item 04 (Topics)", "category": "Topics", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 04 (Topics). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 04 (Topics)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.17.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/topics/sample_05", "title": "Sample Memory Item 05 (Topics)", "category": "Topics", "updated": "2026-12-26T00:00:00Z", "triage": "Move to Deep Memory", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 05 (Topics). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 05 (Topics)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.17.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_06", "title": "Sample Memory Item 06 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 06 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 06 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.17.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_07", "title": "Sample Memory Item 07 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 07 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 07 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.17.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_08", "title": "Sample Memory Item 08 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 08 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 08 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.17.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_09", "title": "Sample Memory Item 09 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Move to Deep Memory", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 09 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 09 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.17.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_10", "title": "Sample Memory Item 10 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Move to Deep Memory", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 10 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 10 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.17.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_11", "title": "Sample Memory Item 11 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 11 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 11 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.17.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_12", "title": "Sample Memory Item 12 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 12 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 12 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.17.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_13", "title": "Sample Memory Item 13 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Move to Deep Memory", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 13 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 13 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.17.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_14", "title": "Sample Memory Item 14 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Move to Deep Memory", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 14 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 14 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.17.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_15", "title": "Sample Memory Item 15 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 15 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 15 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.17.\nAll personal notes, names, accounts, device details, and private file references have been removed."}];
       var CATEGORY_ORDER = ["Profile", "Topics", "Workflows"];
 
       var state = {
@@ -8321,6 +8604,80 @@
             else openKpiModal(k, this);
           });
         }
+      })();
+
+
+      /* === v0.2.17 View-Only Split Map Preview Overlay Toggle (Default ON) === */
+      (function initSplitPreviewToggle() {
+        var SP_KEY = "reesebrain_split_preview_v1";
+        var btn = document.getElementById("btn-toggle-split-preview");
+        if (!btn) return;
+
+        var isOn = true;
+        try {
+          var saved = window.localStorage.getItem(SP_KEY);
+          if (saved === "0") isOn = false;
+          else isOn = true;
+        } catch (e) { isOn = true; }
+
+        function apply() {
+          document.body.classList.toggle("split-preview-on", isOn);
+          btn.setAttribute("aria-pressed", isOn ? "true" : "false");
+          var lbl = btn.querySelector(".sp-lbl");
+          if (lbl) lbl.textContent = isOn ? "Preview Split Map: ON" : "Preview Split Map: OFF";
+        }
+
+        btn.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          isOn = !isOn;
+          try { window.localStorage.setItem(SP_KEY, isOn ? "1" : "0"); } catch (e) {}
+          apply();
+        });
+
+        apply();
+      })();
+
+
+      /* === v0.2.16 Collapsible Top Hero Header Details (Persisted in reesebrain_drawers_v2) === */
+      (function initHeaderDetailsToggle() {
+        var DRAWERS_KEY = "reesebrain_drawers_v2";
+        var HERO_KEY = "header-details-panel";
+        var btn = document.getElementById("btn-toggle-header-details");
+        var wrap = document.getElementById("header-details-wrap");
+        if (!btn || !wrap) return;
+
+        function readState() {
+          try {
+            var raw = window.localStorage.getItem(DRAWERS_KEY);
+            return raw ? (JSON.parse(raw) || {}) : {};
+          } catch (e) { return {}; }
+        }
+        function writeState(st) {
+          try { window.localStorage.setItem(DRAWERS_KEY, JSON.stringify(st)); } catch (e) {}
+        }
+
+        var st = readState();
+        var isOpen = st[HERO_KEY] === true;
+
+        function apply() {
+          wrap.hidden = !isOpen;
+          btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+          var lbl = btn.querySelector(".hero-details-lbl");
+          if (lbl) lbl.textContent = isOpen ? "Hide Header Details" : "Show Header Details";
+        }
+
+        btn.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          isOpen = !isOpen;
+          var cur = readState();
+          cur[HERO_KEY] = isOpen;
+          writeState(cur);
+          apply();
+        });
+
+        apply();
       })();
 
 
