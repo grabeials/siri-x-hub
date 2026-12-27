@@ -5811,6 +5811,171 @@
       padding: 20px 10px;
     }
 
+  
+    /* === v0.2.32 Upgraded 3-Mode Change Receipt System === */
+    .rb-rcp-box {
+      background: #050912;
+      border: 1.5px solid rgba(34, 211, 238, 0.42);
+      border-radius: 14px;
+      padding: 11px;
+      color: #e2e8f0;
+      font-family: var(--sans, system-ui, sans-serif);
+      box-sizing: border-box;
+      margin: 10px 0;
+    }
+    .rb-rcp-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .rb-rcp-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #f8fafc;
+      letter-spacing: 0.02em;
+    }
+    .rb-rcp-seg {
+      display: inline-grid;
+      grid-template-columns: repeat(3, auto);
+      border: 1px solid rgba(148, 163, 184, 0.34);
+      border-radius: 8px;
+      overflow: hidden;
+      background: rgba(15, 23, 42, 0.78);
+    }
+    .rb-rcp-mode-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: #94a3b8;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 5px 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .rb-rcp-mode-btn.is-active {
+      background: rgba(34, 211, 238, 0.24);
+      color: #cffafe;
+    }
+    .rb-rcp-vars-wrap {
+      background: rgba(2, 6, 17, 0.94);
+      border: 1px solid rgba(129, 140, 248, 0.42);
+      border-radius: 10px;
+      padding: 8px 9px;
+      font-family: var(--mono, ui-monospace, monospace);
+      font-size: 10.5px;
+      line-height: 1.45;
+      color: #c7d2fe;
+      word-break: break-all;
+      white-space: pre-wrap;
+      margin-bottom: 8px;
+    }
+    .rb-rcp-card {
+      background: linear-gradient(160deg, rgba(15, 23, 42, 0.95), rgba(2, 6, 17, 0.98));
+      border: 1px solid rgba(244, 114, 182, 0.42);
+      border-radius: 12px;
+      padding: 10px 11px;
+      margin-bottom: 8px;
+      box-sizing: border-box;
+    }
+    .rb-rcp-card-hd {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+      padding-bottom: 6px;
+      margin-bottom: 7px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .rb-rcp-card-stamp {
+      font-family: var(--mono, ui-monospace, monospace);
+      font-size: 9.5px;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+    .rb-rcp-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 11px;
+      line-height: 1.38;
+      color: #e2e8f0;
+    }
+    .rb-rcp-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      word-break: break-word;
+    }
+    .rb-rcp-line-k {
+      color: #94a3b8;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .rb-rcp-line-v {
+      color: #f8fafc;
+      font-weight: 700;
+      text-align: right;
+      font-family: var(--mono, ui-monospace, monospace);
+      font-size: 10.5px;
+    }
+    .rb-rcp-swap-hdr {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #fde68a;
+      margin-top: 7px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.24);
+    }
+    .rb-rcp-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .rb-rcp-copy-btn {
+      appearance: none;
+      border: 1px solid rgba(34, 211, 238, 0.72);
+      background: rgba(34, 211, 238, 0.18);
+      color: #cffafe;
+      border-radius: 9px;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .rb-rcp-copy-btn:hover {
+      background: rgba(34, 211, 238, 0.30);
+    }
+    .rb-rcp-status {
+      font-family: var(--mono, ui-monospace, monospace);
+      font-size: 10px;
+      color: #6ee7b7;
+    }
+    .rb-mm-receipt-drawer {
+      margin: 0 10px 8px;
+      border-radius: 12px;
+      border: 1px solid rgba(34, 211, 238, 0.38);
+      background: rgba(7, 12, 24, 0.96);
+      padding: 6px 8px;
+      max-height: 46vh;
+      overflow-y: auto;
+      flex-shrink: 0;
+    }
+    .rb-mm-receipt-drawer[hidden] {
+      display: none !important;
+    }
+
   </style>
 </head>
 <body class="gate-locked split-preview-on">
@@ -6182,6 +6347,30 @@
 
 
         <div class="sh-pane" id="shpane-info" role="tabpanel" aria-labelledby="shtab-info">
+          <div class="sh-section">
+      <div class="rb-rcp-box" data-rb-receipt-widget="hub-info">
+        <div class="rb-rcp-head">
+          <span class="rb-rcp-title">Live Change Receipt (v0.2.32)</span>
+          <div class="rb-rcp-seg" role="group" aria-label="Change receipt format mode">
+            <button type="button" class="rb-rcp-mode-btn" data-rcp-mode="vars">Compact Vars</button>
+            <button type="button" class="rb-rcp-mode-btn" data-rcp-mode="card">Screenshot Card</button>
+            <button type="button" class="rb-rcp-mode-btn" data-rcp-mode="both">Both</button>
+          </div>
+        </div>
+        <div class="rb-rcp-card" data-rcp-card-box hidden>
+          <div class="rb-rcp-card-hd">
+            <span>ReeseBrain Change Receipt</span>
+            <span class="rb-rcp-card-stamp" data-rcp-stamp>LIVE</span>
+          </div>
+          <div class="rb-rcp-lines" data-rcp-lines></div>
+        </div>
+        <div class="rb-rcp-vars-wrap" data-rcp-vars-box>RB32{}</div>
+        <div class="rb-rcp-actions">
+          <button type="button" class="rb-rcp-copy-btn" data-rcp-copy-btn>Copy Report</button>
+          <span class="rb-rcp-status" data-rcp-status aria-live="polite"></span>
+        </div>
+      </div>
+</div>
           <div class="sh-section">
             <div class="sh-sec-lbl">Shared UI (FRAME) vs Private Data (DATA)</div>
             <div class="rb-info-card">
@@ -7183,6 +7372,13 @@
             Verified state updates across Agent Reeses memories, Google Drive ReeseBrain folders, private GitHub sync, and Bridge Part 18 parity (Parts 1-17 sealed).
           </p>
 
+          <div class="log-entry">
+              <div class="log-head">
+                <span class="log-title">ReeseBrain.html v0.2.32 - 3-Mode Change Receipt (Compact Vars / Screenshot Card / Both)</span>
+                <span class="status-badge status-Live">Live</span>
+              </div>
+              <p class="log-body">Upgraded the <strong>Change Receipt</strong> system with a persisted 3-mode toggle (<code>reesebrain_receipt_mode_v1</code>): <strong>Compact Vars</strong> (default <code>RB32{...}</code> diff string), <strong>Screenshot Card</strong> (clean dark-mode plain-English report listing every switched item), and <strong>Both</strong>. Captures all <code>reesebrain_layer_overrides_v1</code> <code>FRAME &lt;-&gt; DATA</code> swaps, Split Map ON/OFF, colors, FX sliders, layout preset, density, pill-tappable toggle, and 5 Ways shortcut toggle. Synced inside <strong>Master Map (Backdoor)</strong>, <strong>Settings Hub &gt; Info &amp; Shared UI</strong>, and <strong>Guides (3) &gt; Split Map</strong>.</p>
+            </div>
           <div class="log-entry">
               <div class="log-head">
                 <span class="log-title">ReeseBrain.html v0.2.31 - Live FRAME/DATA Swap &amp; Master Map Backdoor</span>
@@ -8313,6 +8509,30 @@
                     <span id="sm-copy-status" class="sm-copy-status" aria-live="polite"></span>
                   </div>
                 </div>
+                <div class="sm-card">
+      <div class="rb-rcp-box" data-rb-receipt-widget="guides-splitmap">
+        <div class="rb-rcp-head">
+          <span class="rb-rcp-title">Live Change Receipt (v0.2.32)</span>
+          <div class="rb-rcp-seg" role="group" aria-label="Change receipt format mode">
+            <button type="button" class="rb-rcp-mode-btn" data-rcp-mode="vars">Compact Vars</button>
+            <button type="button" class="rb-rcp-mode-btn" data-rcp-mode="card">Screenshot Card</button>
+            <button type="button" class="rb-rcp-mode-btn" data-rcp-mode="both">Both</button>
+          </div>
+        </div>
+        <div class="rb-rcp-card" data-rcp-card-box hidden>
+          <div class="rb-rcp-card-hd">
+            <span>ReeseBrain Change Receipt</span>
+            <span class="rb-rcp-card-stamp" data-rcp-stamp>LIVE</span>
+          </div>
+          <div class="rb-rcp-lines" data-rcp-lines></div>
+        </div>
+        <div class="rb-rcp-vars-wrap" data-rcp-vars-box>RB32{}</div>
+        <div class="rb-rcp-actions">
+          <button type="button" class="rb-rcp-copy-btn" data-rcp-copy-btn>Copy Report</button>
+          <span class="rb-rcp-status" data-rcp-status aria-live="polite"></span>
+        </div>
+      </div>
+</div>
 
                 <div class="sm-card">
                   <div class="sm-h3">What Glows Across All 11 Tabs</div>
@@ -13768,10 +13988,35 @@
           <div class="rb-mm-counts" id="rb-mm-counts">0 items</div>
           <div class="rb-mm-meta-actions">
             <button type="button" class="rb-mm-link-btn" id="rb-mm-reset-all">Reset All Swaps</button>
+            <button type="button" class="rb-mm-link-btn" id="rb-mm-toggle-receipt">Receipt</button>
             <button type="button" class="rb-mm-link-btn" id="rb-mm-open-hub">5 Ways / Settings Hub</button>
           </div>
         </div>
       </div>
+      <div id="rb-mm-receipt-drawer" class="rb-mm-receipt-drawer" hidden>
+      <div class="rb-rcp-box" data-rb-receipt-widget="mm">
+        <div class="rb-rcp-head">
+          <span class="rb-rcp-title">Live Change Receipt (v0.2.32)</span>
+          <div class="rb-rcp-seg" role="group" aria-label="Change receipt format mode">
+            <button type="button" class="rb-rcp-mode-btn" data-rcp-mode="vars">Compact Vars</button>
+            <button type="button" class="rb-rcp-mode-btn" data-rcp-mode="card">Screenshot Card</button>
+            <button type="button" class="rb-rcp-mode-btn" data-rcp-mode="both">Both</button>
+          </div>
+        </div>
+        <div class="rb-rcp-card" data-rcp-card-box hidden>
+          <div class="rb-rcp-card-hd">
+            <span>ReeseBrain Change Receipt</span>
+            <span class="rb-rcp-card-stamp" data-rcp-stamp>LIVE</span>
+          </div>
+          <div class="rb-rcp-lines" data-rcp-lines></div>
+        </div>
+        <div class="rb-rcp-vars-wrap" data-rcp-vars-box>RB32{}</div>
+        <div class="rb-rcp-actions">
+          <button type="button" class="rb-rcp-copy-btn" data-rcp-copy-btn>Copy Report</button>
+          <span class="rb-rcp-status" data-rcp-status aria-live="polite"></span>
+        </div>
+      </div>
+</div>
       <div class="rb-mm-list" id="rb-mm-list"></div>
     </div>
   </div>
@@ -14337,6 +14582,322 @@
       }
       window.rbApplyLayerOverrides = applyAllOverrides;
       window.rbGetLayerOverrides = loadOverrides;
+    })();
+  </script>
+
+
+  <script>
+    (function () {
+      var KEY_MODE = "reesebrain_receipt_mode_v1";
+      var KEY_OVERRIDES = "reesebrain_layer_overrides_v1";
+      var KEY_FDTAP = "reesebrain_fd_tappable_v1";
+      var KEY_5WAYS = "reesebrain_temp_5ways_v1";
+
+      function getMode() {
+        try {
+          var v = window.localStorage.getItem(KEY_MODE);
+          if (v === "vars" || v === "card" || v === "both") return v;
+        } catch (e) {}
+        return "vars";
+      }
+      function setMode(m) {
+        if (m !== "vars" && m !== "card" && m !== "both") m = "vars";
+        try { window.localStorage.setItem(KEY_MODE, m); } catch (e) {}
+        renderAllReceipts();
+      }
+
+      function rgbToHex(val, fallback) {
+        if (!val) return fallback;
+        val = String(val).trim();
+        if (val.charAt(0) === "#") return val.toUpperCase();
+        var m = val.match(/(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/);
+        if (!m) return fallback;
+        function h(n) {
+          var s = Math.max(0, Math.min(255, parseInt(n, 10) || 0)).toString(16);
+          return s.length === 1 ? "0" + s : s;
+        }
+        return ("#" + h(m[1]) + h(m[2]) + h(m[3])).toUpperCase();
+      }
+
+      function collectSnapshot() {
+        var cs = window.getComputedStyle(document.documentElement);
+        var splitOn = document.body.classList.contains("split-preview-on");
+        var frameHex = rgbToHex(cs.getPropertyValue("--split-frame") || cs.getPropertyValue("--split-frame-rgb"), "#818CF8");
+        var dataHex = rgbToHex(cs.getPropertyValue("--split-data") || cs.getPropertyValue("--split-data-rgb"), "#F472B6");
+        var fxF = Math.round((parseFloat(cs.getPropertyValue("--fx-frame")) || 1) * 100);
+        var fxD = Math.round((parseFloat(cs.getPropertyValue("--fx-data")) || 1) * 100);
+        var fSrc = document.getElementById("sh-fx-frame");
+        var dSrc = document.getElementById("sh-fx-data");
+        if (fSrc && fSrc.value !== "") fxF = parseInt(fSrc.value, 10);
+        if (dSrc && dSrc.value !== "") fxD = parseInt(dSrc.value, 10);
+
+        var layout = "grid2x2";
+        try {
+          var lv = window.localStorage.getItem("reesebrain_layout_preset_v1") || window.localStorage.getItem("rb_layout_preset");
+          if (lv) layout = lv;
+          else if (document.body.getAttribute("data-nav-layout")) layout = document.body.getAttribute("data-nav-layout");
+          else if (document.body.classList.contains("layout-stacked")) layout = "stacked";
+          else if (document.body.classList.contains("layout-row")) layout = "row";
+        } catch (e) {}
+
+        var density = "cozy";
+        try {
+          var dv = window.localStorage.getItem("reesebrain_density_v1") || document.body.getAttribute("data-density");
+          if (dv) density = dv;
+        } catch (e) {}
+
+        var fdTap = true;
+        try {
+          var ft = window.localStorage.getItem(KEY_FDTAP);
+          fdTap = ft === null ? true : ft === "1";
+        } catch (e) {}
+
+        var fiveW = true;
+        try {
+          var fw = window.localStorage.getItem(KEY_5WAYS);
+          fiveW = fw === null ? true : fw === "1";
+        } catch (e) {}
+
+        var overrides = {};
+        try {
+          var raw = window.localStorage.getItem(KEY_OVERRIDES);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") overrides = parsed;
+          }
+        } catch (e) {}
+
+        var swaps = [];
+        Object.keys(overrides).sort().forEach(function (k) {
+          var newL = overrides[k];
+          if (newL !== "frame" && newL !== "data") return;
+          var oldL = newL === "frame" ? "data" : "frame";
+          var title = k;
+          var el = document.querySelector('[data-rb-layer-key="' + k + '"]');
+          if (el) {
+            var clone = el.cloneNode(true);
+            clone.querySelectorAll(".rb-live-fd-pill, .rb-pill-lock, .rb-lock-badge, .lock-badge, svg").forEach(function (n) {
+              if (n.parentNode) n.parentNode.removeChild(n);
+            });
+            var cleaned = (clone.textContent || "").replace(/\s+/g, " ").trim();
+            if (cleaned) title = cleaned.length > 48 ? cleaned.slice(0, 45) + "..." : cleaned;
+          }
+          swaps.push({ key: k, title: title, from: oldL.toUpperCase(), to: newL.toUpperCase(), toLower: newL });
+        });
+
+        return {
+          splitOn: splitOn,
+          frameHex: frameHex,
+          dataHex: dataHex,
+          fxF: fxF,
+          fxD: fxD,
+          layout: layout,
+          density: density,
+          fdTap: fdTap,
+          fiveW: fiveW,
+          swaps: swaps
+        };
+      }
+
+      function buildCompactVars(snap) {
+        var swStr = snap.swaps.map(function (s) { return s.key + ":" + s.toLower; }).join(",");
+        var layShort = snap.layout === "grid2x2" ? "grid2" : snap.layout;
+        return "RB32{split:" + (snap.splitOn ? 1 : 0) +
+          ";frame:" + snap.frameHex +
+          ";data:" + snap.dataHex +
+          ";fxF:" + snap.fxF +
+          ";fxD:" + snap.fxD +
+          ";layout:" + layShort +
+          ";density:" + snap.density +
+          ";fdTap:" + (snap.fdTap ? 1 : 0) +
+          ";fiveW:" + (snap.fiveW ? 1 : 0) +
+          ";swaps:[" + swStr + "]}";
+      }
+
+      function buildPlainEnglish(snap) {
+        var lines = [
+          "ReeseBrain v0.2.32 Change Receipt",
+          "Split Map Overlay: " + (snap.splitOn ? "ON" : "OFF"),
+          "FRAME Color: " + snap.frameHex + " (FX " + snap.fxF + "%)",
+          "DATA Color: " + snap.dataHex + " (FX " + snap.fxD + "%)",
+          "Layout Preset: " + snap.layout,
+          "Density: " + snap.density,
+          "Make FRAME/DATA Pills Tappable: " + (snap.fdTap ? "ON" : "OFF"),
+          "5 Ways Shortcut Toggle: " + (snap.fiveW ? "ON" : "OFF"),
+          "Swapped Items (" + snap.swaps.length + "):"
+        ];
+        if (!snap.swaps.length) {
+          lines.push("  None (all items at default FRAME/DATA layer)");
+        } else {
+          snap.swaps.forEach(function (s) {
+            lines.push("  " + s.title + ": " + s.from + " -> " + s.to);
+          });
+        }
+        return lines.join("\n");
+      }
+
+      function buildReportText(mode) {
+        var snap = collectSnapshot();
+        var m = mode || getMode();
+        if (m === "vars") return buildCompactVars(snap);
+        if (m === "card") return buildPlainEnglish(snap);
+        return buildPlainEnglish(snap) + "\n\n" + buildCompactVars(snap);
+      }
+
+      function renderAllReceipts() {
+        var mode = getMode();
+        var snap = collectSnapshot();
+        var varsText = buildCompactVars(snap);
+        var now = new Date();
+        var stamp = "v0.2.32 | " + now.toTimeString().slice(0, 8);
+
+        document.querySelectorAll("[data-rb-receipt-widget]").forEach(function (box) {
+          box.querySelectorAll(".rb-rcp-mode-btn").forEach(function (btn) {
+            btn.classList.toggle("is-active", btn.getAttribute("data-rcp-mode") === mode);
+          });
+          var cardBox = box.querySelector("[data-rcp-card-box]");
+          var varsBox = box.querySelector("[data-rcp-vars-box]");
+          var stampEl = box.querySelector("[data-rcp-stamp]");
+          var linesEl = box.querySelector("[data-rcp-lines]");
+          if (cardBox) cardBox.hidden = !(mode === "card" || mode === "both");
+          if (varsBox) {
+            varsBox.hidden = !(mode === "vars" || mode === "both");
+            varsBox.textContent = varsText;
+          }
+          if (stampEl) stampEl.textContent = stamp;
+          if (linesEl) {
+            linesEl.innerHTML = "";
+            var rows = [
+              ["Split Map Overlay", snap.splitOn ? "ON" : "OFF"],
+              ["FRAME Color / FX", snap.frameHex + " (" + snap.fxF + "%)"],
+              ["DATA Color / FX", snap.dataHex + " (" + snap.fxD + "%)"],
+              ["Layout Preset", snap.layout],
+              ["Density", snap.density],
+              ["Pills Tappable", snap.fdTap ? "ON" : "OFF"],
+              ["5 Ways Shortcut", snap.fiveW ? "ON" : "OFF"]
+            ];
+            rows.forEach(function (pair) {
+              var r = document.createElement("div");
+              r.className = "rb-rcp-line";
+              var k = document.createElement("span");
+              k.className = "rb-rcp-line-k";
+              k.textContent = pair[0];
+              var v = document.createElement("span");
+              v.className = "rb-rcp-line-v";
+              v.textContent = pair[1];
+              r.appendChild(k);
+              r.appendChild(v);
+              linesEl.appendChild(r);
+            });
+            var hdr = document.createElement("div");
+            hdr.className = "rb-rcp-swap-hdr";
+            hdr.textContent = "Swapped Items (" + snap.swaps.length + ")";
+            linesEl.appendChild(hdr);
+            if (!snap.swaps.length) {
+              var noneRow = document.createElement("div");
+              noneRow.className = "rb-rcp-line";
+              noneRow.textContent = "None (all items at default layer)";
+              linesEl.appendChild(noneRow);
+            } else {
+              snap.swaps.forEach(function (sw) {
+                var sr = document.createElement("div");
+                sr.className = "rb-rcp-line";
+                var sk = document.createElement("span");
+                sk.className = "rb-rcp-line-k";
+                sk.textContent = sw.title;
+                var sv = document.createElement("span");
+                sv.className = "rb-rcp-line-v";
+                sv.textContent = sw.from + " -> " + sw.to;
+                sr.appendChild(sk);
+                sr.appendChild(sv);
+                linesEl.appendChild(sr);
+              });
+            }
+          }
+        });
+      }
+
+      function copyText(txt, statusEl) {
+        function done(ok) {
+          if (statusEl) statusEl.textContent = ok ? "Copied!" : "Ready (select text)";
+          if (typeof window.rbShowToast === "function") window.rbShowToast(ok ? "Copied Change Receipt" : "Change Receipt ready", "info");
+          if (statusEl) setTimeout(function () { statusEl.textContent = ""; }, 2000);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () { done(true); }, function () { done(false); });
+        } else {
+          try {
+            var ta = document.createElement("textarea");
+            ta.value = txt;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            done(true);
+          } catch (e) { done(false); }
+        }
+      }
+
+      document.addEventListener("click", function (ev) {
+        var modeBtn = ev.target && ev.target.closest ? ev.target.closest(".rb-rcp-mode-btn") : null;
+        if (modeBtn) {
+          ev.preventDefault();
+          setMode(modeBtn.getAttribute("data-rcp-mode") || "vars");
+          return;
+        }
+        var copyBtn = ev.target && ev.target.closest ? ev.target.closest("[data-rcp-copy-btn]") : null;
+        if (copyBtn) {
+          ev.preventDefault();
+          var box = copyBtn.closest("[data-rb-receipt-widget]");
+          var statusEl = box ? box.querySelector("[data-rcp-status]") : null;
+          copyText(buildReportText(getMode()), statusEl);
+          return;
+        }
+        var mmRcpToggle = ev.target && ev.target.closest ? ev.target.closest("#rb-mm-toggle-receipt") : null;
+        if (mmRcpToggle) {
+          ev.preventDefault();
+          var drw = document.getElementById("rb-mm-receipt-drawer");
+          if (drw) {
+            drw.hidden = !drw.hidden;
+            if (!drw.hidden) renderAllReceipts();
+          }
+          return;
+        }
+      });
+
+      ["rb-fd-copy-receipt", "sh-btn-copy-receipt", "sm-btn-copy-report"].forEach(function (id) {
+        var btn = document.getElementById(id);
+        if (btn) {
+          btn.addEventListener("click", function () {
+            var txt = buildReportText(getMode());
+            copyText(txt, null);
+          }, true);
+        }
+      });
+
+      document.addEventListener("click", function (ev) {
+        if (ev.target && ev.target.closest && ev.target.closest("[data-mm-set-layer], [data-fd-set-layer], #rb-fd-reset-one, #rb-fd-reset-all, #rb-mm-reset-all, [data-rb-split-switch], [data-rb-fdtap-switch], [data-fd-color-kind], [data-fd-layout]")) {
+          setTimeout(renderAllReceipts, 30);
+        }
+      });
+      document.addEventListener("input", function (ev) {
+        if (ev.target && (ev.target.id === "rb-fd-frame-slider" || ev.target.id === "rb-fd-data-slider" || ev.target.id === "sh-fx-frame" || ev.target.id === "sh-fx-data")) {
+          setTimeout(renderAllReceipts, 20);
+        }
+      });
+
+      window.rbBuildChangeReceipt = buildReportText;
+      window.rbRenderAllReceipts = renderAllReceipts;
+      window.rbGetReceiptMode = getMode;
+      window.rbSetReceiptMode = setMode;
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", function () { setTimeout(renderAllReceipts, 80); });
+      } else {
+        setTimeout(renderAllReceipts, 80);
+      }
     })();
   </script>
 
