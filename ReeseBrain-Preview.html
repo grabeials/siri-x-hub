@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#000000">
-  <title>ReeseBrain v0.2.22 - TEMPORARY SANITIZED PREVIEW (No private data)</title>
+  <title>ReeseBrain v0.2.23 - TEMPORARY SANITIZED PREVIEW (No private data)</title>
   <style>
     :root {
       color-scheme: dark;
@@ -2116,6 +2116,9 @@
       --split-data-rgb: 244, 114, 182;
       --split-data-hi: #fbcfe8;
       --split-data-pill-bg: #500724;
+      --fx-frame: 1;
+      --fx-data: 1;
+      --fx-gear-speed: 1;
     }
 
     @keyframes spAuraFrame {
@@ -2251,18 +2254,18 @@
     /* v0.2.21 BOLD OLED FULL-BRAIN SPLIT MAP (Driven by --split-frame & --split-data CSS variables) */
     @keyframes spBoldFrame {
       0%, 100% {
-        box-shadow: 0 0 0 1px rgba(var(--split-frame-rgb), 0.45), 0 0 12px rgba(var(--split-frame-rgb), 0.42), inset 0 0 10px rgba(var(--split-frame-rgb), 0.12);
+        box-shadow: 0 0 0 1px rgba(var(--split-frame-rgb), calc(0.45 * var(--fx-frame))), 0 0 calc(12px * var(--fx-frame)) rgba(var(--split-frame-rgb), calc(0.42 * var(--fx-frame))), inset 0 0 calc(10px * var(--fx-frame)) rgba(var(--split-frame-rgb), calc(0.12 * var(--fx-frame)));
       }
       50% {
-        box-shadow: 0 0 0 1.5px rgba(var(--split-frame-rgb), 0.78), 0 0 18px rgba(var(--split-frame-rgb), 0.65), inset 0 0 14px rgba(var(--split-frame-rgb), 0.20);
+        box-shadow: 0 0 0 1.5px rgba(var(--split-frame-rgb), calc(0.78 * var(--fx-frame))), 0 0 calc(18px * var(--fx-frame)) rgba(var(--split-frame-rgb), calc(0.65 * var(--fx-frame))), inset 0 0 calc(14px * var(--fx-frame)) rgba(var(--split-frame-rgb), calc(0.20 * var(--fx-frame)));
       }
     }
     @keyframes spBoldData {
       0%, 100% {
-        box-shadow: 0 0 0 1px rgba(var(--split-data-rgb), 0.48), 0 0 12px rgba(var(--split-data-rgb), 0.48), inset 0 0 10px rgba(var(--split-data-rgb), 0.14);
+        box-shadow: 0 0 0 1px rgba(var(--split-data-rgb), calc(0.48 * var(--fx-data))), 0 0 calc(12px * var(--fx-data)) rgba(var(--split-data-rgb), calc(0.48 * var(--fx-data))), inset 0 0 calc(10px * var(--fx-data)) rgba(var(--split-data-rgb), calc(0.14 * var(--fx-data)));
       }
       50% {
-        box-shadow: 0 0 0 1.5px rgba(var(--split-data-rgb), 0.80), 0 0 18px rgba(var(--split-data-rgb), 0.72), inset 0 0 14px rgba(var(--split-data-rgb), 0.22);
+        box-shadow: 0 0 0 1.5px rgba(var(--split-data-rgb), calc(0.80 * var(--fx-data))), 0 0 calc(18px * var(--fx-data)) rgba(var(--split-data-rgb), calc(0.72 * var(--fx-data))), inset 0 0 calc(14px * var(--fx-data)) rgba(var(--split-data-rgb), calc(0.22 * var(--fx-data)));
       }
     }
 
@@ -2286,9 +2289,9 @@
     body.split-preview-on #panel-updates .guide-card,
     body.split-preview-on #panel-changelog .guide-card,
     body.split-preview-on #panel-settings .guide-card {
-      border: 2px solid var(--split-frame) !important;
-      background-image: linear-gradient(155deg, rgba(var(--split-frame-rgb), 0.14), rgba(var(--split-frame-rgb), 0.04)) !important;
-      box-shadow: 0 0 0 1px rgba(var(--split-frame-rgb), 0.45), 0 0 12px rgba(var(--split-frame-rgb), 0.45) !important;
+      border: 2px solid rgba(var(--split-frame-rgb), calc(0.22 + 0.78 * var(--fx-frame))) !important;
+      background-image: linear-gradient(155deg, rgba(var(--split-frame-rgb), calc(0.14 * var(--fx-frame))), rgba(var(--split-frame-rgb), calc(0.04 * var(--fx-frame)))) !important;
+      box-shadow: 0 0 0 1px rgba(var(--split-frame-rgb), calc(0.45 * var(--fx-frame))), 0 0 calc(12px * var(--fx-frame)) rgba(var(--split-frame-rgb), calc(0.45 * var(--fx-frame))) !important;
       animation: spBoldFrame 3.2s ease-in-out infinite;
     }
     body.split-preview-on details.rb-drawer > summary.rb-drawer-summary,
@@ -2619,11 +2622,11 @@
     body.split-preview-on #panel-guides .fg-key-chip,
     body.split-preview-on #panel-settings .rb-drawer-body,
     body.split-preview-on .kpi-modal-dialog .kpi-modal-list {
-      border: 2px solid var(--split-data) !important;
+      border: 2px solid rgba(var(--split-data-rgb), calc(0.22 + 0.78 * var(--fx-data))) !important;
       border-radius: 8px;
       padding: 4px 6px;
-      background-image: linear-gradient(155deg, rgba(var(--split-data-rgb), 0.16), rgba(var(--split-data-rgb), 0.05)) !important;
-      box-shadow: 0 0 0 1px rgba(var(--split-data-rgb), 0.45), 0 0 12px rgba(var(--split-data-rgb), 0.50) !important;
+      background-image: linear-gradient(155deg, rgba(var(--split-data-rgb), calc(0.16 * var(--fx-data))), rgba(var(--split-data-rgb), calc(0.05 * var(--fx-data)))) !important;
+      box-shadow: 0 0 0 1px rgba(var(--split-data-rgb), calc(0.45 * var(--fx-data))), 0 0 calc(12px * var(--fx-data)) rgba(var(--split-data-rgb), calc(0.50 * var(--fx-data))) !important;
       animation: spBoldData 3.0s ease-in-out infinite;
     }
     body.split-preview-on .stats-grid .stat-value {
@@ -2671,6 +2674,341 @@
       body.split-preview-on #panel-changelog .log-entry {
         animation: none !important;
       }
+    }
+
+    /* v0.2.23 Decluttered Hero Gear Dock + 3D Rotating Gear + Unified Settings Hub + FX Dimming */
+    body.fx-frame-flat .hero-compact-actions,
+    body.fx-frame-flat #main-nav-tabs,
+    body.fx-frame-flat #main-nav-tabs .tab-btn,
+    body.fx-frame-flat .kpi-modal-dialog,
+    body.fx-frame-flat .toolbar,
+    body.fx-frame-flat .guide-card,
+    body.fx-frame-flat .guides-subtabs,
+    body.fx-frame-flat .ideas-subtabs,
+    body.fx-frame-flat .frontbrain-banner,
+    body.fx-frame-flat .fg-card {
+      animation: none !important;
+    }
+    body.fx-data-flat .stats-grid .stat-value,
+    body.fx-data-flat .agent-note,
+    body.fx-data-flat .core-card,
+    body.fx-data-flat .rb-drawer-body,
+    body.fx-data-flat .mem-body,
+    body.fx-data-flat .log-entry,
+    body.fx-data-flat .idea-card,
+    body.fx-data-flat .kv-grid,
+    body.fx-data-flat .kpi-modal-list {
+      animation: none !important;
+    }
+
+    .hero-gear-dock {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+      padding: 6px 10px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.82), rgba(7, 10, 18, 0.90));
+      border: 1px solid rgba(var(--split-frame-rgb), calc(0.18 + 0.34 * var(--fx-frame)));
+      box-shadow: 0 0 calc(14px * var(--fx-frame)) rgba(var(--split-frame-rgb), calc(0.22 * var(--fx-frame)));
+      box-sizing: border-box;
+    }
+    .hero-gear-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 50px;
+      padding: 4px 12px 4px 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(var(--split-frame-rgb), calc(0.28 + 0.45 * var(--fx-frame)));
+      background: linear-gradient(135deg, rgba(var(--split-frame-rgb), calc(0.18 * var(--fx-frame) + 0.04)), rgba(15, 23, 42, 0.92));
+      color: #f8fafc;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      box-shadow: 0 0 calc(14px * var(--fx-frame)) rgba(var(--split-frame-rgb), calc(0.28 * var(--fx-frame)));
+      transition: transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+    }
+    .hero-gear-btn:hover,
+    .hero-gear-btn:focus-visible {
+      transform: translateY(-1px);
+      border-color: var(--split-frame);
+      box-shadow: 0 0 calc(20px * var(--fx-frame)) rgba(var(--split-frame-rgb), calc(0.50 * var(--fx-frame)));
+      outline: none;
+    }
+    .gear-3d-stage {
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 220px;
+      flex-shrink: 0;
+    }
+    .gear-3d-tilt {
+      width: 42px;
+      height: 42px;
+      transform-style: preserve-3d;
+      will-change: transform;
+      filter: drop-shadow(0 0 calc(8px * var(--fx-frame)) rgba(var(--split-frame-rgb), calc(0.65 * var(--fx-frame))))
+              drop-shadow(0 3px 5px rgba(0, 0, 0, 0.72));
+    }
+    .gear-3d-svg {
+      width: 42px;
+      height: 42px;
+      display: block;
+      overflow: visible;
+    }
+    .gear-btn-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.15;
+    }
+    .gear-btn-sub {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #94a3b8;
+      letter-spacing: 0.03em;
+    }
+    .hero-gear-status {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+    .hgs-pill {
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.90);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      white-space: nowrap;
+    }
+    .hgs-pill--split {
+      border-color: rgba(var(--split-data-rgb), calc(0.25 + 0.45 * var(--fx-data)));
+      color: var(--split-data-hi);
+    }
+
+    /* Unified Settings Hub Modal */
+    .sh-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(2, 6, 17, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      box-sizing: border-box;
+    }
+    .sh-backdrop[hidden] {
+      display: none !important;
+    }
+    .sh-dialog {
+      width: 100%;
+      max-width: 440px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      background: #070b14;
+      border: 2px solid rgba(var(--split-frame-rgb), calc(0.35 + 0.65 * var(--fx-frame)));
+      border-radius: 18px;
+      box-shadow: 0 0 calc(28px * var(--fx-frame)) rgba(var(--split-frame-rgb), calc(0.30 * var(--fx-frame))),
+                  0 20px 48px rgba(0, 0, 0, 0.85);
+      overflow: hidden;
+      box-sizing: border-box;
+    }
+    .sh-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 14px 8px 14px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+      background: #0a101e;
+    }
+    .sh-title-wrap {
+      min-width: 0;
+    }
+    .sh-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .sh-dna-strip {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      color: #94a3b8;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sh-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      padding: 8px 12px;
+      background: #060911;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .sh-tab-btn {
+      min-height: 36px;
+      padding: 6px 4px;
+      border-radius: 9px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: #0d1424;
+      color: #cbd5e1;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .sh-tab-btn[aria-selected="true"] {
+      border-color: var(--split-frame);
+      background: rgba(var(--split-frame-rgb), 0.22);
+      color: #ffffff;
+    }
+    .sh-body {
+      padding: 12px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: grid;
+      gap: 10px;
+    }
+    .sh-pane {
+      display: none;
+      gap: 10px;
+    }
+    .sh-pane.active {
+      display: grid;
+    }
+    .sh-section {
+      background: #0b1120;
+      border: 1px solid rgba(148, 163, 184, 0.20);
+      border-radius: 12px;
+      padding: 10px;
+      min-width: 0;
+    }
+    .sh-sec-lbl {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #94a3b8;
+      margin: 0 0 8px 0;
+    }
+    .sh-chip-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    @media (max-width: 390px) {
+      .sh-chip-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .sh-chip-btn {
+      min-height: 36px;
+      padding: 5px 6px;
+      border-radius: 9px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: #111827;
+      color: #e2e8f0;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sh-chip-btn:hover {
+      border-color: var(--split-frame);
+    }
+    .fx-preset-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .fx-slider-row {
+      display: grid;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+    .fx-slider-row:last-child { margin-bottom: 0; }
+    .fx-slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+    .fx-val {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #a5f3fc;
+      font-weight: 800;
+    }
+    .fx-range {
+      width: 100%;
+      accent-color: #22d3ee;
+      cursor: pointer;
+    }
+    /* Safari / Browser Profile Readout Grid */
+    .sf-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+    @media (max-width: 480px) {
+      .sf-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .sf-item {
+      background: #060a14;
+      border: 1px solid rgba(148, 163, 184, 0.20);
+      border-radius: 9px;
+      padding: 7px 9px;
+      min-width: 0;
+    }
+    .sf-k {
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #94a3b8;
+      margin-bottom: 2px;
+    }
+    .sf-v {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #f1f5f9;
+      word-break: break-word;
+      line-height: 1.35;
+    }
+    .sf-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+      align-items: center;
     }
 
     /* v0.2.21 Split Map Studio Tab Styles (Mobile-First, Zero Overflow at 390px) */
@@ -4400,22 +4738,65 @@
           <div class="stat-value" id="stat-deep" style="color: #fde68a;">6</div>
         </button>
       </div>
-      <div class="hero-compact-actions" id="hero-compact-actions" aria-label="Header details and drawer controls">
-        <div class="hero-frame-pill-row" id="hero-frame-pill-row">
-          <button type="button" id="btn-frame-pill" class="hero-frame-pill" role="button" aria-label="Customize hero bar layout and Split Map settings" aria-haspopup="dialog" data-live-ignore="true">
-            <span>FRAME</span><span class="hfp-chev" aria-hidden="true">v</span>
-          </button>
+      <div class="hero-gear-dock" id="hero-gear-dock" aria-label="Settings hub trigger">
+        <button type="button" id="btn-open-settings-hub" class="hero-gear-btn" aria-haspopup="dialog" aria-controls="settings-hub-backdrop" aria-label="Open Settings Hub with rotating 3D gear" data-live-ignore="true">
+          <span class="gear-3d-stage" aria-hidden="true">
+            <span class="gear-3d-tilt" id="gear-3d-tilt">
+              <svg class="gear-3d-svg" id="gear-3d-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+                <defs>
+                  <linearGradient id="g3d-metal" x1="15%" y1="10%" x2="85%" y2="90%">
+                    <stop offset="0%" stop-color="#f8fafc"/>
+                    <stop offset="28%" stop-color="#94a3b8"/>
+                    <stop offset="62%" stop-color="#334155"/>
+                    <stop offset="100%" stop-color="#0f172a"/>
+                  </linearGradient>
+                  <linearGradient id="g3d-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#c7d2fe"/>
+                    <stop offset="50%" stop-color="#22d3ee"/>
+                    <stop offset="100%" stop-color="#f472b6"/>
+                  </linearGradient>
+                  <radialGradient id="g3d-well" cx="50%" cy="45%" r="55%">
+                    <stop offset="0%" stop-color="#020617"/>
+                    <stop offset="72%" stop-color="#1e293b"/>
+                    <stop offset="100%" stop-color="#475569"/>
+                  </radialGradient>
+                  <radialGradient id="g3d-gem" cx="38%" cy="34%" r="60%">
+                    <stop offset="0%" stop-color="#e0f2fe"/>
+                    <stop offset="42%" stop-color="#38bdf8"/>
+                    <stop offset="100%" stop-color="#1e1b4b"/>
+                  </radialGradient>
+                </defs>
+                <!-- 3D Extruded Back Depth Layer -->
+                <g id="gear-crown-depth" transform="translate(0, 4.5)" opacity="0.72">
+                  <path d="M50 8 L55 8 L57.5 18.2 A32 32 0 0 1 65.5 21.5 L74.6 15.8 L78.1 19.3 L72.4 28.4 A32 32 0 0 1 75.7 36.4 L85.9 38.9 L85.9 43.9 L75.7 46.4 A32 32 0 0 1 72.4 54.4 L78.1 63.5 L74.6 67 L65.5 61.3 A32 32 0 0 1 57.5 64.6 L55 74.8 L50 74.8 L47.5 64.6 A32 32 0 0 1 39.5 61.3 L30.4 67 L26.9 63.5 L32.6 54.4 A32 32 0 0 1 29.3 46.4 L19.1 43.9 L19.1 38.9 L29.3 36.4 A32 32 0 0 1 32.6 28.4 L26.9 19.3 L30.4 15.8 L39.5 21.5 A32 32 0 0 1 47.5 18.2 Z" fill="#090d16" transform="translate(-2.5, 8.5)"/>
+                </g>
+                <!-- Main Precision-Machined Outer Gear Crown (driven by Magneto-Detent Spring physics) -->
+                <g id="gear-crown-main" transform="rotate(0 50 50)">
+                  <g transform="translate(-2.5, 8.5)">
+                    <path d="M50 8 L55 8 L57.5 18.2 A32 32 0 0 1 65.5 21.5 L74.6 15.8 L78.1 19.3 L72.4 28.4 A32 32 0 0 1 75.7 36.4 L85.9 38.9 L85.9 43.9 L75.7 46.4 A32 32 0 0 1 72.4 54.4 L78.1 63.5 L74.6 67 L65.5 61.3 A32 32 0 0 1 57.5 64.6 L55 74.8 L50 74.8 L47.5 64.6 A32 32 0 0 1 39.5 61.3 L30.4 67 L26.9 63.5 L32.6 54.4 A32 32 0 0 1 29.3 46.4 L19.1 43.9 L19.1 38.9 L29.3 36.4 A32 32 0 0 1 32.6 28.4 L26.9 19.3 L30.4 15.8 L39.5 21.5 A32 32 0 0 1 47.5 18.2 Z" fill="url(#g3d-metal)" stroke="url(#g3d-rim)" stroke-width="1.8" stroke-linejoin="round"/>
+                  </g>
+                  <circle cx="50" cy="50" r="24" fill="url(#g3d-well)" stroke="#cbd5e1" stroke-width="1.3"/>
+                  <circle cx="50" cy="50" r="19" fill="none" stroke="rgba(148,163,184,0.35)" stroke-width="1.2" stroke-dasharray="4 3.5"/>
+                </g>
+                <!-- Secondary Harmonic-Coupled Inner Bearing Core -->
+                <g id="gear-core-inner" transform="rotate(0 50 50)">
+                  <path d="M50 31 L53 43 L68 41 L57 50 L68 59 L53 57 L50 69 L47 57 L32 59 L43 50 L32 41 L47 43 Z" fill="#1e293b" stroke="#94a3b8" stroke-width="0.9" opacity="0.88"/>
+                  <circle cx="50" cy="50" r="10.5" fill="#0f172a" stroke="url(#g3d-rim)" stroke-width="1.5"/>
+                  <circle cx="50" cy="50" r="5.5" fill="url(#g3d-gem)"/>
+                  <circle cx="48.2" cy="48.2" r="1.6" fill="#ffffff" opacity="0.85"/>
+                </g>
+              </svg>
+            </span>
+          </span>
+          <span class="gear-btn-meta">
+            <span>Settings</span>
+            <span class="gear-btn-sub">3D Hub &amp; Controls</span>
+          </span>
+        </button>
+        <div class="hero-gear-status" aria-live="polite">
+          <span class="hgs-pill hgs-pill--split" id="hgs-split-pill">Split: ON</span>
+          <span class="hgs-pill" id="hgs-fx-pill">FX: 100%</span>
         </div>
-        <button type="button" id="btn-toggle-header-details" class="hero-details-pill" aria-expanded="false" aria-controls="header-details-wrap" data-live-ignore="true">
-          <span class="hero-details-chev" aria-hidden="true">&gt;</span>
-          <span class="hero-details-lbl">Header Details</span>
-        </button>
-        <button type="button" id="btn-toggle-all-drawers" class="quick-live-btn rb-master-drawer-btn" aria-pressed="false" data-live-ignore="true">Expand All Drawers</button>
-        <button type="button" id="btn-toggle-split-preview" class="split-preview-toggle" aria-pressed="true" data-live-ignore="true">
-          <span class="sp-dot" aria-hidden="true"></span>
-          <span class="sp-lbl">Split Map: ON</span>
-        </button>
-        <button type="button" id="btn-jump-split-map-tab" class="split-map-jump-btn" data-live-ignore="true">Open Split Map</button>
       </div>
       <div id="header-details-wrap" class="header-details-wrap" hidden>
         <div class="header-top-row">
@@ -4437,7 +4818,7 @@
           </summary>
           <div class="rb-drawer-body">
             <div class="agent-note" style="margin:0;">
-              <strong>Separation &amp; Privacy Notice:</strong> This is a <strong>TEMPORARY SANITIZED PREVIEW</strong> (no private data) of the ReeseBrain v0.2.22 UI. Do not mix in, assume, or overwrite Agent Sour-Patch memories here. Agent Sour-Patch keeps its own separate Brain folder and HTML (<strong>PatchBrain</strong> / <code>PatchBrain.html</code> with 3 raw HTML backups in its own <code>DO NOT TOUCH - User Input Only</code> subfolder). Sensitive and personal details in this vault stay strictly private inside Google Drive (<code>ReeseBrain</code> folder + 3 backups in <code>DO NOT TOUCH - User Input Only</code>) and the private GitHub repository <code>private-repo-redacted</code> (never public <code>siri-x-hub</code>).
+              <strong>Separation &amp; Privacy Notice:</strong> This is a <strong>TEMPORARY SANITIZED PREVIEW</strong> (no private data) of the ReeseBrain v0.2.23 UI. Do not mix in, assume, or overwrite Agent Sour-Patch memories here. Agent Sour-Patch keeps its own separate Brain folder and HTML (<strong>PatchBrain</strong> / <code>PatchBrain.html</code> with 3 raw HTML backups in its own <code>DO NOT TOUCH - User Input Only</code> subfolder). Sensitive and personal details in this vault stay strictly private inside Google Drive (<code>ReeseBrain</code> folder + 3 backups in <code>DO NOT TOUCH - User Input Only</code>) and the private GitHub repository <code>private-repo-redacted</code> (never public <code>siri-x-hub</code>).
             </div>
           </div>
         </details>
@@ -4445,6 +4826,144 @@
     </header>
   <div class="kpi-modal-backdrop" id="kpi-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="kpi-modal-title">
     <div class="kpi-modal-dialog" id="kpi-modal-dialog"></div>
+  </div>
+  <div class="sh-backdrop" id="settings-hub-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="settings-hub-title">
+    <div class="sh-dialog" id="settings-hub-dialog">
+      <div class="sh-head">
+        <div class="sh-title-wrap">
+          <h3 class="sh-title" id="settings-hub-title">ReeseBrain Settings Hub</h3>
+          <div class="sh-dna-strip" id="sh-physics-dna">Physics DNA: MDS-10 (Magneto-Detent Spring) | w=0.00</div>
+        </div>
+        <button type="button" class="hc-close-btn" id="sh-btn-close">Done</button>
+      </div>
+      <div class="sh-tabs" role="tablist" aria-label="Settings hub sections">
+        <button type="button" class="sh-tab-btn" role="tab" id="shtab-controls" data-sh-tab="controls" aria-selected="true">Controls</button>
+        <button type="button" class="sh-tab-btn" role="tab" id="shtab-effects" data-sh-tab="effects" aria-selected="false">Effects &amp; Colors</button>
+        <button type="button" class="sh-tab-btn" role="tab" id="shtab-safari" data-sh-tab="safari" aria-selected="false">Safari Info</button>
+      </div>
+      <div class="sh-body">
+        <div class="sh-pane active" id="shpane-controls" role="tabpanel" aria-labelledby="shtab-controls">
+          <div class="sh-section">
+            <div class="sh-sec-lbl">Quick-Jump Navigation</div>
+            <div class="sh-chip-grid">
+              <button type="button" class="sh-chip-btn" data-sh-jump="info">Info</button>
+              <button type="button" class="sh-chip-btn" data-sh-jump="guides">Guides (3)</button>
+              <button type="button" class="sh-chip-btn" data-sh-jump="splitmap">Split Map</button>
+              <button type="button" class="sh-chip-btn" data-sh-jump="settings">Settings Tab</button>
+              <button type="button" class="sh-chip-btn" data-sh-jump="ideas">CORE:FRONTBRAIN</button>
+              <button type="button" class="sh-chip-btn" data-sh-jump="updates">Update Log</button>
+            </div>
+          </div>
+          <div class="sh-section">
+            <div class="sh-sec-lbl">Action Shortcuts</div>
+            <div class="sh-chip-grid">
+              <button type="button" class="sh-chip-btn" data-sh-act="collapseAll">Collapse All</button>
+              <button type="button" class="sh-chip-btn" data-sh-act="expandAll">Expand All</button>
+              <button type="button" class="sh-chip-btn" data-sh-act="toggleHeader">Toggle Header</button>
+              <button type="button" class="sh-chip-btn" data-sh-act="toggleSplit">Toggle Split Map</button>
+              <button type="button" class="sh-chip-btn" data-sh-act="copyReceipt">Copy Receipt</button>
+              <button type="button" class="sh-chip-btn" data-sh-act="resetAll">Reset All</button>
+            </div>
+          </div>
+          <div class="sh-section">
+            <div class="sh-sec-lbl">Hero &amp; View Controls (Moved Here to Declutter Hero)</div>
+      <div class="hero-compact-actions" id="hero-compact-actions" aria-label="Header details and drawer controls">
+        <div class="hero-frame-pill-row" id="hero-frame-pill-row">
+          <button type="button" id="btn-frame-pill" class="hero-frame-pill" role="button" aria-label="Customize hero bar layout and Split Map settings" aria-haspopup="dialog" data-live-ignore="true">
+            <span>FRAME</span><span class="hfp-chev" aria-hidden="true">v</span>
+          </button>
+        </div>
+        <button type="button" id="btn-toggle-header-details" class="hero-details-pill" aria-expanded="false" aria-controls="header-details-wrap" data-live-ignore="true">
+          <span class="hero-details-chev" aria-hidden="true">&gt;</span>
+          <span class="hero-details-lbl">Header Details</span>
+        </button>
+        <button type="button" id="btn-toggle-all-drawers" class="quick-live-btn rb-master-drawer-btn" aria-pressed="false" data-live-ignore="true">Expand All Drawers</button>
+        <button type="button" id="btn-toggle-split-preview" class="split-preview-toggle" aria-pressed="true" data-live-ignore="true">
+          <span class="sp-dot" aria-hidden="true"></span>
+          <span class="sp-lbl">Split Map: ON</span>
+        </button>
+        <button type="button" id="btn-jump-split-map-tab" class="split-map-jump-btn" data-live-ignore="true">Open Split Map</button>
+      </div>
+
+          </div>
+          <div class="sh-section">
+            <div class="sh-sec-lbl">Layout Preset &amp; Button Density</div>
+            <div class="hc-seg-row" data-hc-group="layout">
+              <button type="button" class="hc-seg-btn" data-hc-layout="grid2x2" aria-pressed="true">2x2 Grid</button>
+              <button type="button" class="hc-seg-btn" data-hc-layout="stacked" aria-pressed="false">Stacked</button>
+              <button type="button" class="hc-seg-btn" data-hc-layout="row" aria-pressed="false">Single Row</button>
+            </div>
+            <div class="hc-seg-row" data-hc-group="density">
+              <button type="button" class="hc-seg-btn" data-hc-density="compact" aria-pressed="false">Compact</button>
+              <button type="button" class="hc-seg-btn" data-hc-density="normal" aria-pressed="true">Normal</button>
+              <button type="button" class="hc-seg-btn" data-hc-density="roomy" aria-pressed="false">Roomy</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sh-pane" id="shpane-effects" role="tabpanel" aria-labelledby="shtab-effects">
+          <div class="sh-section">
+            <div class="sh-sec-lbl">Effect Dimming Presets</div>
+            <div class="fx-preset-row">
+              <button type="button" class="sh-chip-btn" data-fx-preset="full">Full Neon (100%)</button>
+              <button type="button" class="sh-chip-btn" data-fx-preset="balanced">Balanced (65%)</button>
+              <button type="button" class="sh-chip-btn" data-fx-preset="dimmed">Dimmed (30%)</button>
+              <button type="button" class="sh-chip-btn" data-fx-preset="minimal">Minimal / Flat (0%)</button>
+            </div>
+            <div class="fx-slider-row">
+              <div class="fx-slider-head"><span>DATA Glow &amp; Effects</span><span class="fx-val" id="fx-val-data">100%</span></div>
+              <input type="range" min="0" max="100" step="5" value="100" class="fx-range" id="fx-slider-data" aria-label="DATA glow and effects intensity">
+            </div>
+            <div class="fx-slider-row">
+              <div class="fx-slider-head"><span>FRAME / Shared UI Effects</span><span class="fx-val" id="fx-val-frame">100%</span></div>
+              <input type="range" min="0" max="100" step="5" value="100" class="fx-range" id="fx-slider-frame" aria-label="FRAME shared UI effects intensity">
+            </div>
+            <div class="fx-slider-row">
+              <div class="fx-slider-head"><span>Gear &amp; Motion Speed</span><span class="fx-val" id="fx-val-gear">100%</span></div>
+              <input type="range" min="0" max="100" step="5" value="100" class="fx-range" id="fx-slider-gear" aria-label="3D gear and motion speed">
+            </div>
+          </div>
+
+          <div class="sh-section">
+            <div class="sh-sec-lbl">Split Map Colors (Live Synced with Guides &gt; Split Map)</div>
+            <div class="sm-picker-row">
+              <span class="sm-tag sm-tag--frame">FRAME</span>
+              <input type="color" id="sh-color-frame" class="sm-color-input" value="#818cf8" aria-label="Settings hub FRAME color">
+              <span class="sm-hex-pill" id="sh-hex-frame">#818CF8</span>
+            </div>
+            <div class="sm-swatches" id="sh-swatches-frame"></div>
+            <div class="sm-picker-row" style="margin-top:10px;">
+              <span class="sm-tag sm-tag--data">DATA</span>
+              <input type="color" id="sh-color-data" class="sm-color-input" value="#f472b6" aria-label="Settings hub DATA color">
+              <span class="sm-hex-pill" id="sh-hex-data">#F472B6</span>
+            </div>
+            <div class="sm-swatches" id="sh-swatches-data"></div>
+            <div class="sf-actions">
+              <button type="button" class="sh-chip-btn" id="sh-btn-copy-receipt">Copy Change Report</button>
+              <button type="button" class="sh-chip-btn" id="sh-btn-reset-colors">Reset Colors</button>
+              <span id="sh-copy-msg" class="sm-copy-status" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="sh-section">
+            <button type="button" class="hc-reset-btn" id="sh-btn-reset-all" style="margin-top:0;">Reset All Settings (Safe: Keeps All Data)</button>
+          </div>
+        </div>
+
+        <div class="sh-pane" id="shpane-safari" role="tabpanel" aria-labelledby="shtab-safari">
+          <div class="sh-section">
+            <div class="sh-sec-lbl">What Safari Shows &amp; Knows About You (Offline Only)</div>
+            <p class="sm-p" style="font-size:11.5px;">Read strictly client-side with zero network calls. Safari hides private identifiers, and nothing leaves your device.</p>
+            <div class="sf-grid" id="safari-info-hub-grid"></div>
+            <div class="sf-actions">
+              <button type="button" class="sh-chip-btn" data-sf-refresh="true">Refresh Readout</button>
+              <button type="button" class="sh-chip-btn" data-sf-copy="true">Copy Safari Info Snapshot</button>
+              <span class="sm-copy-status" data-sf-msg="true" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
   <div class="hc-modal-backdrop" id="hero-quick-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="hero-quick-modal-title">
     <div class="hc-modal-dialog" id="hero-quick-modal-dialog">
@@ -5199,6 +5718,19 @@
           </div>
         </div>
 
+        <div class="guide-card" id="info-safari-profile">
+          <h2>What Safari Shows &amp; Knows About You</h2>
+          <p class="sm-p">
+            Live, read-only snapshot collected strictly inside your browser (offline, zero network requests, nothing leaves your device). Safari intentionally hides private identifiers such as your real name, Apple ID, phone number, or exact IP address.
+          </p>
+          <div class="sf-grid" id="safari-info-tab-grid"></div>
+          <div class="sf-actions">
+            <button type="button" class="sh-chip-btn" data-sf-refresh="true">Refresh Readout</button>
+            <button type="button" class="sh-chip-btn" data-sf-copy="true">Copy Safari Info Snapshot</button>
+            <span class="sm-copy-status" data-sf-msg="true" aria-live="polite"></span>
+          </div>
+        </div>
+
         <div class="guide-card" id="info-customize-splitmap">
           <h2>How to Change Hero Controls &amp; Split Map</h2>
           <div class="step-item">
@@ -5347,6 +5879,13 @@
           </p>
 
           <div class="log-entry">
+              <div class="log-head">
+                <span class="log-title">ReeseBrain.html v0.2.23 - 3D Gear Settings Hub, Physics DNA, FX Dimming &amp; Safari Info</span>
+                <span class="status-badge status-Live">Live</span>
+              </div>
+              <p class="log-body">Decluttered the top hero by moving the entire 2x2 hero control bar (<code>FRAME v</code>, <strong>Header Details</strong>, <strong>Expand All</strong>, <strong>Split Map</strong>, <strong>Open Split Map</strong>) into a unified floating <strong>Settings Hub</strong> opened by a custom <strong>3D SVG rotating gear icon</strong> powered by bespoke <strong>MDS-10 (Magneto-Detent Spring)</strong> physics DNA (detent catch wells, dual-harmonic inner bearing coupling, 2.5D gyroscopic tilt, and tap momentum burst). Added quick-jump buttons, action shortcuts, live <strong>DATA / FRAME / Gear Speed</strong> dimming sliders (<code>reesebrain_effects_v1</code>) with 4 presets, consolidated Split Map color controls, and a client-side offline <strong>What Safari Shows &amp; Knows About You</strong> readout in both the hub and <strong>Info</strong> tab.</p>
+            </div>
+            <div class="log-entry">
               <div class="log-head">
                 <span class="log-title">ReeseBrain.html v0.2.22 (Final) - Tappable FRAME Pill &amp; Multi-Way Hero Settings</span>
                 <span class="status-badge status-Live">Live</span>
@@ -6430,6 +6969,29 @@
             Every toggle and slider updates live CSS/JS state immediately and saves safely to device localStorage (inside try/catch).
           </p>
 
+          <div class="setting-group" id="setting-group-fx-dim">
+            <h3>Effects &amp; Glow Intensity (DATA &amp; Shared UI)</h3>
+            <p class="setting-desc" style="margin:0 0 8px 0;">Dim or turn off neon glows and gear motion anytime. Saved in <code>reesebrain_effects_v1</code> and synced live with the 3D Gear Settings Hub.</p>
+            <div class="fx-preset-row">
+              <button type="button" class="sh-chip-btn" data-fx-preset="full">Full Neon (100%)</button>
+              <button type="button" class="sh-chip-btn" data-fx-preset="balanced">Balanced (65%)</button>
+              <button type="button" class="sh-chip-btn" data-fx-preset="dimmed">Dimmed (30%)</button>
+              <button type="button" class="sh-chip-btn" data-fx-preset="minimal">Minimal / Flat (0%)</button>
+            </div>
+            <div class="fx-slider-row">
+              <div class="fx-slider-head"><span>DATA Glow &amp; Effects</span><span class="fx-val" id="set-fx-val-data">100%</span></div>
+              <input type="range" min="0" max="100" step="5" value="100" class="fx-range" id="set-fx-slider-data" aria-label="Settings tab DATA glow intensity">
+            </div>
+            <div class="fx-slider-row">
+              <div class="fx-slider-head"><span>FRAME / Shared UI Effects</span><span class="fx-val" id="set-fx-val-frame">100%</span></div>
+              <input type="range" min="0" max="100" step="5" value="100" class="fx-range" id="set-fx-slider-frame" aria-label="Settings tab FRAME effects intensity">
+            </div>
+            <div class="fx-slider-row">
+              <div class="fx-slider-head"><span>Gear &amp; Motion Speed</span><span class="fx-val" id="set-fx-val-gear">100%</span></div>
+              <input type="range" min="0" max="100" step="5" value="100" class="fx-range" id="set-fx-slider-gear" aria-label="Settings tab gear and motion speed">
+            </div>
+          </div>
+
           <div class="setting-group" id="setting-group-hero-controls">
             <h3>Hero Control Bar &amp; Split Map Layout</h3>
             <p class="setting-desc" style="margin:0 0 8px 0;">Multiple ways to change it: use these controls, tap the small <strong>FRAME</strong> pill above the 2x2 bar for the floating quick-switcher, or jump to <strong>Guides (3) &gt; Split Map</strong> for live colors. Saved in <code>reesebrain_hero_controls_v1</code>.</p>
@@ -6708,7 +7270,7 @@
       "use strict";
 
       var STORAGE_KEY = "reeses_brain_vault_triage_v1";
-      var MEMORIES = [{"id": "preview/profile/sample_01", "title": "Sample Memory Item 01 (Profile)", "category": "Profile", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 01 (Profile). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 01 (Profile)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.22.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/topics/sample_02", "title": "Sample Memory Item 02 (Topics)", "category": "Topics", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 02 (Topics). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 02 (Topics)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.22.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/topics/sample_03", "title": "Sample Memory Item 03 (Topics)", "category": "Topics", "updated": "2026-12-26T00:00:00Z", "triage": "Move to Deep Memory", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 03 (Topics). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 03 (Topics)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.22.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/topics/sample_04", "title": "Sample Memory Item 04 (Topics)", "category": "Topics", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 04 (Topics). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 04 (Topics)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.22.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/topics/sample_05", "title": "Sample Memory Item 05 (Topics)", "category": "Topics", "updated": "2026-12-26T00:00:00Z", "triage": "Move to Deep Memory", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 05 (Topics). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 05 (Topics)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.22.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_06", "title": "Sample Memory Item 06 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 06 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 06 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.22.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_07", "title": "Sample Memory Item 07 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 07 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 07 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.22.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_08", "title": "Sample Memory Item 08 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 08 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 08 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.22.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_09", "title": "Sample Memory Item 09 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Move to Deep Memory", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 09 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 09 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.22.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_10", "title": "Sample Memory Item 10 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Move to Deep Memory", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 10 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 10 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.22.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_11", "title": "Sample Memory Item 11 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 11 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 11 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.22.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_12", "title": "Sample Memory Item 12 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 12 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 12 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.22.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_13", "title": "Sample Memory Item 13 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Move to Deep Memory", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 13 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 13 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.22.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_14", "title": "Sample Memory Item 14 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Move to Deep Memory", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 14 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 14 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.22.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_15", "title": "Sample Memory Item 15 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 15 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 15 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.22.\nAll personal notes, names, accounts, device details, and private file references have been removed."}];
+      var MEMORIES = [{"id": "preview/profile/sample_01", "title": "Sample Memory Item 01 (Profile)", "category": "Profile", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 01 (Profile). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 01 (Profile)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.23.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/topics/sample_02", "title": "Sample Memory Item 02 (Topics)", "category": "Topics", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 02 (Topics). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 02 (Topics)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.23.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/topics/sample_03", "title": "Sample Memory Item 03 (Topics)", "category": "Topics", "updated": "2026-12-26T00:00:00Z", "triage": "Move to Deep Memory", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 03 (Topics). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 03 (Topics)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.23.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/topics/sample_04", "title": "Sample Memory Item 04 (Topics)", "category": "Topics", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 04 (Topics). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 04 (Topics)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.23.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/topics/sample_05", "title": "Sample Memory Item 05 (Topics)", "category": "Topics", "updated": "2026-12-26T00:00:00Z", "triage": "Move to Deep Memory", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 05 (Topics). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 05 (Topics)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.23.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_06", "title": "Sample Memory Item 06 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 06 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 06 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.23.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_07", "title": "Sample Memory Item 07 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 07 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 07 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.23.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_08", "title": "Sample Memory Item 08 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 08 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 08 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.23.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_09", "title": "Sample Memory Item 09 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Move to Deep Memory", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 09 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 09 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.23.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_10", "title": "Sample Memory Item 10 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Move to Deep Memory", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 10 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 10 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.23.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_11", "title": "Sample Memory Item 11 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 11 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 11 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.23.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_12", "title": "Sample Memory Item 12 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 12 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 12 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.23.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_13", "title": "Sample Memory Item 13 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Move to Deep Memory", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 13 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 13 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.23.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_14", "title": "Sample Memory Item 14 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Move to Deep Memory", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 14 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 14 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.23.\nAll personal notes, names, accounts, device details, and private file references have been removed."}, {"id": "preview/workflows/sample_15", "title": "Sample Memory Item 15 (Workflows)", "category": "Workflows", "updated": "2026-12-26T00:00:00Z", "triage": "Keep Active", "triage_reason": "Placeholder triage note for sanitized public preview (no private data).", "description": "Sanitized placeholder summary for Sample Memory Item 15 (Workflows). Real private memory content is stripped from this temporary public preview.", "sources": ["preview:sanitized"], "content": "### Sample Memory Item 15 (Workflows)\n\nThis entry is a neutral placeholder shown in the temporary sanitized public preview of ReeseBrain v0.2.23.\nAll personal notes, names, accounts, device details, and private file references have been removed."}];
       var CATEGORY_ORDER = ["Profile", "Topics", "Workflows"];
 
       var state = {
@@ -9637,6 +10199,436 @@
 
         scheduleMeasure(60);
         setTimeout(measureAll, 320);
+      })();
+
+
+      /* === v0.2.23 Unified 3D Gear Settings Hub + Magneto-Detent Spring Physics DNA + FX Dimming + Safari Info === */
+      (function initReeseV0223Hub() {
+        var FX_KEY = "reesebrain_effects_v1";
+        var fxState = { data: 100, frame: 100, gear: 100 };
+        try {
+          var rawFx = window.localStorage.getItem(FX_KEY);
+          if (rawFx) {
+            var pf = JSON.parse(rawFx);
+            if (pf && typeof pf.data === "number") fxState.data = Math.max(0, Math.min(100, pf.data));
+            if (pf && typeof pf.frame === "number") fxState.frame = Math.max(0, Math.min(100, pf.frame));
+            if (pf && typeof pf.gear === "number") fxState.gear = Math.max(0, Math.min(100, pf.gear));
+          }
+        } catch (e) {}
+
+        function saveFx() {
+          try { window.localStorage.setItem(FX_KEY, JSON.stringify(fxState)); } catch (e) {}
+        }
+
+        function applyFx() {
+          var rs = document.documentElement.style;
+          rs.setProperty("--fx-data", (fxState.data / 100).toFixed(2));
+          rs.setProperty("--fx-frame", (fxState.frame / 100).toFixed(2));
+          rs.setProperty("--fx-gear-speed", (fxState.gear / 100).toFixed(2));
+          document.body.classList.toggle("fx-data-flat", fxState.data === 0);
+          document.body.classList.toggle("fx-frame-flat", fxState.frame === 0);
+
+          var pairs = [
+            ["fx-slider-data", "fx-val-data", fxState.data],
+            ["fx-slider-frame", "fx-val-frame", fxState.frame],
+            ["fx-slider-gear", "fx-val-gear", fxState.gear],
+            ["set-fx-slider-data", "set-fx-val-data", fxState.data],
+            ["set-fx-slider-frame", "set-fx-val-frame", fxState.frame],
+            ["set-fx-slider-gear", "set-fx-val-gear", fxState.gear]
+          ];
+          for (var i = 0; i < pairs.length; i++) {
+            var sl = document.getElementById(pairs[i][0]);
+            var vl = document.getElementById(pairs[i][1]);
+            if (sl) sl.value = String(pairs[i][2]);
+            if (vl) vl.textContent = pairs[i][2] + "%";
+          }
+          var fxPill = document.getElementById("hgs-fx-pill");
+          if (fxPill) fxPill.textContent = "FX: " + Math.round((fxState.data + fxState.frame) / 2) + "%";
+        }
+
+        // Bind FX sliders
+        function bindFxSlider(id, key) {
+          var el = document.getElementById(id);
+          if (!el) return;
+          el.addEventListener("input", function () {
+            fxState[key] = parseInt(this.value, 10) || 0;
+            saveFx();
+            applyFx();
+          });
+        }
+        bindFxSlider("fx-slider-data", "data");
+        bindFxSlider("fx-slider-frame", "frame");
+        bindFxSlider("fx-slider-gear", "gear");
+        bindFxSlider("set-fx-slider-data", "data");
+        bindFxSlider("set-fx-slider-frame", "frame");
+        bindFxSlider("set-fx-slider-gear", "gear");
+
+        // Bind FX presets
+        document.addEventListener("click", function (ev) {
+          var pb = ev.target && ev.target.closest ? ev.target.closest("[data-fx-preset]") : null;
+          if (!pb) return;
+          var name = pb.getAttribute("data-fx-preset");
+          if (name === "full") fxState = { data: 100, frame: 100, gear: 100 };
+          else if (name === "balanced") fxState = { data: 65, frame: 65, gear: 80 };
+          else if (name === "dimmed") fxState = { data: 30, frame: 30, gear: 45 };
+          else if (name === "minimal") fxState = { data: 0, frame: 0, gear: 0 };
+          saveFx();
+          applyFx();
+        });
+
+        // === Custom Physics DNA: MDS-10 (Magneto-Detent Spring) ===
+        var crown = document.getElementById("gear-crown-main");
+        var depth = document.getElementById("gear-crown-depth");
+        var core = document.getElementById("gear-core-inner");
+        var tilt = document.getElementById("gear-3d-tilt");
+        var gearBtn = document.getElementById("btn-open-settings-hub");
+        var dnaEl = document.getElementById("sh-physics-dna");
+
+        var theta = 0;         // outer crown angle (radians)
+        var omega = 0.28;      // outer crown angular velocity
+        var coreTheta = 0;     // inner bearing coupled angle
+        var coreOmega = 0;     // inner bearing velocity
+        var tAccum = 0;
+        var lastTs = 0;
+        var reduced = false;
+        try {
+          reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        } catch (e) {}
+
+        function injectGearImpulse(boost) {
+          omega += boost;
+        }
+
+        if (gearBtn) {
+          gearBtn.addEventListener("mouseenter", function () { injectGearImpulse(2.1); });
+          gearBtn.addEventListener("touchstart", function () { injectGearImpulse(3.2); }, { passive: true });
+        }
+
+        function stepPhysics(ts) {
+          if (!lastTs) lastTs = ts;
+          var dt = Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000));
+          lastTs = ts;
+
+          var speedScale = reduced ? 0 : (fxState.gear / 100);
+          if (speedScale > 0) {
+            tAccum += dt * speedScale;
+            // Magnetic drift drive + 10-tooth detent catch well + viscous damping
+            var baseDrive = 0.62 + 0.28 * Math.sin(tAccum * 0.9);
+            var detentTorque = -1.15 * Math.sin(10 * theta);
+            var drag = 0.94;
+            omega += (baseDrive + detentTorque - omega * drag) * dt * 2.4 * speedScale;
+            theta += omega * dt * speedScale;
+
+            // Dual-harmonic spring coupling for inner bearing core (lag + micro overshoot)
+            var springTorque = 14.0 * (theta * 0.68 - coreTheta) - 3.6 * coreOmega;
+            coreOmega += springTorque * dt * speedScale;
+            coreTheta += coreOmega * dt * speedScale;
+
+            var deg = (theta * 57.2957795) % 360;
+            var cdeg = (coreTheta * -57.2957795) % 360;
+            var rx = (Math.sin(tAccum * 0.72) * 8 + Math.min(10, Math.abs(omega) * 1.1)).toFixed(2);
+            var ry = (Math.cos(tAccum * 0.53) * 10).toFixed(2);
+
+            if (crown) crown.setAttribute("transform", "rotate(" + deg.toFixed(2) + " 50 50)");
+            if (depth) depth.setAttribute("transform", "translate(0 4.5) rotate(" + deg.toFixed(2) + " 50 50)");
+            if (core) core.setAttribute("transform", "rotate(" + cdeg.toFixed(2) + " 50 50)");
+            if (tilt) tilt.style.transform = "rotateX(" + rx + "deg) rotateY(" + ry + "deg)";
+            if (dnaEl) dnaEl.textContent = "Physics DNA: MDS-10 (Magneto-Detent Spring) | w=" + omega.toFixed(2) + " | spd=" + fxState.gear + "%";
+          } else if (dnaEl) {
+            dnaEl.textContent = "Physics DNA: MDS-10 (Paused) | spd=0%";
+          }
+          window.requestAnimationFrame(stepPhysics);
+        }
+        window.requestAnimationFrame(stepPhysics);
+
+        // === Settings Hub Modal Open / Close / Sub-tabs ===
+        var hub = document.getElementById("settings-hub-backdrop");
+        var hubClose = document.getElementById("sh-btn-close");
+        var splitPill = document.getElementById("hgs-split-pill");
+
+        function syncSplitStatusPill() {
+          if (!splitPill) return;
+          var on = document.body.classList.contains("split-preview-on");
+          splitPill.textContent = on ? "Split: ON" : "Split: OFF";
+        }
+
+        function setHubTab(name) {
+          var btns = document.querySelectorAll(".sh-tab-btn");
+          for (var i = 0; i < btns.length; i++) {
+            btns[i].setAttribute("aria-selected", btns[i].getAttribute("data-sh-tab") === name ? "true" : "false");
+          }
+          ["controls", "effects", "safari"].forEach(function (k) {
+            var pane = document.getElementById("shpane-" + k);
+            if (pane) pane.classList.toggle("active", k === name);
+          });
+          if (name === "safari") renderSafariReadouts();
+        }
+
+        function openHub(tab) {
+          if (!hub) return;
+          injectGearImpulse(6.8);
+          syncSplitStatusPill();
+          syncHubColorPickers();
+          renderSafariReadouts();
+          setHubTab(tab || "controls");
+          hub.hidden = false;
+        }
+        function closeHub() {
+          if (hub) hub.hidden = true;
+        }
+
+        if (gearBtn) gearBtn.addEventListener("click", function () { openHub("controls"); });
+        if (hubClose) hubClose.addEventListener("click", closeHub);
+        if (hub) {
+          hub.addEventListener("click", function (ev) {
+            if (ev.target === hub) closeHub();
+          });
+        }
+        document.addEventListener("keydown", function (ev) {
+          if (ev.key === "Escape" && hub && !hub.hidden) closeHub();
+        });
+
+        // Hub sub-tab clicks
+        document.addEventListener("click", function (ev) {
+          var tb = ev.target && ev.target.closest ? ev.target.closest(".sh-tab-btn") : null;
+          if (tb) { setHubTab(tb.getAttribute("data-sh-tab")); return; }
+
+          var jb = ev.target && ev.target.closest ? ev.target.closest("[data-sh-jump]") : null;
+          if (jb) {
+            var d = jb.getAttribute("data-sh-jump");
+            closeHub();
+            if (d === "splitmap" && typeof window.openReeseGuidesSubtab === "function") {
+              window.openReeseGuidesSubtab("splitmap");
+            } else {
+              var tabEl = document.getElementById("tab-" + d);
+              if (tabEl) tabEl.click();
+            }
+            return;
+          }
+
+          var ab = ev.target && ev.target.closest ? ev.target.closest("[data-sh-act]") : null;
+          if (ab) {
+            var act = ab.getAttribute("data-sh-act");
+            if (act === "collapseAll") {
+              document.querySelectorAll("details").forEach(function (d) { d.open = false; });
+              var master = document.getElementById("btn-toggle-all-drawers");
+              if (master) master.setAttribute("aria-pressed", "false");
+            } else if (act === "expandAll") {
+              document.querySelectorAll("details").forEach(function (d) { d.open = true; });
+              var master2 = document.getElementById("btn-toggle-all-drawers");
+              if (master2) master2.setAttribute("aria-pressed", "true");
+            } else if (act === "toggleHeader") {
+              var bh = document.getElementById("btn-toggle-header-details");
+              if (bh) bh.click();
+              closeHub();
+            } else if (act === "toggleSplit") {
+              var bs = document.getElementById("btn-toggle-split-preview");
+              if (bs) bs.click();
+              syncSplitStatusPill();
+            } else if (act === "copyReceipt") {
+              var cp = document.getElementById("sm-btn-copy-report");
+              if (cp) cp.click();
+            } else if (act === "resetAll") {
+              resetAllHubSettings();
+            }
+          }
+        });
+
+        // Hub 2-way synced color pickers & preset swatches
+        var F_PRE = ["#818cf8", "#22d3ee", "#38bdf8", "#34d399", "#a78bfa", "#facc15"];
+        var D_PRE = ["#f472b6", "#fb7185", "#fb923c", "#a3e635", "#fbbf24", "#f87171"];
+
+        function buildMiniSwatches(wrapId, arr, targetInputId) {
+          var wrap = document.getElementById(wrapId);
+          if (!wrap) return;
+          wrap.innerHTML = "";
+          arr.forEach(function (hex) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "sm-swatch-btn";
+            b.style.padding = "4px 7px";
+            var dot = document.createElement("span");
+            dot.className = "sm-swatch-dot";
+            dot.style.background = hex;
+            b.appendChild(dot);
+            b.appendChild(document.createTextNode(hex.toUpperCase()));
+            b.addEventListener("click", function () {
+              var src = document.getElementById(targetInputId);
+              if (src) { src.value = hex; src.dispatchEvent(new Event("input", { bubbles: true })); }
+              syncHubColorPickers();
+            });
+            wrap.appendChild(b);
+          });
+        }
+
+        function syncHubColorPickers() {
+          var sf = document.getElementById("sm-color-frame");
+          var sd = document.getElementById("sm-color-data");
+          var hf = document.getElementById("sh-color-frame");
+          var hd = document.getElementById("sh-color-data");
+          var hxF = document.getElementById("sh-hex-frame");
+          var hxD = document.getElementById("sh-hex-data");
+          if (sf && hf) hf.value = sf.value;
+          if (sd && hd) hd.value = sd.value;
+          if (sf && hxF) hxF.textContent = sf.value.toUpperCase();
+          if (sd && hxD) hxD.textContent = sd.value.toUpperCase();
+        }
+
+        buildMiniSwatches("sh-swatches-frame", F_PRE, "sm-color-frame");
+        buildMiniSwatches("sh-swatches-data", D_PRE, "sm-color-data");
+
+        var shCF = document.getElementById("sh-color-frame");
+        var shCD = document.getElementById("sh-color-data");
+        if (shCF) shCF.addEventListener("input", function () {
+          var sf = document.getElementById("sm-color-frame");
+          if (sf) { sf.value = this.value; sf.dispatchEvent(new Event("input", { bubbles: true })); }
+          syncHubColorPickers();
+        });
+        if (shCD) shCD.addEventListener("input", function () {
+          var sd = document.getElementById("sm-color-data");
+          if (sd) { sd.value = this.value; sd.dispatchEvent(new Event("input", { bubbles: true })); }
+          syncHubColorPickers();
+        });
+
+        var shCopy = document.getElementById("sh-btn-copy-receipt");
+        if (shCopy) shCopy.addEventListener("click", function () {
+          var cp = document.getElementById("sm-btn-copy-report");
+          if (cp) cp.click();
+          var msg = document.getElementById("sh-copy-msg");
+          if (msg) {
+            msg.textContent = "Copied!";
+            setTimeout(function () { if (msg) msg.textContent = ""; }, 2000);
+          }
+        });
+        var shResetC = document.getElementById("sh-btn-reset-colors");
+        if (shResetC) shResetC.addEventListener("click", function () {
+          var rc = document.getElementById("sm-btn-reset-colors");
+          if (rc) rc.click();
+          syncHubColorPickers();
+        });
+
+        function resetAllHubSettings() {
+          fxState = { data: 100, frame: 100, gear: 100 };
+          saveFx();
+          applyFx();
+          var rc = document.getElementById("sm-btn-reset-colors");
+          if (rc) rc.click();
+          var rLayout = document.querySelector("[data-hc-reset]");
+          if (rLayout) rLayout.click();
+          syncHubColorPickers();
+          syncSplitStatusPill();
+        }
+        var shResetAll = document.getElementById("sh-btn-reset-all");
+        if (shResetAll) shResetAll.addEventListener("click", resetAllHubSettings);
+
+        // === Live Client-Side "What Safari Shows & Knows About You" Readout ===
+        function collectSafariProfile() {
+          var lsKeys = 0, lsBytes = 0;
+          try {
+            for (var i = 0; i < window.localStorage.length; i++) {
+              var k = window.localStorage.key(i);
+              if (k && k.indexOf("reesebrain_") === 0) {
+                lsKeys++;
+                lsBytes += k.length + (window.localStorage.getItem(k) || "").length;
+              }
+            }
+          } catch (e) {}
+          var mq = function (q) {
+            try { return window.matchMedia && window.matchMedia(q).matches ? "yes" : "no"; }
+            catch (e) { return "n/a"; }
+          };
+          var tz = "n/a";
+          try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "n/a"; } catch (e) {}
+          var offMin = -new Date().getTimezoneOffset();
+          var offStr = "UTC" + (offMin >= 0 ? "+" : "-") + Math.floor(Math.abs(offMin) / 60) + ":" + String(Math.abs(offMin) % 60).padStart(2, "0");
+          var orient = (window.screen && window.screen.orientation && window.screen.orientation.type) ? window.screen.orientation.type : (window.innerWidth > window.innerHeight ? "landscape" : "portrait");
+          var conn = (navigator.connection && navigator.connection.effectiveType) ? navigator.connection.effectiveType : "hidden/n/a";
+          var isPreview = document.title.indexOf("TEMPORARY SANITIZED PREVIEW") !== -1;
+
+          return [
+            ["User Agent", navigator.userAgent || "n/a"],
+            ["Platform / Vendor", (navigator.platform || "n/a") + " / " + (navigator.vendor || "n/a")],
+            ["Viewport (W x H)", window.innerWidth + " x " + window.innerHeight + " px"],
+            ["Outer Window", window.outerWidth + " x " + window.outerHeight + " px"],
+            ["Screen / Color Depth", (screen ? (screen.width + " x " + screen.height + " (" + screen.colorDepth + "-bit)") : "n/a")],
+            ["Device Pixel Ratio", String(window.devicePixelRatio || 1)],
+            ["Orientation", orient],
+            ["Standalone PWA", (navigator.standalone === true || mq("(display-mode: standalone)") === "yes") ? "yes" : "no"],
+            ["Color Scheme Pref", mq("(prefers-color-scheme: dark)") === "yes" ? "dark" : "light"],
+            ["Reduced Motion Pref", mq("(prefers-reduced-motion: reduce)")],
+            ["More Contrast Pref", mq("(prefers-contrast: more)")],
+            ["Max Touch Points", String(navigator.maxTouchPoints != null ? navigator.maxTouchPoints : "n/a")],
+            ["Language(s)", (navigator.languages && navigator.languages.length ? navigator.languages.join(", ") : (navigator.language || "n/a"))],
+            ["Timezone / Offset", tz + " (" + offStr + ")"],
+            ["Online / Cookies", (navigator.onLine ? "online" : "offline") + " / " + (navigator.cookieEnabled ? "enabled" : "blocked")],
+            ["DNT / GPC Privacy", (navigator.doNotTrack || "n/a") + " / " + (navigator.globalPrivacyControl === true ? "ON" : (navigator.globalPrivacyControl === false ? "OFF" : "n/a"))],
+            ["CPU / RAM (if exposed)", (navigator.hardwareConcurrency || "hidden") + " cores / " + (navigator.deviceMemory ? navigator.deviceMemory + " GB" : "hidden")],
+            ["Connection Type", conn],
+            ["ReeseBrain Storage", lsKeys + " keys (~" + lsBytes + " chars)"],
+            ["Page Mode", isPreview ? "Public Sanitized Preview" : "Private Vault"]
+          ];
+        }
+
+        function renderSafariReadouts() {
+          var rows = collectSafariProfile();
+          ["safari-info-hub-grid", "safari-info-tab-grid"].forEach(function (gid) {
+            var g = document.getElementById(gid);
+            if (!g) return;
+            g.innerHTML = "";
+            rows.forEach(function (pair) {
+              var card = document.createElement("div");
+              card.className = "sf-item";
+              var k = document.createElement("div");
+              k.className = "sf-k";
+              k.textContent = pair[0];
+              var v = document.createElement("div");
+              v.className = "sf-v";
+              v.textContent = pair[1];
+              card.appendChild(k);
+              card.appendChild(v);
+              g.appendChild(card);
+            });
+          });
+        }
+
+        document.addEventListener("click", function (ev) {
+          var t = ev.target;
+          if (!t || !t.closest) return;
+          if (t.closest("[data-sf-refresh]")) {
+            renderSafariReadouts();
+            document.querySelectorAll("[data-sf-msg]").forEach(function (m) {
+              m.textContent = "Refreshed.";
+              setTimeout(function () { m.textContent = ""; }, 1600);
+            });
+          }
+          if (t.closest("[data-sf-copy]")) {
+            var txt = "ReeseBrain v0.2.23 - Safari / Browser Profile (Offline Readout)\n" +
+              collectSafariProfile().map(function (p) { return p[0] + ": " + p[1]; }).join("\n");
+            var done = function () {
+              document.querySelectorAll("[data-sf-msg]").forEach(function (m) {
+                m.textContent = "Copied!";
+                setTimeout(function () { m.textContent = ""; }, 2000);
+              });
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(txt).then(done).catch(function () {
+                var ta = document.createElement("textarea");
+                ta.value = txt; document.body.appendChild(ta); ta.select();
+                try { document.execCommand("copy"); } catch (e) {}
+                document.body.removeChild(ta); done();
+              });
+            } else {
+              var ta2 = document.createElement("textarea");
+              ta2.value = txt; document.body.appendChild(ta2); ta2.select();
+              try { document.execCommand("copy"); } catch (e) {}
+              document.body.removeChild(ta2); done();
+            }
+          }
+        });
+
+        applyFx();
+        syncSplitStatusPill();
+        renderSafariReadouts();
       })();
 
 
