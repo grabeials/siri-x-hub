@@ -2358,7 +2358,6 @@
     }
 
     /* Clear compact FRAME pill inside hero action bar (own top-left row above 2x2 grid) & KPI modal */
-    body.split-preview-on .hero-compact-actions::before,
     body.split-preview-on .kpi-modal-dialog::before {
       content: "FRAME";
       display: inline-block;
@@ -2374,11 +2373,228 @@
       line-height: 1.25;
       box-shadow: 0 0 8px rgba(var(--split-frame-rgb), 0.55);
     }
+    /* Real interactive FRAME pill button (replaces static ::before so tapping opens quick-switcher modal!) */
     body.split-preview-on .hero-compact-actions::before {
+      content: none !important;
+      display: none !important;
+    }
+    .hero-frame-pill-row {
       grid-column: 1 / -1;
-      justify-self: start;
-      align-self: center;
-      margin-bottom: -2px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 6px;
+      margin-bottom: -1px;
+    }
+    .hero-frame-pill-row[hidden] {
+      display: none !important;
+    }
+    .hero-frame-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 24px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--split-frame-pill-bg);
+      border: 1px solid var(--split-frame);
+      color: var(--split-frame-hi);
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      line-height: 1.2;
+      cursor: pointer;
+      box-shadow: 0 0 8px rgba(var(--split-frame-rgb), 0.45);
+      transition: transform 120ms ease, box-shadow 140ms ease, background 140ms ease;
+    }
+    .hero-frame-pill:hover,
+    .hero-frame-pill:focus-visible {
+      transform: translateY(-1px);
+      box-shadow: 0 0 12px rgba(var(--split-frame-rgb), 0.72);
+      outline: none;
+    }
+    .hero-frame-pill .hfp-chev {
+      opacity: 0.85;
+      font-size: 8.5px;
+    }
+
+    /* v0.2.22 Hero Layout Presets */
+    .hero-compact-actions.hc-layout-stacked {
+      grid-template-columns: 1fr !important;
+    }
+    .hero-compact-actions.hc-layout-row {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      overflow-x: auto !important;
+      -webkit-overflow-scrolling: touch;
+      gap: 6px !important;
+      align-items: center;
+    }
+    .hero-compact-actions.hc-layout-row .hero-frame-pill-row {
+      flex: 0 0 auto;
+      margin-bottom: 0;
+    }
+    .hero-compact-actions.hc-layout-row > button {
+      flex: 0 0 auto !important;
+      width: auto !important;
+      padding-left: 10px !important;
+      padding-right: 10px !important;
+    }
+
+    /* v0.2.22 Hero Button Density / Sizing */
+    .hero-compact-actions.hc-density-compact > button {
+      min-height: 36px !important;
+      padding: 5px 5px !important;
+      font-size: 0.66rem !important;
+    }
+    .hero-compact-actions.hc-density-roomy > button {
+      min-height: 52px !important;
+      padding: 10px 8px !important;
+      font-size: 0.76rem !important;
+    }
+
+    /* v0.2.22 Quick-Switcher Floating Modal + Settings Preset Pills */
+    .hc-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      background: rgba(2, 6, 17, 0.78);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .hc-modal-backdrop[hidden] {
+      display: none !important;
+    }
+    .hc-modal-dialog {
+      width: 100%;
+      max-width: 390px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #0a0f1a;
+      border: 2px solid var(--split-frame);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 0 24px rgba(var(--split-frame-rgb), 0.35), 0 18px 42px rgba(0, 0, 0, 0.75);
+      box-sizing: border-box;
+    }
+    .hc-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .hc-modal-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #f8fafc;
+      margin: 0;
+    }
+    .hc-close-btn {
+      min-height: 32px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.40);
+      background: #111827;
+      color: #e2e8f0;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .hc-seg-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin: 6px 0 10px 0;
+    }
+    .hc-seg-btn {
+      min-height: 36px;
+      padding: 5px 6px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.30);
+      background: #0f172a;
+      color: #cbd5e1;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.2;
+    }
+    .hc-seg-btn[aria-pressed="true"] {
+      border-color: var(--split-frame);
+      background: rgba(var(--split-frame-rgb), 0.24);
+      color: #ffffff;
+      box-shadow: 0 0 8px rgba(var(--split-frame-rgb), 0.35);
+    }
+    .hc-toggle-list {
+      display: grid;
+      gap: 6px;
+      margin: 6px 0 10px 0;
+    }
+    .hc-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 9px;
+      border-radius: 9px;
+      background: #060a14;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      font-size: 12px;
+      color: #e2e8f0;
+    }
+    .hc-mini-switch {
+      min-width: 52px;
+      min-height: 28px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.40);
+      background: #1e293b;
+      color: #94a3b8;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .hc-mini-switch[aria-pressed="true"] {
+      border-color: #22d3ee;
+      background: rgba(34, 211, 238, 0.22);
+      color: #a5f3fc;
+    }
+    .hc-jump-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .hc-jump-btn {
+      min-height: 36px;
+      padding: 5px 6px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.34);
+      background: #111827;
+      color: #e2e8f0;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    .hc-reset-btn {
+      width: 100%;
+      min-height: 38px;
+      margin-top: 8px;
+      border-radius: 9px;
+      border: 1px solid rgba(248, 113, 113, 0.55);
+      background: rgba(127, 29, 29, 0.24);
+      color: #fecaca;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     /* PRIVATE DATA - live variable solid glowing border + sheen */
@@ -4184,7 +4400,12 @@
           <div class="stat-value" id="stat-deep" style="color: #fde68a;">6</div>
         </button>
       </div>
-      <div class="hero-compact-actions" aria-label="Header details and drawer controls">
+      <div class="hero-compact-actions" id="hero-compact-actions" aria-label="Header details and drawer controls">
+        <div class="hero-frame-pill-row" id="hero-frame-pill-row">
+          <button type="button" id="btn-frame-pill" class="hero-frame-pill" role="button" aria-label="Customize hero bar layout and Split Map settings" aria-haspopup="dialog" data-live-ignore="true">
+            <span>FRAME</span><span class="hfp-chev" aria-hidden="true">v</span>
+          </button>
+        </div>
         <button type="button" id="btn-toggle-header-details" class="hero-details-pill" aria-expanded="false" aria-controls="header-details-wrap" data-live-ignore="true">
           <span class="hero-details-chev" aria-hidden="true">&gt;</span>
           <span class="hero-details-lbl">Header Details</span>
@@ -4224,6 +4445,40 @@
     </header>
   <div class="kpi-modal-backdrop" id="kpi-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="kpi-modal-title">
     <div class="kpi-modal-dialog" id="kpi-modal-dialog"></div>
+  </div>
+  <div class="hc-modal-backdrop" id="hero-quick-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="hero-quick-modal-title">
+    <div class="hc-modal-dialog" id="hero-quick-modal-dialog">
+      <div class="hc-modal-head">
+        <h3 class="hc-modal-title" id="hero-quick-modal-title">Hero Bar &amp; Split Map Quick Settings</h3>
+        <button type="button" class="hc-close-btn" id="hc-modal-close">Done</button>
+      </div>
+      <div style="font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:0.04em;">Layout Preset</div>
+      <div class="hc-seg-row" data-hc-group="layout">
+        <button type="button" class="hc-seg-btn" data-hc-layout="grid2x2" aria-pressed="true">2x2 Grid</button>
+        <button type="button" class="hc-seg-btn" data-hc-layout="stacked" aria-pressed="false">Stacked</button>
+        <button type="button" class="hc-seg-btn" data-hc-layout="row" aria-pressed="false">Single Row</button>
+      </div>
+      <div style="font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:0.04em;">Button Density</div>
+      <div class="hc-seg-row" data-hc-group="density">
+        <button type="button" class="hc-seg-btn" data-hc-density="compact" aria-pressed="false">Compact</button>
+        <button type="button" class="hc-seg-btn" data-hc-density="normal" aria-pressed="true">Normal</button>
+        <button type="button" class="hc-seg-btn" data-hc-density="roomy" aria-pressed="false">Roomy</button>
+      </div>
+      <div style="font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:0.04em;">Show / Hide Controls</div>
+      <div class="hc-toggle-list">
+        <div class="hc-toggle-row"><span>Header Details</span><button type="button" class="hc-mini-switch" data-hc-vis="header" aria-pressed="true">ON</button></div>
+        <div class="hc-toggle-row"><span>Expand All</span><button type="button" class="hc-mini-switch" data-hc-vis="expand" aria-pressed="true">ON</button></div>
+        <div class="hc-toggle-row"><span>Split Map Toggle</span><button type="button" class="hc-mini-switch" data-hc-vis="splitToggle" aria-pressed="true">ON</button></div>
+        <div class="hc-toggle-row"><span>Open Split Map</span><button type="button" class="hc-mini-switch" data-hc-vis="splitTab" aria-pressed="true">ON</button></div>
+        <div class="hc-toggle-row"><span>FRAME Pill</span><button type="button" class="hc-mini-switch" data-hc-vis="framePill" aria-pressed="true">ON</button></div>
+      </div>
+      <div class="hc-jump-row">
+        <button type="button" class="hc-jump-btn" data-hc-jump="settings">Settings</button>
+        <button type="button" class="hc-jump-btn" data-hc-jump="splitmap">Split Map</button>
+        <button type="button" class="hc-jump-btn" data-hc-jump="info">Info Tab</button>
+      </div>
+      <button type="button" class="hc-reset-btn" data-hc-reset="true">Reset Layout &amp; Controls</button>
+    </div>
   </div>
 
 
@@ -4944,6 +5199,34 @@
           </div>
         </div>
 
+        <div class="guide-card" id="info-customize-splitmap">
+          <h2>How to Change Hero Controls &amp; Split Map</h2>
+          <div class="step-item">
+            <div class="step-num">1. Tap the Small FRAME Pill (Fastest Way)</div>
+            <p>
+              Tap the small <strong>FRAME v</strong> pill directly above the 2x2 hero bar to open a compact floating quick-switcher popup. Switch between <strong>2x2 Grid</strong>, <strong>Stacked</strong>, and <strong>Single Row</strong>, pick <strong>Compact / Normal / Roomy</strong> density, toggle individual buttons, jump straight to <strong>Settings</strong> / <strong>Split Map</strong> / <strong>Info</strong>, or reset defaults.
+            </p>
+          </div>
+          <div class="step-item">
+            <div class="step-num">2. Full Settings Tab Controls</div>
+            <p>
+              Open <strong>Settings &gt; Hero Control Bar &amp; Split Map Layout</strong> for the exact same layout presets, button sizing selector, individual show/hide switches (including restoring the <strong>FRAME</strong> pill if you hid it), and <strong>Reset Layout &amp; Controls</strong> (persisted in <code>reesebrain_hero_controls_v1</code>).
+            </p>
+          </div>
+          <div class="step-item">
+            <div class="step-num">3. Live Split Map Colors &amp; Change Receipt</div>
+            <p>
+              Tap <strong>Split Map: ON / OFF</strong> right in the hero bar to toggle the preview overlay (<code>reesebrain_split_preview_v1</code>), or tap <strong>Open Split Map</strong> (<strong>Guides (3) &gt; Split Map</strong>) to edit <code>--split-frame</code> and <code>--split-data</code> colors with 6 neon presets each (<code>reesebrain_split_colors_v1</code>) and copy the live <strong>Change Code / Receipt</strong> (<code>SM-XXXXXX-YYYYYY</code>) into Notion or chat.
+            </p>
+          </div>
+          <div class="step-item">
+            <div class="step-num">4. FRAME vs DATA &amp; Where Real Changes Go</div>
+            <p>
+              Layout, button labels, colors, and animations belong to the shared <strong>FRAME</strong> template, while actual memories, counts, dates, and logs live in the private <strong>DATA</strong> block. The public <code>ReeseBrain-Preview.html</code> is a read-only sanitized copy (placeholder items, zero private data), so real changes always go in the private <code>ReeseBrain.html</code> inside Google Drive / <code>private-repo-redacted</code> (or by asking to update it) before the preview is regenerated.
+            </p>
+          </div>
+        </div>
+
         <div class="guide-card">
           <h2>Drive &amp; HTML Quick Links</h2>
           <ul class="link-list">
@@ -5064,6 +5347,20 @@
           </p>
 
           <div class="log-entry">
+              <div class="log-head">
+                <span class="log-title">ReeseBrain.html v0.2.22 (Final) - Tappable FRAME Pill &amp; Multi-Way Hero Settings</span>
+                <span class="status-badge status-Live">Live</span>
+              </div>
+              <p class="log-body">Made the small <strong>FRAME v</strong> pill directly tappable to open a floating quick-switcher popup (layout presets, button density, show/hide switches, jumps to Settings / Split Map / Info, and reset). Added matching two-way synced controls inside <strong>Settings &gt; Hero Control Bar &amp; Split Map Layout</strong> (persisted in <code>reesebrain_hero_controls_v1</code>) and documented every method inside the <strong>Info</strong> tab.</p>
+            </div>
+            <div class="log-entry">
+              <div class="log-head">
+                <span class="log-title">ReeseBrain.html v0.2.22 (Info Tab Guide) - How to Change Hero Controls &amp; Split Map</span>
+                <span class="status-badge status-Live">Live</span>
+              </div>
+              <p class="log-body">Added a concise plain-English <strong>How to Change Hero Controls &amp; Split Map</strong> card inside the <strong>Info</strong> tab covering Split Map ON/OFF toggling, <code>Guides (3) &gt; Split Map</code> live color pickers (<code>--split-frame</code> / <code>--split-data</code>) and Change Receipt/Code copying, Header Details &amp; Drawer controls, <code>FRAME</code> vs <code>DATA</code> separation, and editing private <code>ReeseBrain.html</code> vs the read-only sanitized public preview.</p>
+            </div>
+            <div class="log-entry">
               <div class="log-head">
                 <span class="log-title">ReeseBrain.html v0.2.22 - Symmetrical 2x2 Hero Control Grid</span>
                 <span class="status-badge status-Live">Live</span>
@@ -6132,6 +6429,36 @@
           <p class="subtitle" style="margin-bottom: 12px;">
             Every toggle and slider updates live CSS/JS state immediately and saves safely to device localStorage (inside try/catch).
           </p>
+
+          <div class="setting-group" id="setting-group-hero-controls">
+            <h3>Hero Control Bar &amp; Split Map Layout</h3>
+            <p class="setting-desc" style="margin:0 0 8px 0;">Multiple ways to change it: use these controls, tap the small <strong>FRAME</strong> pill above the 2x2 bar for the floating quick-switcher, or jump to <strong>Guides (3) &gt; Split Map</strong> for live colors. Saved in <code>reesebrain_hero_controls_v1</code>.</p>
+            <div style="font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:0.04em;">Layout Preset</div>
+            <div class="hc-seg-row" data-hc-group="layout">
+              <button type="button" class="hc-seg-btn" data-hc-layout="grid2x2" aria-pressed="true">2x2 Grid</button>
+              <button type="button" class="hc-seg-btn" data-hc-layout="stacked" aria-pressed="false">Stacked</button>
+              <button type="button" class="hc-seg-btn" data-hc-layout="row" aria-pressed="false">Single Row</button>
+            </div>
+            <div style="font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:0.04em;">Button Sizing / Density</div>
+            <div class="hc-seg-row" data-hc-group="density">
+              <button type="button" class="hc-seg-btn" data-hc-density="compact" aria-pressed="false">Compact</button>
+              <button type="button" class="hc-seg-btn" data-hc-density="normal" aria-pressed="true">Normal</button>
+              <button type="button" class="hc-seg-btn" data-hc-density="roomy" aria-pressed="false">Roomy</button>
+            </div>
+            <div class="hc-toggle-list">
+              <div class="hc-toggle-row"><span>Show Header Details Button</span><button type="button" class="hc-mini-switch" data-hc-vis="header" aria-pressed="true">ON</button></div>
+              <div class="hc-toggle-row"><span>Show Expand All Button</span><button type="button" class="hc-mini-switch" data-hc-vis="expand" aria-pressed="true">ON</button></div>
+              <div class="hc-toggle-row"><span>Show Split Map Toggle</span><button type="button" class="hc-mini-switch" data-hc-vis="splitToggle" aria-pressed="true">ON</button></div>
+              <div class="hc-toggle-row"><span>Show Open Split Map Button</span><button type="button" class="hc-mini-switch" data-hc-vis="splitTab" aria-pressed="true">ON</button></div>
+              <div class="hc-toggle-row"><span>Show FRAME Pill (Quick-Switcher)</span><button type="button" class="hc-mini-switch" data-hc-vis="framePill" aria-pressed="true">ON</button></div>
+            </div>
+            <div class="hc-jump-row">
+              <button type="button" class="hc-jump-btn" data-hc-jump="splitmap">Split Map Tab</button>
+              <button type="button" class="hc-jump-btn" data-hc-jump="info">Info Guide</button>
+              <button type="button" class="hc-jump-btn" id="btn-set-open-frame-modal">Open Quick Pill</button>
+            </div>
+            <button type="button" class="hc-reset-btn" data-hc-reset="true">Reset Layout &amp; Controls</button>
+          </div>
 
           <div class="setting-group">
             <h3>Audio (Procedural Web Audio)</h3>
@@ -9310,6 +9637,162 @@
 
         scheduleMeasure(60);
         setTimeout(measureAll, 320);
+      })();
+
+
+      /* === v0.2.22 Hero Control Bar Customizer + Tappable FRAME Pill Quick-Switcher === */
+      (function initHeroControlsCustomizer() {
+        var HC_KEY = "reesebrain_hero_controls_v1";
+        var DEFAULTS = {
+          layout: "grid2x2",
+          density: "normal",
+          vis: {
+            header: true,
+            expand: true,
+            splitToggle: true,
+            splitTab: true,
+            framePill: true
+          }
+        };
+
+        var state = {
+          layout: DEFAULTS.layout,
+          density: DEFAULTS.density,
+          vis: {
+            header: true,
+            expand: true,
+            splitToggle: true,
+            splitTab: true,
+            framePill: true
+          }
+        };
+
+        try {
+          var raw = window.localStorage.getItem(HC_KEY);
+          if (raw) {
+            var p = JSON.parse(raw);
+            if (p && (p.layout === "grid2x2" || p.layout === "stacked" || p.layout === "row")) state.layout = p.layout;
+            if (p && (p.density === "compact" || p.density === "normal" || p.density === "roomy")) state.density = p.density;
+            if (p && p.vis && typeof p.vis === "object") {
+              ["header", "expand", "splitToggle", "splitTab", "framePill"].forEach(function (k) {
+                if (typeof p.vis[k] === "boolean") state.vis[k] = p.vis[k];
+              });
+            }
+          }
+        } catch (e) {}
+
+        function save() {
+          try { window.localStorage.setItem(HC_KEY, JSON.stringify(state)); } catch (e) {}
+        }
+
+        var bar = document.getElementById("hero-compact-actions");
+        var pillRow = document.getElementById("hero-frame-pill-row");
+        var pillBtn = document.getElementById("btn-frame-pill");
+        var modal = document.getElementById("hero-quick-modal-backdrop");
+        var closeBtn = document.getElementById("hc-modal-close");
+        var btnHeader = document.getElementById("btn-toggle-header-details");
+        var btnExpand = document.getElementById("btn-toggle-all-drawers");
+        var btnSplitToggle = document.getElementById("btn-toggle-split-preview");
+        var btnSplitTab = document.getElementById("btn-jump-split-map-tab");
+
+        function apply() {
+          if (bar) {
+            bar.classList.remove("hc-layout-grid2x2", "hc-layout-stacked", "hc-layout-row");
+            bar.classList.remove("hc-density-compact", "hc-density-normal", "hc-density-roomy");
+            bar.classList.add("hc-layout-" + state.layout);
+            bar.classList.add("hc-density-" + state.density);
+          }
+          if (pillRow) pillRow.hidden = !state.vis.framePill;
+          if (btnHeader) btnHeader.hidden = !state.vis.header;
+          if (btnExpand) btnExpand.hidden = !state.vis.expand;
+          if (btnSplitToggle) btnSplitToggle.hidden = !state.vis.splitToggle;
+          if (btnSplitTab) btnSplitTab.hidden = !state.vis.splitTab;
+
+          var layoutBtns = document.querySelectorAll("[data-hc-layout]");
+          for (var i = 0; i < layoutBtns.length; i++) {
+            layoutBtns[i].setAttribute("aria-pressed", layoutBtns[i].getAttribute("data-hc-layout") === state.layout ? "true" : "false");
+          }
+          var densBtns = document.querySelectorAll("[data-hc-density]");
+          for (var j = 0; j < densBtns.length; j++) {
+            densBtns[j].setAttribute("aria-pressed", densBtns[j].getAttribute("data-hc-density") === state.density ? "true" : "false");
+          }
+          var visBtns = document.querySelectorAll("[data-hc-vis]");
+          for (var k = 0; k < visBtns.length; k++) {
+            var key = visBtns[k].getAttribute("data-hc-vis");
+            var on = !!state.vis[key];
+            visBtns[k].setAttribute("aria-pressed", on ? "true" : "false");
+            visBtns[k].textContent = on ? "ON" : "OFF";
+          }
+        }
+
+        function openModal() {
+          if (modal) modal.hidden = false;
+        }
+        function closeModal() {
+          if (modal) modal.hidden = true;
+        }
+
+        if (pillBtn) pillBtn.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          openModal();
+        });
+        var openFromSet = document.getElementById("btn-set-open-frame-modal");
+        if (openFromSet) openFromSet.addEventListener("click", openModal);
+        if (closeBtn) closeBtn.addEventListener("click", closeModal);
+        if (modal) {
+          modal.addEventListener("click", function (ev) {
+            if (ev.target === modal) closeModal();
+          });
+        }
+        document.addEventListener("keydown", function (ev) {
+          if (ev.key === "Escape" && modal && !modal.hidden) closeModal();
+        });
+
+        document.addEventListener("click", function (ev) {
+          var t = ev.target;
+          if (!t || !t.closest) return;
+
+          var lb = t.closest("[data-hc-layout]");
+          if (lb) {
+            state.layout = lb.getAttribute("data-hc-layout");
+            save(); apply(); return;
+          }
+          var db = t.closest("[data-hc-density]");
+          if (db) {
+            state.density = db.getAttribute("data-hc-density");
+            save(); apply(); return;
+          }
+          var vb = t.closest("[data-hc-vis]");
+          if (vb) {
+            var key = vb.getAttribute("data-hc-vis");
+            state.vis[key] = !state.vis[key];
+            save(); apply(); return;
+          }
+          var rb = t.closest("[data-hc-reset]");
+          if (rb) {
+            state.layout = DEFAULTS.layout;
+            state.density = DEFAULTS.density;
+            state.vis = { header: true, expand: true, splitToggle: true, splitTab: true, framePill: true };
+            save(); apply(); return;
+          }
+          var jb = t.closest("[data-hc-jump]");
+          if (jb) {
+            var dest = jb.getAttribute("data-hc-jump");
+            closeModal();
+            if (dest === "splitmap" && typeof window.openReeseGuidesSubtab === "function") {
+              window.openReeseGuidesSubtab("splitmap");
+            } else if (dest === "settings") {
+              var stTab = document.getElementById("tab-settings");
+              if (stTab) stTab.click();
+            } else if (dest === "info") {
+              var inTab = document.getElementById("tab-info");
+              if (inTab) inTab.click();
+            }
+          }
+        });
+
+        apply();
       })();
 
 
