@@ -5426,6 +5426,391 @@
       border-top: 1px solid rgba(148, 163, 184, 0.18);
     }
 
+  
+    /* === v0.2.31 Live FRAME <-> DATA Layer Overrides + Master Map Backdoor === */
+    body.split-preview-on [data-rb-layer-override="frame"] {
+      border-color: rgba(var(--split-frame-rgb, 129, 140, 248), 0.90) !important;
+      outline: 1.5px solid rgba(var(--split-frame-rgb, 129, 140, 248), calc(0.85 * var(--fx-frame, 1))) !important;
+      outline-offset: 1px;
+      box-shadow: inset 0 0 0 1px rgba(var(--split-frame-rgb, 129, 140, 248), calc(0.65 * var(--fx-frame, 1))), 0 0 14px rgba(var(--split-frame-rgb, 129, 140, 248), calc(0.42 * var(--fx-frame, 1))) !important;
+    }
+    body.split-preview-on [data-rb-layer-override="data"] {
+      border-color: rgba(var(--split-data-rgb, 244, 114, 182), 0.90) !important;
+      outline: 1.5px solid rgba(var(--split-data-rgb, 244, 114, 182), calc(0.85 * var(--fx-data, 1))) !important;
+      outline-offset: 1px;
+      box-shadow: inset 0 0 0 1px rgba(var(--split-data-rgb, 244, 114, 182), calc(0.65 * var(--fx-data, 1))), 0 0 14px rgba(var(--split-data-rgb, 244, 114, 182), calc(0.42 * var(--fx-data, 1))) !important;
+    }
+    .rb-fd-pill-swapped {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .rb-fd-layer-box {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.30);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .rb-fd-target-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+      min-width: 0;
+    }
+    .rb-fd-target-name {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #f8fafc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .rb-fd-status-chip {
+      font-family: var(--mono, ui-monospace, monospace);
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      flex-shrink: 0;
+      background: rgba(100, 116, 139, 0.25);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+    .rb-fd-status-chip.is-swapped {
+      background: rgba(251, 191, 36, 0.18);
+      color: #fde68a;
+      border-color: rgba(251, 191, 36, 0.55);
+    }
+    .rb-fd-swap-seg {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .rb-fd-swap-btn {
+      appearance: none;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(15, 23, 42, 0.75);
+      color: #cbd5e1;
+      border-radius: 10px;
+      padding: 8px 6px;
+      font-family: var(--mono, ui-monospace, monospace);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: all 120ms ease;
+    }
+    .rb-fd-swap-btn.is-active-frame {
+      background: rgba(var(--split-frame-rgb, 129, 140, 248), 0.28);
+      border-color: rgba(var(--split-frame-rgb, 129, 140, 248), 0.92);
+      color: #e0e7ff;
+      box-shadow: 0 0 10px rgba(var(--split-frame-rgb, 129, 140, 248), 0.38);
+    }
+    .rb-fd-swap-btn.is-active-data {
+      background: rgba(var(--split-data-rgb, 244, 114, 182), 0.28);
+      border-color: rgba(var(--split-data-rgb, 244, 114, 182), 0.92);
+      color: #fce7f3;
+      box-shadow: 0 0 10px rgba(var(--split-data-rgb, 244, 114, 182), 0.38);
+    }
+    .rb-fd-reset-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .rb-fd-mini-btn {
+      appearance: none;
+      border: 1px solid rgba(148, 163, 184, 0.30);
+      background: rgba(30, 41, 59, 0.65);
+      color: #cbd5e1;
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .rb-fd-mini-btn:hover {
+      background: rgba(51, 65, 85, 0.85);
+      color: #fff;
+    }
+
+    /* Master Map / Backdoor Single-Tab Vertical List */
+    .rb-mm-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 10060;
+      background: rgba(2, 6, 17, 0.86);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      box-sizing: border-box;
+    }
+    .rb-mm-backdrop[hidden] {
+      display: none !important;
+    }
+    .rb-mm-dialog {
+      width: 100%;
+      max-width: 440px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      background: #060a14;
+      border: 1.5px solid rgba(34, 211, 238, 0.55);
+      border-radius: 18px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.78), 0 0 28px rgba(34, 211, 238, 0.16);
+      color: #e2e8f0;
+      font-family: var(--sans, system-ui, sans-serif);
+      overflow: hidden;
+      box-sizing: border-box;
+    }
+    .rb-mm-head {
+      padding: 12px 12px 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+      background: rgba(11, 18, 32, 0.92);
+      flex-shrink: 0;
+    }
+    .rb-mm-head-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .rb-mm-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #f8fafc;
+      letter-spacing: 0.01em;
+      margin: 0;
+    }
+    .rb-mm-sub {
+      font-size: 10.5px;
+      color: #94a3b8;
+      margin: 2px 0 0;
+    }
+    .rb-mm-search {
+      width: 100%;
+      box-sizing: border-box;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      background: rgba(2, 6, 17, 0.85);
+      color: #f8fafc;
+      padding: 8px 10px;
+      font-size: 12px;
+      outline: none;
+      margin-bottom: 8px;
+    }
+    .rb-mm-search:focus {
+      border-color: rgba(34, 211, 238, 0.78);
+      box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.18);
+    }
+    .rb-mm-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+    .rb-mm-chip {
+      appearance: none;
+      border: 1px solid rgba(148, 163, 184, 0.30);
+      background: rgba(15, 23, 42, 0.72);
+      color: #cbd5e1;
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .rb-mm-chip.is-active {
+      background: rgba(34, 211, 238, 0.22);
+      border-color: rgba(34, 211, 238, 0.82);
+      color: #cffafe;
+    }
+    .rb-mm-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .rb-mm-counts {
+      font-family: var(--mono, ui-monospace, monospace);
+      font-size: 10px;
+      color: #94a3b8;
+    }
+    .rb-mm-meta-actions {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+    .rb-mm-link-btn {
+      appearance: none;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(30, 41, 59, 0.6);
+      color: #cbd5e1;
+      border-radius: 7px;
+      padding: 4px 7px;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .rb-mm-link-btn:hover {
+      background: rgba(51, 65, 85, 0.85);
+      color: #fff;
+    }
+    .rb-mm-list {
+      padding: 8px 10px 14px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex: 1 1 auto;
+      box-sizing: border-box;
+    }
+    .rb-mm-row {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.20);
+      border-radius: 12px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      box-sizing: border-box;
+      min-width: 0;
+    }
+    .rb-mm-row.is-swapped {
+      border-color: rgba(251, 191, 36, 0.52);
+    }
+    .rb-mm-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      min-width: 0;
+    }
+    .rb-mm-row-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #f8fafc;
+      line-height: 1.3;
+      min-width: 0;
+      word-break: break-word;
+    }
+    .rb-mm-badges {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+    .rb-mm-tag {
+      font-family: var(--mono, ui-monospace, monospace);
+      font-size: 8.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 5px;
+      border-radius: 6px;
+      background: rgba(51, 65, 85, 0.70);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+    }
+    .rb-mm-lock {
+      font-family: var(--mono, ui-monospace, monospace);
+      font-size: 8.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 2px 5px;
+      border-radius: 6px;
+      letter-spacing: 0.04em;
+    }
+    .rb-mm-lock.is-locked {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.48);
+    }
+    .rb-mm-lock.is-open {
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .rb-mm-swapped-tag {
+      font-family: var(--mono, ui-monospace, monospace);
+      font-size: 8.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 2px 5px;
+      border-radius: 6px;
+      background: rgba(251, 191, 36, 0.20);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.55);
+    }
+    .rb-mm-row-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      min-width: 0;
+    }
+    .rb-mm-seg {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      flex-shrink: 0;
+    }
+    .rb-mm-seg-btn {
+      appearance: none;
+      border: 0;
+      background: rgba(15, 23, 42, 0.85);
+      color: #94a3b8;
+      font-family: var(--mono, ui-monospace, monospace);
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 5px 9px;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+    }
+    .rb-mm-seg-btn.is-on-frame {
+      background: rgba(var(--split-frame-rgb, 129, 140, 248), 0.32);
+      color: #e0e7ff;
+    }
+    .rb-mm-seg-btn.is-on-data {
+      background: rgba(var(--split-data-rgb, 244, 114, 182), 0.32);
+      color: #fce7f3;
+    }
+    .rb-mm-jump-btn {
+      appearance: none;
+      border: 1px solid rgba(34, 211, 238, 0.65);
+      background: rgba(34, 211, 238, 0.16);
+      color: #cffafe;
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .rb-mm-jump-btn:hover {
+      background: rgba(34, 211, 238, 0.28);
+    }
+    .rb-mm-empty {
+      text-align: center;
+      color: #94a3b8;
+      font-size: 12px;
+      padding: 20px 10px;
+    }
+
   </style>
 </head>
 <body class="gate-locked split-preview-on">
@@ -6798,6 +7183,13 @@
             Verified state updates across Agent Reeses memories, Google Drive ReeseBrain folders, private GitHub sync, and Bridge Part 18 parity (Parts 1-17 sealed).
           </p>
 
+          <div class="log-entry">
+              <div class="log-head">
+                <span class="log-title">ReeseBrain.html v0.2.31 - Live FRAME/DATA Swap &amp; Master Map Backdoor</span>
+                <span class="status-badge status-Live">Live</span>
+              </div>
+              <p class="log-body">Added reversible live <strong>FRAME &lt;-&gt; DATA</strong> layer swapping persisted in <code>localStorage</code> (<code>reesebrain_layer_overrides_v1</code>) right at the top of the quick-swap popup, immediately flipping pill label, badge styling, Split Map border color (indigo &lt;-&gt; magenta), and popup mode with zero reload plus <code>Reset This Item</code> and <code>Reset All Overrides</code>. Rewired tapping any Minecraft-style splash joke (<code>#mc-splash-text</code>) to open the new single-tab vertical <strong>Master Map (Backdoor)</strong> listing every tagged/navigable item (Nav, Hero, KPI, Drawer, Settings, Info) with lock badge, search, filter chips (<code>All</code>, <code>FRAME</code>, <code>DATA</code>, <code>Locked</code>, <code>Swapped</code>), one-tap <code>Jump</code>, inline <code>FRAME | DATA</code> switch, <code>Reset All Swaps</code>, and a link to <code>5 Ways / Settings Hub</code>. Preserved all 102 splash jokes (incl. <code>ENTER</code> &amp; <code>102</code>) and closed-by-default drawers.</p>
+            </div>
           <div class="log-entry">
               <div class="log-head">
                 <span class="log-title">ReeseBrain.html v0.2.30 - Directly Tappable FRAME &amp; DATA Pills + Quick-Swap Popup</span>
@@ -13017,6 +13409,22 @@
         <button type="button" class="hc-close-btn" id="rb-fd-close">Done</button>
       </div>
 
+      <div class="rb-fd-layer-box" id="rb-fd-layer-box">
+        <div class="rb-fd-target-row">
+          <div class="rb-fd-target-name" id="rb-fd-target-name">Selected Item</div>
+          <span class="rb-fd-status-chip" id="rb-fd-override-status">DEFAULT</span>
+        </div>
+        <div class="rb-fd-label" style="margin-bottom:5px;"><span>Switch Layer: FRAME &lt;-&gt; DATA</span></div>
+        <div class="rb-fd-swap-seg">
+          <button type="button" class="rb-fd-swap-btn" id="rb-fd-btn-set-frame" data-fd-set-layer="frame">FRAME (Shared UI)</button>
+          <button type="button" class="rb-fd-swap-btn" id="rb-fd-btn-set-data" data-fd-set-layer="data">DATA (Isolated)</button>
+        </div>
+        <div class="rb-fd-reset-row">
+          <button type="button" class="rb-fd-mini-btn" id="rb-fd-reset-one">Reset This Item</button>
+          <button type="button" class="rb-fd-mini-btn" id="rb-fd-reset-all">Reset All Overrides</button>
+        </div>
+      </div>
+
       <div class="rb-fd-group">
         <div class="rb-switch-card" style="padding:0;background:transparent;border:0;">
           <div class="rb-switch-copy">
@@ -13203,7 +13611,7 @@
         ev.preventDefault();
         ev.stopPropagation();
         if (typeof ev.stopImmediatePropagation === "function") ev.stopImmediatePropagation();
-        openFdPopup(pill.getAttribute("data-fd-kind") || "frame");
+        { var _rbk = pill.getAttribute("data-rb-layer-key") || ""; var _rbp = pill.closest && pill.closest("[data-rb-layer-key]"); if (!_rbk && _rbp) _rbk = _rbp.getAttribute("data-rb-layer-key") || ""; window.rbOpenFdPopup(pill.getAttribute("data-fd-kind") || "frame", _rbk); }
       }, true);
 
       document.addEventListener("keydown", function (ev) {
@@ -13212,7 +13620,7 @@
         if (!pill) return;
         ev.preventDefault();
         ev.stopPropagation();
-        if (isTappable()) openFdPopup(pill.getAttribute("data-fd-kind") || "frame");
+        if (isTappable()) { var _rbk = pill.getAttribute("data-rb-layer-key") || ""; var _rbp = pill.closest && pill.closest("[data-rb-layer-key]"); if (!_rbk && _rbp) _rbk = _rbp.getAttribute("data-rb-layer-key") || ""; window.rbOpenFdPopup(pill.getAttribute("data-fd-kind") || "frame", _rbk); }
       }, true);
 
       // Direct #rb-sw-fd-popup switch wired to the real Split Map toggle
@@ -13334,6 +13742,601 @@
       setTappable(isTappable());
       // Observe dynamically added drawer cards so new items also receive real tappable pills
       setTimeout(injectRealFdPills, 250);
+    })();
+  </script>
+
+
+  <div id="rb-master-map-backdrop" class="rb-mm-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="rb-mm-title">
+    <div class="rb-mm-dialog" id="rb-master-map-dialog">
+      <div class="rb-mm-head">
+        <div class="rb-mm-head-top">
+          <div>
+            <h2 class="rb-mm-title" id="rb-mm-title">Master Map (Backdoor)</h2>
+            <p class="rb-mm-sub">Single-tab list of all items with locks, Jump, and live FRAME | DATA switch</p>
+          </div>
+          <button type="button" class="hc-close-btn" id="rb-mm-close">Done</button>
+        </div>
+        <input type="search" id="rb-mm-search" class="rb-mm-search" placeholder="Search tabs, KPIs, drawers, settings, guides..." aria-label="Search Master Map items">
+        <div class="rb-mm-filters" id="rb-mm-filters">
+          <button type="button" class="rb-mm-chip is-active" data-mm-filter="all">All</button>
+          <button type="button" class="rb-mm-chip" data-mm-filter="frame">FRAME</button>
+          <button type="button" class="rb-mm-chip" data-mm-filter="data">DATA</button>
+          <button type="button" class="rb-mm-chip" data-mm-filter="locked">Locked</button>
+          <button type="button" class="rb-mm-chip" data-mm-filter="swapped">Swapped</button>
+        </div>
+        <div class="rb-mm-meta-bar">
+          <div class="rb-mm-counts" id="rb-mm-counts">0 items</div>
+          <div class="rb-mm-meta-actions">
+            <button type="button" class="rb-mm-link-btn" id="rb-mm-reset-all">Reset All Swaps</button>
+            <button type="button" class="rb-mm-link-btn" id="rb-mm-open-hub">5 Ways / Settings Hub</button>
+          </div>
+        </div>
+      </div>
+      <div class="rb-mm-list" id="rb-mm-list"></div>
+    </div>
+  </div>
+
+
+  <script>
+    (function () {
+      var KEY_OVERRIDES = "reesebrain_layer_overrides_v1";
+      var activeTargetKey = null;
+      var mmFilter = "all";
+      var mmQuery = "";
+      var mmCatalog = [];
+
+      function loadOverrides() {
+        try {
+          var raw = window.localStorage.getItem(KEY_OVERRIDES);
+          if (!raw) return {};
+          var parsed = JSON.parse(raw);
+          return parsed && typeof parsed === "object" ? parsed : {};
+        } catch (e) { return {}; }
+      }
+      function saveOverrides(map) {
+        try { window.localStorage.setItem(KEY_OVERRIDES, JSON.stringify(map || {})); } catch (e) {}
+      }
+      function slugify(s) {
+        return String(s || "item").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 32) || "item";
+      }
+      function cleanLabel(el, fallback) {
+        if (!el) return fallback || "Item";
+        var clone = el.cloneNode(true);
+        clone.querySelectorAll(".rb-live-fd-pill, .rb-pill-lock, .rb-lock-badge, .lock-badge, svg").forEach(function (n) {
+          if (n.parentNode) n.parentNode.removeChild(n);
+        });
+        var t = (clone.textContent || "").replace(/\s+/g, " ").trim();
+        if (!t) t = fallback || "Item";
+        return t.length > 64 ? t.slice(0, 61) + "..." : t;
+      }
+      function showToast(msg) {
+        if (typeof window.rbShowToast === "function") {
+          window.rbShowToast(msg, "info");
+          return;
+        }
+        var existing = document.getElementById("rb-v31-toast");
+        if (!existing) {
+          existing = document.createElement("div");
+          existing.id = "rb-v31-toast";
+          existing.style.cssText = "position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:10090;background:#0f172a;color:#e0f2fe;border:1px solid rgba(34,211,238,0.65);border-radius:999px;padding:8px 14px;font:700 11.5px system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,0.65);max-width:90vw;text-align:center;transition:opacity 180ms ease;pointer-events:none;";
+          document.body.appendChild(existing);
+        }
+        existing.textContent = msg;
+        existing.style.opacity = "1";
+        clearTimeout(existing._tm);
+        existing._tm = setTimeout(function () { existing.style.opacity = "0"; }, 2200);
+      }
+
+      function detectLocked(el) {
+        if (!el) return false;
+        if (el.getAttribute && el.getAttribute("data-lock") === "true") return true;
+        if (el.getAttribute && el.getAttribute("data-locked") === "true") return true;
+        if (el.classList && (el.classList.contains("is-locked") || el.classList.contains("rb-locked"))) return true;
+        if (el.querySelector && el.querySelector(".rb-lock, .rb-lock-badge, .lock-badge, [data-lock='true'], [aria-label*='locked' i], [title*='locked' i]")) {
+          var lk = el.querySelector(".rb-lock, .rb-lock-badge, .lock-badge, [data-lock='true'], [aria-label*='locked' i], [title*='locked' i]");
+          var txt = (lk.textContent || "").toLowerCase();
+          if (txt.indexOf("unlock") !== -1 || txt.indexOf("open") !== -1) return false;
+          return true;
+        }
+        return false;
+      }
+
+      function buildCatalog() {
+        var items = [];
+        var seen = {};
+        function addItem(opts) {
+          if (!opts || !opts.key || seen[opts.key]) return;
+          seen[opts.key] = true;
+          items.push(opts);
+        }
+
+        // 1. Nav tabs
+        document.querySelectorAll("#main-nav-tabs .tab-btn").forEach(function (btn, idx) {
+          if (btn.id === "btn-toggle-nav-tabs") return;
+          var key = btn.getAttribute("data-rb-layer-key") || ("nav-" + (btn.id || btn.getAttribute("data-tab") || slugify(cleanLabel(btn, "tab-" + idx)) + "-" + idx));
+          btn.setAttribute("data-rb-layer-key", key);
+          btn.setAttribute("data-rb-default-layer", "frame");
+          var pill = btn.querySelector(".rb-live-fd-pill");
+          if (pill) {
+            pill.setAttribute("data-rb-layer-key", key);
+            pill.setAttribute("data-rb-default-layer", "frame");
+          }
+          addItem({
+            key: key,
+            title: cleanLabel(btn, "Tab " + (idx + 1)),
+            group: "Nav",
+            defaultLayer: "frame",
+            locked: detectLocked(btn),
+            el: btn,
+            targetEl: btn,
+            tabId: btn.getAttribute("data-tab") || ""
+          });
+        });
+
+        // 2. Hero dock controls
+        document.querySelectorAll("#btn-open-settings-hub, #hgs-five-ways-pill, #btn-header-menu, #btn-toggle-nav-tabs").forEach(function (btn, idx) {
+          var key = btn.getAttribute("data-rb-layer-key") || ("hero-" + (btn.id || idx));
+          btn.setAttribute("data-rb-layer-key", key);
+          btn.setAttribute("data-rb-default-layer", "frame");
+          addItem({
+            key: key,
+            title: cleanLabel(btn, btn.id || "Hero Control " + (idx + 1)),
+            group: "Hero",
+            defaultLayer: "frame",
+            locked: detectLocked(btn),
+            el: btn,
+            targetEl: btn,
+            tabId: ""
+          });
+        });
+
+        // 3. KPI cards
+        document.querySelectorAll(".stats-grid .kpi-btn, .stats-grid .stat-card, .stats-grid > div").forEach(function (card, idx) {
+          var valEl = card.querySelector ? card.querySelector(".stat-value") : null;
+          if (!valEl) return;
+          var lblEl = card.querySelector(".stat-label, .kpi-label");
+          var title = lblEl ? cleanLabel(lblEl, "KPI " + (idx + 1)) : cleanLabel(card, "KPI " + (idx + 1));
+          var key = card.getAttribute("data-rb-layer-key") || ("kpi-" + (card.id || slugify(title) + "-" + idx));
+          card.setAttribute("data-rb-layer-key", key);
+          card.setAttribute("data-rb-default-layer", "data");
+          var pill = valEl.querySelector(".rb-live-fd-pill");
+          if (pill) {
+            pill.setAttribute("data-rb-layer-key", key);
+            pill.setAttribute("data-rb-default-layer", "data");
+          }
+          addItem({
+            key: key,
+            title: title,
+            group: "KPI",
+            defaultLayer: "data",
+            locked: detectLocked(card),
+            el: card,
+            targetEl: card,
+            tabId: ""
+          });
+        });
+
+        // 4. Drawers (rb-drawer + mem-card)
+        document.querySelectorAll("details.rb-drawer, details.mem-card").forEach(function (det, idx) {
+          var sum = det.querySelector("summary");
+          var sumLeft = det.querySelector("summary .rb-drawer-sum-left, summary .summary-left") || sum;
+          var title = cleanLabel(sumLeft, det.id || "Drawer " + (idx + 1));
+          var isSettings = !!det.closest("#tab-settings, #settings-hub-backdrop, .settings-hub-panel") || (det.id && det.id.indexOf("set-") !== -1);
+          var isInfo = !!det.closest("#sh-panel-info") || /info|shared ui|5 ways|guide/i.test(title);
+          var group = isSettings ? "Settings" : (isInfo ? "Info" : "Drawer");
+          var key = det.getAttribute("data-rb-layer-key") || ("drw-" + (det.id || slugify(title) + "-" + idx));
+          det.setAttribute("data-rb-layer-key", key);
+          det.setAttribute("data-rb-default-layer", "data");
+          var pill = sumLeft ? sumLeft.querySelector(".rb-live-fd-pill") : null;
+          if (pill) {
+            pill.setAttribute("data-rb-layer-key", key);
+            pill.setAttribute("data-rb-default-layer", "data");
+          }
+          var sec = det.closest("[id^='tab-']");
+          var tabName = sec && sec.id ? sec.id.replace(/^tab-/, "") : "";
+          var inHub = !!det.closest("#settings-hub-backdrop");
+          addItem({
+            key: key,
+            title: title,
+            group: group,
+            defaultLayer: "data",
+            locked: detectLocked(det),
+            el: det,
+            targetEl: det,
+            tabId: tabName,
+            inHub: inHub
+          });
+        });
+
+        mmCatalog = items;
+        return items;
+      }
+
+      function getEffectiveLayer(key, defaultLayer, overrides) {
+        var map = overrides || loadOverrides();
+        var ov = map[key];
+        if (ov === "frame" || ov === "data") return ov;
+        return defaultLayer === "frame" ? "frame" : "data";
+      }
+
+      function applyPillVisual(pill, eff, isSwapped) {
+        if (!pill) return;
+        pill.setAttribute("data-fd-kind", eff);
+        pill.textContent = eff === "frame" ? "FRAME" : "DATA";
+        pill.classList.toggle("rb-live-fd-pill--frame", eff === "frame");
+        pill.classList.toggle("rb-live-fd-pill--data", eff === "data");
+        pill.classList.toggle("rb-fd-pill-swapped", !!isSwapped);
+        pill.setAttribute("aria-label", eff === "frame" ? "Open FRAME shared UI quick-swap options" : "Open DATA isolated items quick-swap options");
+      }
+
+      function applyAllOverrides() {
+        if (!mmCatalog.length) buildCatalog();
+        var overrides = loadOverrides();
+        mmCatalog.forEach(function (item) {
+          var ov = overrides[item.key];
+          var isSwapped = (ov === "frame" || ov === "data") && ov !== item.defaultLayer;
+          var eff = getEffectiveLayer(item.key, item.defaultLayer, overrides);
+          item.effectiveLayer = eff;
+          item.isSwapped = isSwapped;
+          if (item.el && item.el.setAttribute) {
+            item.el.setAttribute("data-rb-effective-layer", eff);
+            if (isSwapped) {
+              item.el.setAttribute("data-rb-layer-override", eff);
+            } else {
+              item.el.removeAttribute("data-rb-layer-override");
+            }
+          }
+          if (item.el && item.el.querySelectorAll) {
+            item.el.querySelectorAll(".rb-live-fd-pill").forEach(function (pill) {
+              if (pill.getAttribute("data-rb-layer-key") === item.key || !pill.getAttribute("data-rb-layer-key")) {
+                applyPillVisual(pill, eff, isSwapped);
+              }
+            });
+          }
+        });
+      }
+
+      function findItemByKey(key) {
+        if (!mmCatalog.length) buildCatalog();
+        for (var i = 0; i < mmCatalog.length; i++) {
+          if (mmCatalog[i].key === key) return mmCatalog[i];
+        }
+        return null;
+      }
+
+      function syncFdPopupLayerUI(key) {
+        var nameEl = document.getElementById("rb-fd-target-name");
+        var statusEl = document.getElementById("rb-fd-override-status");
+        var btnF = document.getElementById("rb-fd-btn-set-frame");
+        var btnD = document.getElementById("rb-fd-btn-set-data");
+        var item = findItemByKey(key);
+        var eff = "frame";
+        var isSwapped = false;
+        if (item) {
+          var overrides = loadOverrides();
+          eff = getEffectiveLayer(item.key, item.defaultLayer, overrides);
+          isSwapped = (overrides[item.key] === "frame" || overrides[item.key] === "data") && overrides[item.key] !== item.defaultLayer;
+          if (nameEl) nameEl.textContent = item.title;
+        } else {
+          if (nameEl) nameEl.textContent = "Selected Item";
+        }
+        if (statusEl) {
+          statusEl.textContent = isSwapped ? "SWAPPED" : "DEFAULT";
+          statusEl.classList.toggle("is-swapped", isSwapped);
+        }
+        if (btnF) {
+          btnF.classList.toggle("is-active-frame", eff === "frame");
+          btnF.classList.remove("is-active-data");
+        }
+        if (btnD) {
+          btnD.classList.toggle("is-active-data", eff === "data");
+          btnD.classList.remove("is-active-frame");
+        }
+        // Sync popup dialog visual mode
+        var dialog = document.getElementById("rb-fd-dialog");
+        var titleEl = document.getElementById("rb-fd-modal-title");
+        var subEl = document.getElementById("rb-fd-modal-sub");
+        var frameSec = document.getElementById("rb-fd-frame-section");
+        var dataSec = document.getElementById("rb-fd-data-section");
+        var isFrame = eff === "frame";
+        if (dialog) dialog.setAttribute("data-fd-mode", isFrame ? "frame" : "data");
+        if (titleEl) titleEl.textContent = isFrame ? "FRAME = Shared UI Shell" : "DATA = Isolated Private Items";
+        if (subEl) subEl.textContent = isFrame ? "Same layout/design reusable across Brains" : "Belongs only to this Brain, never mixed into Shared UI";
+        if (frameSec) frameSec.hidden = !isFrame;
+        if (dataSec) dataSec.hidden = isFrame;
+      }
+
+      function setItemLayer(key, newLayer, reopenPopupContext) {
+        var item = findItemByKey(key);
+        if (!item) return;
+        var map = loadOverrides();
+        if (newLayer === item.defaultLayer) {
+          delete map[key];
+        } else {
+          map[key] = newLayer;
+        }
+        saveOverrides(map);
+        applyAllOverrides();
+        if (reopenPopupContext) syncFdPopupLayerUI(key);
+        renderMasterMap();
+        var msg = newLayer === item.defaultLayer
+          ? (item.title + " reset to default " + newLayer.toUpperCase())
+          : (item.title + " switched to " + newLayer.toUpperCase());
+        showToast(msg);
+      }
+
+      function resetAllOverrides() {
+        saveOverrides({});
+        applyAllOverrides();
+        if (activeTargetKey) syncFdPopupLayerUI(activeTargetKey);
+        renderMasterMap();
+        showToast("All FRAME/DATA overrides reset to default");
+      }
+
+      // Wrap rbOpenFdPopup so it records the tapped item key and syncs the swap UI
+      var origOpen = window.rbOpenFdPopup;
+      window.rbOpenFdPopup = function (kind, key) {
+        if (key) activeTargetKey = key;
+        if (typeof origOpen === "function") origOpen(kind);
+        syncFdPopupLayerUI(activeTargetKey);
+      };
+
+      // Capture-phase pill tap listener enhancement to pass exact item key
+      document.addEventListener("click", function (ev) {
+        var pill = ev.target && ev.target.closest ? ev.target.closest(".rb-live-fd-pill") : null;
+        if (!pill) return;
+        var tapOn = true;
+        try {
+          var v = window.localStorage.getItem("reesebrain_fd_tappable_v1");
+          tapOn = v === null ? true : v === "1";
+        } catch (e) {}
+        if (!tapOn) return;
+        var k = pill.getAttribute("data-rb-layer-key");
+        if (!k) {
+          var parent = pill.closest("[data-rb-layer-key]");
+          if (parent) k = parent.getAttribute("data-rb-layer-key");
+        }
+        if (k) activeTargetKey = k;
+        setTimeout(function () { syncFdPopupLayerUI(activeTargetKey); }, 0);
+      }, true);
+
+      // Wire quick-swap popup layer controls
+      var btnSetF = document.getElementById("rb-fd-btn-set-frame");
+      var btnSetD = document.getElementById("rb-fd-btn-set-data");
+      var btnResetOne = document.getElementById("rb-fd-reset-one");
+      var btnResetAll = document.getElementById("rb-fd-reset-all");
+      if (btnSetF) btnSetF.addEventListener("click", function () { if (activeTargetKey) setItemLayer(activeTargetKey, "frame", true); });
+      if (btnSetD) btnSetD.addEventListener("click", function () { if (activeTargetKey) setItemLayer(activeTargetKey, "data", true); });
+      if (btnResetOne) btnResetOne.addEventListener("click", function () {
+        if (!activeTargetKey) return;
+        var item = findItemByKey(activeTargetKey);
+        if (item) setItemLayer(activeTargetKey, item.defaultLayer, true);
+      });
+      if (btnResetAll) btnResetAll.addEventListener("click", resetAllOverrides);
+
+      // === Master Map / Backdoor Single-Tab Modal ===
+      var mmBackdrop = document.getElementById("rb-master-map-backdrop");
+      var mmList = document.getElementById("rb-mm-list");
+      var mmCounts = document.getElementById("rb-mm-counts");
+      var mmSearch = document.getElementById("rb-mm-search");
+      var mmClose = document.getElementById("rb-mm-close");
+      var mmResetBtn = document.getElementById("rb-mm-reset-all");
+      var mmHubBtn = document.getElementById("rb-mm-open-hub");
+
+      function renderMasterMap() {
+        if (!mmList) return;
+        applyAllOverrides();
+        var q = mmQuery.trim().toLowerCase();
+        var total = mmCatalog.length;
+        var fCount = 0, dCount = 0, lCount = 0, sCount = 0;
+        var filtered = mmCatalog.filter(function (item) {
+          if (item.effectiveLayer === "frame") fCount++; else dCount++;
+          if (item.locked) lCount++;
+          if (item.isSwapped) sCount++;
+          if (mmFilter === "frame" && item.effectiveLayer !== "frame") return false;
+          if (mmFilter === "data" && item.effectiveLayer !== "data") return false;
+          if (mmFilter === "locked" && !item.locked) return false;
+          if (mmFilter === "swapped" && !item.isSwapped) return false;
+          if (q) {
+            var hay = (item.title + " " + item.group + " " + item.effectiveLayer + " " + (item.locked ? "locked" : "open") + " " + (item.isSwapped ? "swapped" : "")).toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        if (mmCounts) {
+          mmCounts.textContent = filtered.length + "/" + total + " | FRAME:" + fCount + " DATA:" + dCount + " LOCK:" + lCount + " SWAP:" + sCount;
+        }
+        mmList.innerHTML = "";
+        if (!filtered.length) {
+          var empty = document.createElement("div");
+          empty.className = "rb-mm-empty";
+          empty.textContent = "No items match this filter.";
+          mmList.appendChild(empty);
+          return;
+        }
+        var frag = document.createDocumentFragment();
+        filtered.forEach(function (item) {
+          var row = document.createElement("div");
+          row.className = "rb-mm-row" + (item.isSwapped ? " is-swapped" : "");
+          row.setAttribute("data-mm-key", item.key);
+
+          var top = document.createElement("div");
+          top.className = "rb-mm-row-top";
+
+          var title = document.createElement("div");
+          title.className = "rb-mm-row-title";
+          title.textContent = item.title;
+
+          var badges = document.createElement("div");
+          badges.className = "rb-mm-badges";
+
+          var gTag = document.createElement("span");
+          gTag.className = "rb-mm-tag";
+          gTag.textContent = item.group;
+          badges.appendChild(gTag);
+
+          var lTag = document.createElement("span");
+          lTag.className = "rb-mm-lock " + (item.locked ? "is-locked" : "is-open");
+          lTag.textContent = item.locked ? "LOCKED" : "OPEN";
+          badges.appendChild(lTag);
+
+          if (item.isSwapped) {
+            var sTag = document.createElement("span");
+            sTag.className = "rb-mm-swapped-tag";
+            sTag.textContent = "SWAPPED";
+            badges.appendChild(sTag);
+          }
+
+          top.appendChild(title);
+          top.appendChild(badges);
+
+          var actions = document.createElement("div");
+          actions.className = "rb-mm-row-actions";
+
+          var seg = document.createElement("div");
+          seg.className = "rb-mm-seg";
+          var bF = document.createElement("button");
+          bF.type = "button";
+          bF.className = "rb-mm-seg-btn" + (item.effectiveLayer === "frame" ? " is-on-frame" : "");
+          bF.textContent = "FRAME";
+          bF.setAttribute("data-mm-set-layer", "frame");
+          bF.addEventListener("click", function () { setItemLayer(item.key, "frame", false); });
+
+          var bD = document.createElement("button");
+          bD.type = "button";
+          bD.className = "rb-mm-seg-btn" + (item.effectiveLayer === "data" ? " is-on-data" : "");
+          bD.textContent = "DATA";
+          bD.setAttribute("data-mm-set-layer", "data");
+          bD.addEventListener("click", function () { setItemLayer(item.key, "data", false); });
+
+          seg.appendChild(bF);
+          seg.appendChild(bD);
+
+          var jump = document.createElement("button");
+          jump.type = "button";
+          jump.className = "rb-mm-jump-btn";
+          jump.textContent = "Jump";
+          jump.addEventListener("click", function () {
+            closeMasterMap();
+            var target = item.targetEl || item.el;
+            if (typeof window.rbJumpToAndHighlight === "function" && target) {
+              var opts = {
+                expandEl: target.tagName === "DETAILS",
+                toast: "Jumped to " + item.title,
+                toastKind: "jump"
+              };
+              if (item.inHub) {
+                opts.openHub = true;
+                opts.hubTab = "controls";
+              } else if (item.tabId) {
+                var tabBtn = document.querySelector("#main-nav-tabs .tab-btn[data-tab='" + item.tabId + "']");
+                if (tabBtn) tabBtn.click();
+              }
+              setTimeout(function () {
+                if (target.tagName === "DETAILS") target.open = true;
+                window.rbJumpToAndHighlight(target, opts);
+              }, 80);
+            } else if (target && target.scrollIntoView) {
+              if (target.tagName === "DETAILS") target.open = true;
+              target.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+          });
+
+          actions.appendChild(seg);
+          actions.appendChild(jump);
+
+          row.appendChild(top);
+          row.appendChild(actions);
+          frag.appendChild(row);
+        });
+        mmList.appendChild(frag);
+      }
+
+      function openMasterMap() {
+        buildCatalog();
+        applyAllOverrides();
+        renderMasterMap();
+        if (mmBackdrop) mmBackdrop.hidden = false;
+      }
+      function closeMasterMap() {
+        if (mmBackdrop) mmBackdrop.hidden = true;
+      }
+      window.rbOpenMasterMap = openMasterMap;
+      window.rbCloseMasterMap = closeMasterMap;
+
+      if (mmClose) mmClose.addEventListener("click", closeMasterMap);
+      if (mmBackdrop) mmBackdrop.addEventListener("click", function (ev) {
+        if (ev.target === mmBackdrop) closeMasterMap();
+      });
+      if (mmSearch) mmSearch.addEventListener("input", function () {
+        mmQuery = mmSearch.value || "";
+        renderMasterMap();
+      });
+      document.querySelectorAll("#rb-mm-filters .rb-mm-chip").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          document.querySelectorAll("#rb-mm-filters .rb-mm-chip").forEach(function (c) { c.classList.remove("is-active"); });
+          chip.classList.add("is-active");
+          mmFilter = chip.getAttribute("data-mm-filter") || "all";
+          renderMasterMap();
+        });
+      });
+      if (mmResetBtn) mmResetBtn.addEventListener("click", resetAllOverrides);
+      if (mmHubBtn) mmHubBtn.addEventListener("click", function () {
+        closeMasterMap();
+        var target = document.getElementById("rb-five-ways-hub");
+        if (typeof window.rbJumpToAndHighlight === "function" && target) {
+          window.rbJumpToAndHighlight(target, {
+            openHub: true,
+            hubTab: "controls",
+            expandEl: true,
+            toast: "Opened 5 Ways to Change Layout & Split Map",
+            toastKind: "jump"
+          });
+        } else {
+          var ob = document.getElementById("btn-open-settings-hub");
+          if (ob) ob.click();
+        }
+      });
+
+      document.addEventListener("keydown", function (ev) {
+        if (ev.key === "Escape" && mmBackdrop && !mmBackdrop.hidden) {
+          closeMasterMap();
+        }
+      });
+
+      // Rewire #mc-splash-text to open Master Map (Backdoor) directly
+      var splashEl = document.getElementById("mc-splash-text");
+      if (splashEl) {
+        splashEl.setAttribute("title", "Tap to open Master Map (Backdoor)");
+        splashEl.setAttribute("aria-label", "Splash shortcut: tap to open Master Map backdoor list");
+        splashEl.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          if (typeof ev.stopImmediatePropagation === "function") ev.stopImmediatePropagation();
+          var enterBtn = document.getElementById("btn-enter");
+          if (enterBtn) {
+            enterBtn.click();
+          } else {
+            var sg = document.getElementById("splash-gate");
+            if (sg) { sg.classList.add("is-hidden"); sg.setAttribute("aria-hidden", "true"); sg.style.display = "none"; }
+          }
+          setTimeout(openMasterMap, 120);
+        }, true);
+      }
+
+      // Initialize keys and persisted overrides after v0.2.30 pill injection
+      function initV31() {
+        buildCatalog();
+        applyAllOverrides();
+      }
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", function () { setTimeout(initV31, 40); });
+      } else {
+        setTimeout(initV31, 40);
+      }
+      window.rbApplyLayerOverrides = applyAllOverrides;
+      window.rbGetLayerOverrides = loadOverrides;
     })();
   </script>
 
