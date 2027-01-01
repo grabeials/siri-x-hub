@@ -6366,6 +6366,151 @@ Tap the Play button inside the iPhone dock (or "Run Mock Flow") to animate all 1
 })();
 </script>
 
+
+<style id="r100-style">
+#r100-fab{position:fixed;right:14px;bottom:14px;z-index:2147483000;width:38px;height:38px;border-radius:50%;border:1px solid rgba(148,163,184,.35);background:rgba(15,23,42,.88);color:#e2e8f0;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4);padding:0;opacity:.78;transition:opacity .15s,transform .15s}
+#r100-fab:hover,#r100-fab:focus-visible{opacity:1;transform:scale(1.06);outline:2px solid #38bdf8}
+#r100-backdrop{position:fixed;inset:0;z-index:2147483001;background:rgba(0,0,0,.55);display:none}
+#r100-backdrop.is-open{display:block}
+#r100-drawer{position:fixed;top:0;right:0;bottom:0;z-index:2147483002;width:min(360px,92vw);background:#0b1120;color:#e2e8f0;border-left:1px solid rgba(148,163,184,.25);display:flex;flex-direction:column;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:13px;line-height:1.35;transform:translateX(100%);transition:transform .18s ease;box-shadow:-8px 0 28px rgba(0,0,0,.55)}
+#r100-drawer.is-open{transform:translateX(0)}
+.r100-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-bottom:1px solid rgba(148,163,184,.2);background:#0f172a}
+.r100-title{font-weight:700;font-size:13px;color:#f8fafc}
+.r100-sub{font-size:11px;color:#94a3b8;display:block;font-weight:400}
+.r100-actions{display:flex;align-items:center;gap:6px}
+.r100-btn{border:1px solid rgba(148,163,184,.35);background:#1e293b;color:#f1f5f9;border-radius:6px;padding:5px 9px;font-size:11px;font-weight:600;cursor:pointer}
+.r100-btn:hover{background:#334155}
+.r100-close{width:28px;height:28px;padding:0;font-size:16px;line-height:1}
+.r100-search-wrap{padding:10px 14px;border-bottom:1px solid rgba(148,163,184,.16);background:#0b1120}
+#r100-search{width:100%;box-sizing:border-box;padding:7px 10px;border-radius:7px;border:1px solid rgba(148,163,184,.3);background:#111827;color:#f8fafc;font-size:12px;outline:none}
+#r100-search:focus{border-color:#38bdf8}
+.r100-list{flex:1;overflow-y:auto;padding:8px 12px 24px}
+.r100-grp-h{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#38bdf8;margin:12px 2px 6px;padding-bottom:3px;border-bottom:1px solid rgba(56,189,248,.22)}
+.r100-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 8px;border-radius:7px;cursor:pointer;border:1px solid transparent}
+.r100-row:hover{background:rgba(30,41,59,.75);border-color:rgba(148,163,184,.16)}
+.r100-lbl{font-size:12px;color:#e2e8f0}
+.r100-id{font-size:10px;color:#64748b;margin-left:5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.r100-row input[type="checkbox"]{width:16px;height:16px;accent-color:#38bdf8;flex-shrink:0;cursor:pointer}
+</style>
+<button type="button" id="r100-fab" aria-label="Settings: 100 Interchangeable Options" title="100 Interchangeable Options (default OFF)">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="3"></circle>
+    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+  </svg>
+</button>
+<div id="r100-backdrop"></div>
+<aside id="r100-drawer" aria-label="100 Interchangeable Options Settings" aria-hidden="true">
+  <div class="r100-head">
+    <div>
+      <span class="r100-title">100 Interchangeable Options (<span id="r100-on">0</span> ON)</span>
+      <span class="r100-sub">All 100 default OFF. Saved in localStorage.</span>
+    </div>
+    <div class="r100-actions">
+      <button type="button" class="r100-btn" id="r100-reset">All Off / Reset</button>
+      <button type="button" class="r100-btn r100-close" id="r100-close" aria-label="Close settings">&times;</button>
+    </div>
+  </div>
+  <div class="r100-search-wrap">
+    <input type="search" id="r100-search" placeholder="Search 100 options by name or group..." autocomplete="off">
+  </div>
+  <div class="r100-list" id="r100-list"></div>
+</aside>
+<script id="r100-retrofit-script">
+(function() {
+  "use strict";
+  var KEY = "sirixhub_index_r100_v1";
+  var OPTS = Object.freeze([{"id":"r001","group":"Layout & Density","label":"Compact Row Padding"},{"id":"r002","group":"Layout & Density","label":"Spacious Row Padding"},{"id":"r003","group":"Layout & Density","label":"Ultra-Tight Mobile Density"},{"id":"r004","group":"Layout & Density","label":"Two-Column Desktop Grid"},{"id":"r005","group":"Layout & Density","label":"Sticky Tab Header"},{"id":"r006","group":"Layout & Density","label":"Centered Reading Column"},{"id":"r007","group":"Layout & Density","label":"Full-Bleed Cards"},{"id":"r008","group":"Layout & Density","label":"Hide Row Borders"},{"id":"r009","group":"Layout & Density","label":"Subtle Card Elevation"},{"id":"r010","group":"Layout & Density","label":"Sharp Corner Radius"},{"id":"r011","group":"Layout & Density","label":"Pill Card Style"},{"id":"r012","group":"Layout & Density","label":"Flat Minimal Rows"},{"id":"r013","group":"Layout & Density","label":"Zebra Striping"},{"id":"r014","group":"Layout & Density","label":"Divider Lines Only"},{"id":"r015","group":"Layout & Density","label":"Bottom Sheet Full Height"},{"id":"r016","group":"Typography & Readability","label":"Larger Title Font (16px)"},{"id":"r017","group":"Typography & Readability","label":"Compact Title Font (13px)"},{"id":"r018","group":"Typography & Readability","label":"High-Contrast Text"},{"id":"r019","group":"Typography & Readability","label":"Monospace Titles"},{"id":"r020","group":"Typography & Readability","label":"Bold Row Titles"},{"id":"r021","group":"Typography & Readability","label":"Muted Source Badges"},{"id":"r022","group":"Typography & Readability","label":"Tabular Numeric Counts"},{"id":"r023","group":"Typography & Readability","label":"Relaxed Line Height"},{"id":"r024","group":"Typography & Readability","label":"Wrap All Titles Always"},{"id":"r025","group":"Typography & Readability","label":"Uppercase Category Pills"},{"id":"r026","group":"Typography & Readability","label":"Lowercase Clean Pills"},{"id":"r027","group":"Typography & Readability","label":"Dim Read Metadata"},{"id":"r028","group":"Typography & Readability","label":"Sharp Letter Spacing"},{"id":"r029","group":"Typography & Readability","label":"Reading Focus Line"},{"id":"r030","group":"Typography & Readability","label":"Dyslexia-Friendly Spacing"},{"id":"r031","group":"Color & Visual Polish","label":"OLED Pure Black Base"},{"id":"r032","group":"Color & Visual Polish","label":"Slate Soft Dark Mode"},{"id":"r033","group":"Color & Visual Polish","label":"Cyan Accent Glow"},{"id":"r034","group":"Color & Visual Polish","label":"Emerald List Accent"},{"id":"r035","group":"Color & Visual Polish","label":"Amber Items Accent"},{"id":"r036","group":"Color & Visual Polish","label":"Indigo Secondary Tint"},{"id":"r037","group":"Color & Visual Polish","label":"Low-Glare Night Dim"},{"id":"r038","group":"Color & Visual Polish","label":"High-Contrast Borders"},{"id":"r039","group":"Color & Visual Polish","label":"Glass Blur Off (Fast)"},{"id":"r040","group":"Color & Visual Polish","label":"Reduce Shadow Cost"},{"id":"r041","group":"Color & Visual Polish","label":"Monochrome Minimal"},{"id":"r042","group":"Color & Visual Polish","label":"Subtle Hover Tint"},{"id":"r043","group":"Color & Visual Polish","label":"Active Row Highlight"},{"id":"r044","group":"Color & Visual Polish","label":"Muted Scrollbars"},{"id":"r045","group":"Color & Visual Polish","label":"Colorblind-Safe Pills"},{"id":"r046","group":"Search & Filtering","label":"Auto-Focus Search on Open"},{"id":"r047","group":"Search & Filtering","label":"Case-Sensitive Search"},{"id":"r048","group":"Search & Filtering","label":"Exact Phrase Match"},{"id":"r049","group":"Search & Filtering","label":"Search Titles Only"},{"id":"r050","group":"Search & Filtering","label":"Search Source Names Only"},{"id":"r051","group":"Search & Filtering","label":"Highlight Match Text"},{"id":"r052","group":"Search & Filtering","label":"Clear Search on Escape"},{"id":"r053","group":"Search & Filtering","label":"Keep Search Across Tabs"},{"id":"r054","group":"Search & Filtering","label":"Hide Count Badges in Search"},{"id":"r055","group":"Search & Filtering","label":"Instant 0ms Filter"},{"id":"r056","group":"Search & Filtering","label":"Sort Matches A-Z"},{"id":"r057","group":"Search & Filtering","label":"Show Empty State Hint"},{"id":"r058","group":"Search & Filtering","label":"Remember Last Tab"},{"id":"r059","group":"Search & Filtering","label":"Remember Page Number"},{"id":"r060","group":"Search & Filtering","label":"Sticky Search When Scrolling"},{"id":"r061","group":"Performance & Mobile","label":"Zero Animations (Max Speed)"},{"id":"r062","group":"Performance & Mobile","label":"Reduce Motion Override"},{"id":"r063","group":"Performance & Mobile","label":"Touch-Friendly 44px Rows"},{"id":"r064","group":"Performance & Mobile","label":"Prevent Pull-to-Refresh"},{"id":"r065","group":"Performance & Mobile","label":"Disable Backdrop Blur"},{"id":"r066","group":"Performance & Mobile","label":"Lightweight Paint Mode"},{"id":"r067","group":"Performance & Mobile","label":"Fast Scroll Smooth Off"},{"id":"r068","group":"Performance & Mobile","label":"Single-Line Strict Clip"},{"id":"r069","group":"Performance & Mobile","label":"Disable Tap Highlight"},{"id":"r070","group":"Performance & Mobile","label":"Landscape Compact Bar"},{"id":"r071","group":"Performance & Mobile","label":"Safe-Area Extra Cushion"},{"id":"r072","group":"Performance & Mobile","label":"Low-RAM Minimal DOM"},{"id":"r073","group":"Performance & Mobile","label":"Lazy Detail Hydration"},{"id":"r074","group":"Performance & Mobile","label":"Debounce Input 150ms"},{"id":"r075","group":"Performance & Mobile","label":"Instant Page Jump"},{"id":"r076","group":"Badges, Tags & Copy","label":"Hide Source Badges"},{"id":"r077","group":"Badges, Tags & Copy","label":"Hide Count Pills"},{"id":"r078","group":"Badges, Tags & Copy","label":"Hide Category Pills"},{"id":"r079","group":"Badges, Tags & Copy","label":"Hide Tab Timestamps"},{"id":"r080","group":"Badges, Tags & Copy","label":"Show Row Index Numbers"},{"id":"r081","group":"Badges, Tags & Copy","label":"Show Copy Button Always"},{"id":"r082","group":"Badges, Tags & Copy","label":"Include Source When Copying"},{"id":"r083","group":"Badges, Tags & Copy","label":"Include Date When Copying"},{"id":"r084","group":"Badges, Tags & Copy","label":"Markdown Copy Format"},{"id":"r085","group":"Badges, Tags & Copy","label":"Plain Text Copy Format"},{"id":"r086","group":"Badges, Tags & Copy","label":"Toast Flash on Copy"},{"id":"r087","group":"Badges, Tags & Copy","label":"Expand All Rows on Page"},{"id":"r088","group":"Badges, Tags & Copy","label":"Collapse Others on Expand"},{"id":"r089","group":"Badges, Tags & Copy","label":"Double-Tap Quick Copy"},{"id":"r090","group":"Badges, Tags & Copy","label":"Badge Compact Dots"},{"id":"r091","group":"Retrofit & Power Hooks","label":"Debug Anchor Lock Banner"},{"id":"r092","group":"Retrofit & Power Hooks","label":"Expose Keyboard Shortcuts"},{"id":"r093","group":"Retrofit & Power Hooks","label":"J/K Next/Prev Page Keys"},{"id":"r094","group":"Retrofit & Power Hooks","label":"Slash Key Opens Search"},{"id":"r095","group":"Retrofit & Power Hooks","label":"Auto-Close Menu on Select"},{"id":"r096","group":"Retrofit & Power Hooks","label":"Confirm Before Reset"},{"id":"r097","group":"Retrofit & Power Hooks","label":"Preserve Scroll on Tab Switch"},{"id":"r098","group":"Retrofit & Power Hooks","label":"Show Page Count in Footer"},{"id":"r099","group":"Retrofit & Power Hooks","label":"Compact Footer Pager"},{"id":"r100","group":"Retrofit & Power Hooks","label":"Export Current Page JSON"}].map(function(o) { return Object.freeze(o); }));
+  window.RETROFIT_100_OPTIONS = OPTS;
+  function loadState() {
+    try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; }
+  }
+  function saveState(st) {
+    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+  }
+  var st = loadState();
+  function applyOpt(id, on) {
+    if (on) document.documentElement.setAttribute("data-r100-" + id, "1");
+    else document.documentElement.removeAttribute("data-r100-" + id);
+  }
+  OPTS.forEach(function(o) { if (st[o.id]) applyOpt(o.id, true); });
+  function mount() {
+    var fab = document.getElementById("r100-fab");
+    var bd = document.getElementById("r100-backdrop");
+    var dr = document.getElementById("r100-drawer");
+    var closeBtn = document.getElementById("r100-close");
+    var resetBtn = document.getElementById("r100-reset");
+    var searchEl = document.getElementById("r100-search");
+    var listEl = document.getElementById("r100-list");
+    var onEl = document.getElementById("r100-on");
+    if (!fab || !dr || !listEl) return;
+    function updateCount() {
+      var c = 0;
+      OPTS.forEach(function(o) { if (st[o.id]) c++; });
+      if (onEl) onEl.textContent = String(c);
+    }
+    function render(q) {
+      var ql = String(q || "").trim().toLowerCase();
+      var rows = !ql ? OPTS : OPTS.filter(function(o) {
+        return o.label.toLowerCase().indexOf(ql) !== -1 || o.group.toLowerCase().indexOf(ql) !== -1 || o.id.toLowerCase().indexOf(ql) !== -1;
+      });
+      if (!rows.length) {
+        listEl.innerHTML = '<div style="padding:16px 8px;text-align:center;color:#94a3b8;">No matching options.</div>';
+        updateCount();
+        return;
+      }
+      var html = "", lastG = "";
+      rows.forEach(function(o) {
+        if (o.group !== lastG) {
+          lastG = o.group;
+          html += '<div class="r100-grp-h">' + o.group + '</div>';
+        }
+        var chk = st[o.id] ? " checked" : "";
+        html += '<label class="r100-row"><span class="r100-lbl">' + o.label + '<span class="r100-id">' + o.id + '</span></span><input type="checkbox" data-r100-id="' + o.id + '"' + chk + '></label>';
+      });
+      listEl.innerHTML = html;
+      listEl.querySelectorAll("[data-r100-id]").forEach(function(cb) {
+        cb.addEventListener("change", function() {
+          var id = cb.getAttribute("data-r100-id");
+          if (cb.checked) st[id] = true; else delete st[id];
+          applyOpt(id, !!cb.checked);
+          saveState(st);
+          updateCount();
+        });
+      });
+      updateCount();
+    }
+    function openDrawer() {
+      dr.classList.add("is-open");
+      dr.setAttribute("aria-hidden", "false");
+      if (bd) bd.classList.add("is-open");
+      render(searchEl ? searchEl.value : "");
+    }
+    function closeDrawer() {
+      dr.classList.remove("is-open");
+      dr.setAttribute("aria-hidden", "true");
+      if (bd) bd.classList.remove("is-open");
+    }
+    fab.addEventListener("click", function() {
+      if (dr.classList.contains("is-open")) closeDrawer(); else openDrawer();
+    });
+    if (closeBtn) closeBtn.addEventListener("click", closeDrawer);
+    if (bd) bd.addEventListener("click", closeDrawer);
+    document.addEventListener("keydown", function(ev) {
+      if (ev.key === "Escape" && dr.classList.contains("is-open")) closeDrawer();
+    });
+    if (searchEl) searchEl.addEventListener("input", function() { render(searchEl.value); });
+    if (resetBtn) resetBtn.addEventListener("click", function() {
+      st = {};
+      saveState(st);
+      OPTS.forEach(function(o) { applyOpt(o.id, false); });
+      render(searchEl ? searchEl.value : "");
+    });
+    render("");
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount);
+  else mount();
+})();
+</script>
 </body>
 </html>
 <!-- EOF_MARKER -->
